@@ -36,7 +36,7 @@ import { directionSvgDataUrl, exportLookCardPng, formatLookMarkdown } from "../.
 import { getPhotoThumbnail } from "../../lib/photo-storage";
 import type { LocalDb } from "../../local-db";
 import { useI18n } from "../../i18n";
-import { ConfidencePill, ProductImage, TutorialCard } from "../../components/ui";
+import { ConfidencePill, formatBrandName, ProductImage, TutorialCard } from "../../components/ui";
 
 type InputMode = "no-photo" | "persona" | "upload";
 
@@ -92,6 +92,7 @@ export function LookStudioView({
     topColorId: TopNecklineColorId;
     budgetTier: PriceTier;
     anchorSku: CatalogSku | null;
+    prioritizeVanity?: boolean;
   }) => void;
   onRunPhotoLook: (params: {
     file?: File | null;
@@ -107,6 +108,7 @@ export function LookStudioView({
     budgetTier: PriceTier;
     anchorSkuId?: number | null;
     personaOverride?: SamplePersona | null;
+    prioritizeVanity?: boolean;
     onStatus?: (s: "queued" | "running" | "completed") => void;
   }) => Promise<void>;
   onUpdateLook: (lookId: string, patch: Partial<LookbookRecord>) => void;
@@ -123,7 +125,16 @@ export function LookStudioView({
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(null);
   const [retain3d, setRetain3d] = useState<boolean>(db.settings.savePhotosForThreeDays);
+  const [prioritizeVanity, setPrioritizeVanity] = useState<boolean>(false);
   const [jobStage, setJobStage] = useState<string | null>(null);
+
+  const ownedIdSet = useMemo(() => {
+    const ids = new Set<number>(db.ownedProductIds);
+    for (const [rawId, status] of Object.entries(db.vanityItems)) {
+      if (status === "owned" || status === "holy-grail") ids.add(Number(rawId));
+    }
+    return ids;
+  }, [db.ownedProductIds, db.vanityItems]);
 
   const currentLookKey = activeLook?.id ?? "none";
   const [configDraft, setConfigDraft] = useState<{
@@ -212,6 +223,7 @@ export function LookStudioView({
         topColorId,
         budgetTier,
         anchorSku,
+        prioritizeVanity,
       });
       return;
     }
@@ -233,6 +245,7 @@ export function LookStudioView({
           budgetTier,
           anchorSkuId: anchorSku?.id ?? null,
           personaOverride: persona,
+          prioritizeVanity,
           onStatus: (s) => setJobStage(s === "completed" ? null : t("studio.detectingTone")),
         });
       } finally {
@@ -260,6 +273,7 @@ export function LookStudioView({
         topColorId,
         budgetTier,
         anchorSkuId: anchorSku?.id ?? null,
+        prioritizeVanity,
         onStatus: (s) => setJobStage(s === "completed" ? null : t("studio.detectingTone")),
       });
     } finally {
@@ -275,7 +289,9 @@ export function LookStudioView({
   }, [activeLook, routineMode]);
 
   const liveBudget = useMemo(() => {
-    if (!activeLook) return { totalCny: 0, totalUsd: 0, count: 0 };
+    if (!activeLook) {
+      return { totalCny: 0, totalUsd: 0, needToBuyCny: 0, needToBuyUsd: 0, ownedCount: 0, count: 0 };
+    }
     const uniqueIds = new Set<number>();
     for (const step of visibleSteps) {
       uniqueIds.add(
@@ -284,19 +300,37 @@ export function LookStudioView({
     }
     let totalCny = 0;
     let totalUsd = 0;
+    let needToBuyCny = 0;
+    let needToBuyUsd = 0;
+    let ownedCount = 0;
     for (const id of uniqueIds) {
       const sku = skuById.get(id);
       if (!sku) continue;
       const meta = formatMarketPrice(sku, market);
       const offer = sku.offers.find((o) => o.market === market) ?? sku.offers[0];
+      const owned = ownedIdSet.has(id);
+      if (owned) ownedCount += 1;
       if (market === "CN") {
-        totalCny += meta.cnyApprox ?? (offer?.currency === "CNY" ? offer.priceAmount : Math.round(sku.priceAmount * 7.25));
+        const itemCny =
+          meta.cnyApprox ??
+          (offer?.currency === "CNY" ? offer.priceAmount : Math.round(sku.priceAmount * 7.25));
+        totalCny += itemCny;
+        if (!owned) needToBuyCny += itemCny;
       } else {
-        totalUsd += offer?.priceAmount ?? sku.priceAmount;
+        const itemUsd = offer?.priceAmount ?? sku.priceAmount;
+        totalUsd += itemUsd;
+        if (!owned) needToBuyUsd += itemUsd;
       }
     }
-    return { totalCny: Math.round(totalCny), totalUsd: Math.round(totalUsd), count: uniqueIds.size };
-  }, [activeLook, visibleSteps, market]);
+    return {
+      totalCny: Math.round(totalCny),
+      totalUsd: Math.round(totalUsd),
+      needToBuyCny: Math.round(needToBuyCny),
+      needToBuyUsd: Math.round(needToBuyUsd),
+      ownedCount,
+      count: uniqueIds.size,
+    };
+  }, [activeLook, visibleSteps, market, ownedIdSet]);
 
   const activePersona = SAMPLE_PERSONAS.find((item) => item.id === selectedPersonaId) ?? SAMPLE_PERSONAS[0];
   const sideReferenceImage =
@@ -562,7 +596,11 @@ export function LookStudioView({
             <div className="v2-anchor-pill">
               <span className="v2-swatch-mini" style={{ backgroundColor: anchorSku.color }} />
               <span>
-                {t("studio.anchorSkuLabel")}: <strong>{anchorSku.brand} · {anchorSku.shade}</strong>
+                {t("studio.anchorSkuLabel")}:{" "}
+                <strong>
+                  {formatBrandName(anchorSku.brand, locale)} ·{" "}
+                  {locale === "en-US" ? anchorSku.shade : anchorSku.shadeZh || anchorSku.shade}
+                </strong>
               </span>
               <button type="button" onClick={onClearAnchorSku} aria-label={t("studio.clearAnchor")}>
                 <Cross2Icon />
@@ -574,16 +612,31 @@ export function LookStudioView({
             </span>
           )}
 
-          <button
-            type="button"
-            data-studio-generate
-            className="v2-btn-primary"
-            disabled={Boolean(jobStage)}
-            onClick={() => void handleGenerate()}
-          >
-            <MagicWandIcon />
-            <span>{jobStage ?? t("studio.generateBtn")}</span>
-          </button>
+          <div className="v2-studio-actions">
+            <button
+              type="button"
+              data-prioritize-vanity
+              aria-pressed={prioritizeVanity}
+              className={`v2-pill-btn ${prioritizeVanity ? "is-active" : ""}`}
+              onClick={() => setPrioritizeVanity((prev) => !prev)}
+            >
+              <span>
+                {t("studio.prioritizeVanity")}
+                {ownedIdSet.size > 0 ? ` (${ownedIdSet.size})` : ""}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-studio-generate
+              className="v2-btn-primary"
+              disabled={Boolean(jobStage)}
+              onClick={() => void handleGenerate()}
+            >
+              <MagicWandIcon />
+              <span>{jobStage ?? t("studio.generateBtn")}</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -659,9 +712,23 @@ export function LookStudioView({
                 <p className="v2-live-budget v2-num">
                   {t("studio.liveBudgetLabel")}:{" "}
                   <strong>
-                    {market === "CN" ? `约 ¥${liveBudget.totalCny}` : `$${liveBudget.totalUsd}`}
+                    {market === "CN"
+                      ? locale === "zh-CN"
+                        ? `约 ¥${liveBudget.totalCny}`
+                        : `~¥${liveBudget.totalCny}`
+                      : `$${liveBudget.totalUsd}`}
                   </strong>{" "}
                   ({liveBudget.count} {pick("件核心单品", "items")})
+                  {liveBudget.ownedCount > 0 ? (
+                    <span className="v2-live-budget-savings" data-live-budget-savings>
+                      {liveBudget.ownedCount === liveBudget.count
+                        ? t("studio.allOwnedBadge", { count: liveBudget.count })
+                        : t("studio.needToBuyLabel", {
+                            owned: liveBudget.ownedCount,
+                            cost: market === "CN" ? `¥${liveBudget.needToBuyCny}` : `$${liveBudget.needToBuyUsd}`,
+                          })}
+                    </span>
+                  ) : null}
                 </p>
               </div>
 
@@ -728,7 +795,8 @@ export function LookStudioView({
                         <p className="v2-vanity-similar-hint">
                           <LayersIcon />
                           <span>
-                            {t("studio.similarInVanity")} {similarOwned.brand} · {similarOwned.shade}
+                            {t("studio.similarInVanity")} {formatBrandName(similarOwned.brand, locale)} ·{" "}
+                            {locale === "en-US" ? similarOwned.shade : similarOwned.shadeZh || similarOwned.shade}
                           </span>
                         </p>
                       ) : null}
@@ -751,6 +819,11 @@ export function LookStudioView({
 
                     {effSku ? (
                       <div className="v2-step-sku-box">
+                        {ownedIdSet.has(effSku.id) ? (
+                          <span className="v2-owned-ready-badge" data-owned-ready>
+                            {t("studio.ownedReadyBadge")}
+                          </span>
+                        ) : null}
                         <button
                           type="button"
                           className="v2-step-sku-btn"
@@ -764,7 +837,7 @@ export function LookStudioView({
                             className="v2-step-sku-thumb"
                           />
                           <div>
-                            <small>{effSku.brand}</small>
+                            <small>{formatBrandName(effSku.brand, locale)}</small>
                             <strong>{locale === "en-US" ? effSku.name : effSku.nameZh}</strong>
                             <span>
                               <i className="v2-swatch-mini" style={{ backgroundColor: effSku.color }} />
@@ -837,7 +910,7 @@ export function LookStudioView({
                             className="v2-step-sku-thumb"
                           />
                           <div>
-                            <small>{sku.brand}</small>
+                            <small>{formatBrandName(sku.brand, locale)}</small>
                             <strong>{locale === "en-US" ? sku.name : sku.nameZh}</strong>
                             <em className="v2-num">{formatMarketPrice(sku, market).primary}</em>
                           </div>

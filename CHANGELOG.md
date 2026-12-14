@@ -1,9 +1,32 @@
 # Changelog · Veylumi 更新日志（V1 → V2 博客对比版）
 
 > **线上体验**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0)
+> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0)
 
-本文档按 **「相较唯一前序版本 v1.0.0 到底新增、重构与删减了什么」** 的结构撰写，可直接用于个人博客的 Veylumi V2 更新日志。
+本文档记录 Veylumi 从 V1 到 V2 及 `v2.1.0` 用户模拟巡检的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+
+---
+
+## v2.1.0（2026-12-14 · 4 角色用户模拟巡检与实用性迭代）
+
+在 `v2.0.0` 上线后，我们在无头 Chromium 中构造了 4 类典型用户画像（**中国新手 / 日韩控 / US 海外英文用户 / 老用户切换语言**）做全路由实机模拟，定位了 5 类体验问题并全部修复：
+
+### 模拟发现的问题
+1. **美国 + 英文视角（US + EN）混中与误显人民币估价**：切换 `US $` + `EN` 后，`ProductCard`、`ProductDetailDrawer` 与 SPU 详情页仍在 `$20` 旁错误显示 `· 约 ¥145`、`brandOrigin`（欧美/日韩/国货）、双语品牌后缀及中文 `tone`/`finish`/`retailer`；同时在中文下生成过妆容后再切英文时，`/studio` 复用历史妆卡导致 69 行英文泄露中文，且目录中两款 `"Default Title"` 商品（Milk Makeup、Dasique）`.shade` 回退为了中文。
+2. **二级页重复标题与筛选数量口径模糊**：`/catalog` 与 `/shade-lab` 既有页面顶部 Hero `<h1>`，内部 `CatalogView` 又渲染第二个 `.v2-page-header` `<h1>`；数量统计只显示 SPU 款数（`44`），用户以为只录入了 44 个色号。
+3. **深链参数与默认领口割裂**：打开 `/shade-lab?left=99` 时下方拼色框左侧已切换为 fwee，但上方 ΔE 平替基准下拉仍停留在 `#1` 且未滚到拼色区；`/looks/korean-soft` 初始默认上衣领口仍是燕麦白而非更契合清冷粉雾感的「柔雾藕粉」。
+4. **认证弹窗动态文案僵硬**：在 `AuthModal` 输入自定义昵称（如「老婆的妆台」）时，确认按钮仍静态写着 `以 Yuki 进入工作台`。
+5. **日韩真实用户「已有化妆包复用」闭环断层**：10 秒冷启动与 15 秒快速勾选缺少 `fwee`、`rom&nd`、`CANMAKE 卧蚕盘`、`Dasique`、`TIRTIR`；「我的化妆包」缺少对全库 133 个在售色号的即时搜索；AI 妆造台缺少「优先用化妆包已有单品」切换及「已有几件 · 仅需补购约多少钱」预算拆分。
+
+### v2.1.0 落地改进
+- **全端 US / EN 零泄漏体验**：补充 `formatBrandName`、`formatBrandOrigin`、`formatRetailerLabel`、`formatSkuFinish`、`formatSkuToneSummary` 与教程标签格式化器；在 `MarketPriceTag` 与 `formatMarketPrice` 守卫人民币换算显示（仅 CN 跨境通道显示，EN 下转为 `~¥`）；补齐 Milk Makeup & Dasique `shadeEn` 数据源字段并重构 `catalog.json`；在 `WorkbenchClient` 中基于当前 `locale` 与 `market` 对历史妆卡做无损动态重投影，彻底消除切换语言后的中文残留。
+- **L2 页面语义与计数清晰化**：新增 `hideHeader` 消除 `/catalog`、`/shade-lab` 重复 `<h1>`；筛选统计同步输出 SPU 款数与真实匹配色号总数（如 `共 44 款单品（116 个色号）` / `44 products (116 shades)`）。
+- **深链与领口体验对齐**：`/shade-lab?left=99` 自动联动上方基准参照框并平滑定位至 `[data-split-compare]`；`LookStyleDetailClient` 按妆风预设起始领口（`korean-soft` 默认「柔雾藕粉」）；`AuthModal` 提交按钮实时插入输入昵称。
+- **化妆包全库搜索 + 优先复用算法（Vanity-First）**：
+  - 将冷启动与快速勾选更新为 8 品牌热门日韩/口碑入门色号（`fwee`、`rom&nd`、`CANMAKE`、`Dasique`、`TIRTIR`、`Rare Beauty`、`Judydoll`、`Florasis`）；
+  - 在「我的化妆包」上线全量 **133 SKU** 即时搜索栏（`[data-vanity-search]`）；
+  - `packages/domain/look-engine.ts` 支持 `prioritizeVanity`（对 `holy-grail` / `owned` 已有单品加权 `+180` / `+150` 且保持负反馈避雷）；妆造台增加「优先用化妆包已有单品」开关、每步卡片「化妆包已有 · 直接用」徽标与「已有 N 件 · 仅需补购 ¥/\$X」实时差额计算。
+- **工程与测试验证**：扩充至 **357 条** 双语语义词条、**69 项** 单元/集成测试，并新增 4 角色全路由 + `390px` 移动端 Playwright 自动化巡检（0 报错、0 横向溢出、0 英文泄漏）。
 
 ---
 

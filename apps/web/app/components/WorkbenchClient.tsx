@@ -102,6 +102,45 @@ export function WorkbenchClient({
 
   const anchorSku = anchorSkuId ? skuById.get(anchorSkuId) ?? null : null;
 
+  const projectLookForLocaleAndMarket = (raw: LookbookRecord): LookbookRecord => {
+    const hasCjk = /[\u4e00-\u9fff]/.test(raw.title);
+    const localeMismatch = hasCjk !== (locale === "zh-CN");
+    const marketMismatch = raw.market !== market;
+    if (!localeMismatch && !marketMismatch) {
+      return raw;
+    }
+    const reprojected = generateCompleteLook({
+      id: raw.id,
+      userId: raw.userId,
+      styleDNA: { ...db.styleDNA, market },
+      occasion: raw.occasion,
+      season: raw.season,
+      styleAnchor: raw.styleAnchor,
+      topColorId: raw.topColorId,
+      budgetTier: raw.budgetTier,
+      anchorSku: raw.sourceAnchorSkuId ? skuById.get(raw.sourceAnchorSkuId) ?? null : null,
+      allSkus: products,
+      vanityMap: db.vanityItems,
+      feedback: db.feedback,
+      lastPracticeCheckIn: getLatestCheckIn(db),
+      photoAssetId: raw.photoAssetId,
+      analysisJobId: raw.analysisJobId,
+      provider: raw.provider,
+      previewImageUrl: raw.previewImageUrl,
+      imageProvider: raw.imageProvider,
+      previewDisclosure: raw.previewDisclosure,
+      locale,
+    });
+    return {
+      ...reprojected,
+      createdAt: raw.createdAt,
+      slotOverrides: raw.slotOverrides,
+      completedStepIds: raw.completedStepIds,
+      practiceCheckIn: raw.practiceCheckIn,
+      visibility: raw.visibility,
+    };
+  };
+
   const [atelierSalt, setAtelierSalt] = useState(0);
   const todayLook = useMemo<LookbookRecord>(() => {
     const matchedSaved = db.lookbooks.find(
@@ -111,7 +150,7 @@ export function WorkbenchClient({
         look.styleAnchor === db.styleDNA.styleAnchor,
     );
     if (matchedSaved && atelierSalt === 0) {
-      return matchedSaved;
+      return projectLookForLocaleAndMarket(matchedSaved);
     }
     return generateCompleteLook({
       id: `look_today_${db.styleDNA.defaultTopColor}_${market}_${atelierSalt}`,
@@ -133,10 +172,11 @@ export function WorkbenchClient({
   const activeStudioLook = useMemo<LookbookRecord | null>(() => {
     if (studioLookId) {
       const found = db.lookbooks.find((item) => item.id === studioLookId);
-      if (found) return found;
+      if (found) return projectLookForLocaleAndMarket(found);
     }
-    return db.lookbooks[0] ?? todayLook;
-  }, [db.lookbooks, studioLookId, todayLook]);
+    const fallback = db.lookbooks[0] ?? todayLook;
+    return fallback ? projectLookForLocaleAndMarket(fallback) : null;
+  }, [db.lookbooks, studioLookId, todayLook, locale, market]);
 
   const handleChangeTopColor = (topColorId: TopNecklineColorId) => {
     setAtelierSalt(0);
@@ -173,6 +213,7 @@ export function WorkbenchClient({
     topColorId: TopNecklineColorId;
     budgetTier: PriceTier;
     anchorSku: CatalogSku | null;
+    prioritizeVanity?: boolean;
   }) => {
     const look = generateCompleteLook({
       id: `look_${Date.now()}`,
@@ -187,6 +228,7 @@ export function WorkbenchClient({
       allSkus: products,
       vanityMap: db.vanityItems,
       feedback: db.feedback,
+      prioritizeVanity: config.prioritizeVanity,
       lastPracticeCheckIn: getLatestCheckIn(db),
       provider: "veylumi-look-engine-v2",
       locale,
@@ -211,6 +253,7 @@ export function WorkbenchClient({
     budgetTier: PriceTier;
     anchorSkuId?: number | null;
     personaOverride?: SamplePersona | null;
+    prioritizeVanity?: boolean;
     onStatus?: (s: "queued" | "running" | "completed") => void;
   }) => {
     try {

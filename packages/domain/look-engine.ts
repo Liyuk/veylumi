@@ -99,7 +99,11 @@ export function getOfferForMarket(sku: CatalogSku, market: MarketCode): MarketOf
   );
 }
 
-export function formatMarketPrice(sku: CatalogSku, market: MarketCode): {
+export function formatMarketPrice(
+  sku: CatalogSku,
+  market: MarketCode,
+  locale: LocaleCode = "zh-CN",
+): {
   primary: string;
   isCrossBorder: boolean;
   availability: "local-official" | "cross-border";
@@ -108,8 +112,10 @@ export function formatMarketPrice(sku: CatalogSku, market: MarketCode): {
   const offer = getOfferForMarket(sku, market);
   const cnyApprox =
     offer.currency === "CNY" ? offer.priceAmount : Math.round(offer.priceAmount * 7.25);
+  const primary =
+    locale === "en-US" ? offer.priceDisplay.replace(/·\s*约\s*¥/g, "· ~¥") : offer.priceDisplay;
   return {
-    primary: offer.priceDisplay,
+    primary,
     isCrossBorder: offer.availability === "cross-border",
     availability: offer.availability,
     cnyApprox,
@@ -342,7 +348,7 @@ function buildSuitabilitySummary(
     parts.push(locale === "zh-CN" ? "跨境参考" : "Cross-border");
   }
 
-  return parts.join(" · ") || sku.tone;
+  return parts.join(" · ") || (locale === "zh-CN" ? sku.tone : `${sku.undertone} undertone`);
 }
 
 export function findShadeAlternatives(
@@ -472,6 +478,7 @@ function rankCategoryCandidates(
     anchorSku?: CatalogSku | null;
     vanityMap: Record<number, VanityItemStatus>;
     feedback: RecommendationFeedback[];
+    prioritizeVanity?: boolean;
     locale: LocaleCode;
   },
 ): number[] {
@@ -484,6 +491,13 @@ function rankCategoryCandidates(
     }
     const suit = evaluateSkuSuitability(sku, styleDNA, options.vanityMap, options.feedback, allSkus, options.locale);
     let score = suit.score;
+
+    if (
+      options.prioritizeVanity &&
+      (options.vanityMap[sku.id] === "holy-grail" || options.vanityMap[sku.id] === "owned")
+    ) {
+      score += options.vanityMap[sku.id] === "holy-grail" ? 180 : 150;
+    }
 
     if (sku.styles.includes(options.styleAnchor)) score += 10;
     if (sku.occasions.includes(options.occasion)) score += 7;
@@ -587,6 +601,7 @@ export function generateCompleteLook(params: {
   allSkus: CatalogSku[];
   vanityMap?: Record<number, VanityItemStatus>;
   feedback?: RecommendationFeedback[];
+  prioritizeVanity?: boolean;
   lastPracticeCheckIn?: PracticeCheckIn | null;
   photoAssetId?: string | null;
   analysisJobId?: string | null;
@@ -610,6 +625,7 @@ export function generateCompleteLook(params: {
     allSkus,
     vanityMap = {},
     feedback = [],
+    prioritizeVanity = false,
     lastPracticeCheckIn = null,
     photoAssetId = null,
     analysisJobId = null,
@@ -642,6 +658,7 @@ export function generateCompleteLook(params: {
     anchorSku,
     vanityMap,
     feedback,
+    prioritizeVanity,
     locale,
   };
 

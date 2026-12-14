@@ -440,7 +440,7 @@ export const SPU_SEEDS = [
     occasions: ["office-meeting", "quick-commute", "photo-ready"],
     seasons: ["spring-summer", "autumn-winter"],
     variants: [
-      { match: "Default Title", shadeZh: "T区柔焦透明款", tone: "油皮/T区局部控油填平毛孔", undertone: "neutral", shadeDepth: 2, color: "#e6dcd4" },
+      { match: "Default Title", shadeEn: "Translucent Matte", shadeZh: "T区柔焦透明款", tone: "油皮/T区局部控油填平毛孔", undertone: "neutral", shadeDepth: 2, color: "#e6dcd4" },
     ],
   },
   // ==================== BEAUTY: POWDER ====================
@@ -610,7 +610,7 @@ export const SPU_SEEDS = [
     occasions: ["soft-date", "quick-commute", "photo-ready"],
     seasons: ["spring-summer", "autumn-winter"],
     variants: [
-      { match: "Default Title", shadeZh: "01 Sugar Brownie 焦糖布朗尼", tone: "经典暖大地 · 新手零门槛消肿", undertone: "warm", shadeDepth: 3, color: "#a97e64" },
+      { match: "Default Title", shadeEn: "01 Sugar Brownie", shadeZh: "01 Sugar Brownie 焦糖布朗尼", tone: "经典暖大地 · 新手零门槛消肿", undertone: "warm", shadeDepth: 3, color: "#a97e64" },
     ],
   },
   {

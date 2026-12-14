@@ -258,7 +258,7 @@ async function main() {
       const usdPrice = roundPrice(fVariant.priceUsd);
       const isCnLocal = brand.cnAvailability === "local-official";
       const cnyPrice = estimateCnyPrice(usdPrice, isCnLocal);
-      const shadeName = vSeed.match === "Default Title" ? seed.nameZh.split(" ").slice(-1)[0] : vSeed.match;
+      const shadeName = vSeed.shadeEn ?? (vSeed.match === "Default Title" ? fetched.titleEn : vSeed.match);
       const skuCode = makeSkuCode(seed.brandKey, spuIdx, variantIdx, shadeName);
       const directVariantUrl = `${fetched.productUrl}?variant=${fVariant.externalVariantId}`;
       const cnUrl = brand.cnSearchBase

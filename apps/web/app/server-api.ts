@@ -217,6 +217,7 @@ export async function startPhotoAnalysis(params: {
     shadeDepth: number;
     faceShape: string;
   } | null;
+  prioritizeVanity?: boolean;
   onStatus?: (status: "queued" | "running" | "completed") => void;
 }): Promise<{ db: LocalDb; analysis: AnalysisRecord; lookbook: LookbookRecord; thumbnailUrl: string | null }> {
   if (isStaticRuntime()) {
@@ -346,6 +347,7 @@ export async function startPhotoAnalysis(params: {
     allSkus: products,
     vanityMap: current.vanityItems,
     feedback: current.feedback,
+    prioritizeVanity: params.prioritizeVanity,
     lastPracticeCheckIn: getLatestCheckIn(current),
     photoAssetId: photoId,
     analysisJobId: finalJob.jobId,

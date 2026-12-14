@@ -15,7 +15,7 @@ import {
 import { products, skuById } from "../../catalog-data";
 import type { LocalDb } from "../../local-db";
 import { useI18n } from "../../i18n";
-import { ProductImage } from "../../components/ui";
+import { formatBrandName, ProductImage } from "../../components/ui";
 import { ProductCard } from "../../components/ProductCard";
 
 export function AtelierView({
@@ -242,7 +242,7 @@ export function AtelierView({
                   className="v2-collage-img"
                 />
                 <div className="v2-collage-meta">
-                  <small>{sku.brand}</small>
+                  <small>{formatBrandName(sku.brand, locale)}</small>
                   <strong>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</strong>
                   <span className="v2-num">{price}</span>
                 </div>

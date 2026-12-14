@@ -16,7 +16,7 @@ import {
 } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
 
-const ANCHOR_SUGGESTION_IDS = [1, 7, 8, 22, 41, 61, 69, 77];
+const ANCHOR_SUGGESTION_IDS = [99, 112, 124, 130, 132, 1, 33, 45];
 
 export function AuthModal({
   open,
@@ -133,7 +133,7 @@ export function AuthModal({
                   onClose();
                 }}
               >
-                <span>{t("auth.instantBtn")}</span>
+                <span>{t("auth.instantBtn", { name: nameInput.trim() || "Yuki" })}</span>
               </button>
             </div>
           </div>
@@ -255,7 +255,7 @@ export function AuthModal({
                     >
                       <span className="v2-swatch-dot" style={{ backgroundColor: sku.color }} />
                       <div className="v2-anchor-copy">
-                        <strong>{sku.brand}</strong>
+                        <strong>{locale === "en-US" ? sku.brand.replace(/\s*[\u4e00-\u9fff]+.*$/, "").trim() || sku.brand : sku.brand}</strong>
                         <span>{locale === "en-US" ? sku.name : sku.nameZh}</span>
                         <small>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</small>
                       </div>

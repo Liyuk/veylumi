@@ -37,17 +37,33 @@ export default function ShadeLabPage() {
   const [authOpen, setAuthOpen] = useState(false);
 
   useEffect(() => {
+    let scrollTimer = 0;
     const id = window.requestAnimationFrame(() => {
       const qs = new URLSearchParams(window.location.search);
       const qRef = Number(qs.get("ref"));
       const qLeft = Number(qs.get("left"));
       const qRight = Number(qs.get("right"));
-      if (Number.isInteger(qRef) && qRef > 0) setRefSkuId(qRef);
+      if (Number.isInteger(qRef) && qRef > 0) {
+        setRefSkuId(qRef);
+      } else if (Number.isInteger(qLeft) && qLeft > 0) {
+        setRefSkuId(qLeft);
+      }
       if (qs.get("local") === "1") setLocalDupesOnly(true);
       if (Number.isInteger(qLeft) && qLeft > 0) setCompareLeftId(qLeft);
       if (Number.isInteger(qRight) && qRight > 0) setCompareRightId(qRight);
+      if (qs.has("left") || qs.has("right")) {
+        scrollTimer = window.setTimeout(() => {
+          document.querySelector("[data-split-compare]")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 120);
+      }
     });
-    return () => window.cancelAnimationFrame(id);
+    return () => {
+      window.cancelAnimationFrame(id);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+    };
   }, []);
 
   return (
@@ -88,6 +104,7 @@ export default function ShadeLabPage() {
 
             <CatalogView
               db={db}
+              hideHeader
               activeSubTab={subTab}
               onChangeSubTab={setSubTab}
               refSkuId={refSkuId}

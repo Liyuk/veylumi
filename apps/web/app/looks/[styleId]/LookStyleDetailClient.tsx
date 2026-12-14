@@ -19,7 +19,7 @@ import { useVeylumiStore } from "../../lib/use-veylumi-store";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AuthModal } from "../../components/AuthModal";
-import { ProductImage } from "../../components/ui";
+import { formatBrandName, ProductImage } from "../../components/ui";
 
 export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
   const {
@@ -35,12 +35,22 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
     completeCalibration,
   } = useVeylumiStore();
 
-  const [authOpen, setAuthOpen] = useState(false);
-  const [topColorId, setTopColorId] = useState<TopNecklineColorId>("oatmeal");
-
   const validAnchor: StyleAnchor =
     styleId in STYLE_ANCHOR_META ? styleId : "editorial-commute";
   const styleMeta = STYLE_ANCHOR_META[validAnchor];
+  const initialTopColor: TopNecklineColorId =
+    validAnchor === "korean-soft"
+      ? "soft-pink"
+      : validAnchor === "minimalist-western"
+        ? "black"
+        : validAnchor === "romantic-french"
+          ? "navy"
+          : validAnchor === "modern-chinese"
+            ? "warm-brown"
+            : "oatmeal";
+
+  const [authOpen, setAuthOpen] = useState(false);
+  const [topColorId, setTopColorId] = useState<TopNecklineColorId>(initialTopColor);
 
   const look = useMemo(
     () =>
@@ -193,7 +203,7 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
                               className="v2-step-sku-thumb"
                             />
                             <div>
-                              <small>{sku.brand}</small>
+                              <small>{formatBrandName(sku.brand, locale)}</small>
                               <strong>{locale === "en-US" ? sku.name : sku.nameZh}</strong>
                               <span>
                                 <i className="v2-swatch-mini" style={{ backgroundColor: sku.color }} />
@@ -250,7 +260,7 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
                             className="v2-step-sku-thumb"
                           />
                           <div>
-                            <small>{sku.brand}</small>
+                            <small>{formatBrandName(sku.brand, locale)}</small>
                             <strong>{locale === "en-US" ? sku.name : sku.nameZh}</strong>
                             <em className="v2-num">{formatMarketPrice(sku, market).primary}</em>
                           </div>

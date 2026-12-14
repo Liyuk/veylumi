@@ -24,7 +24,14 @@ import {
 import { products, skusBySpuId } from "../catalog-data";
 import { useI18n } from "../i18n";
 import { appHref } from "../lib/assets";
-import { MarketPriceTag, ProductImage, SuitabilityBadge } from "./ui";
+import {
+  formatBrandName,
+  formatRetailerLabel,
+  formatSkuToneSummary,
+  MarketPriceTag,
+  ProductImage,
+  SuitabilityBadge,
+} from "./ui";
 
 const VANITY_STATUSES: Array<{ value: VanityItemStatus; labelKey: string }> = [
   { value: "holy-grail", labelKey: "vanityStatus.holyGrail" },
@@ -95,7 +102,7 @@ export function ProductDetailDrawer({
         <div className="v2-drawer-head">
           <div>
             <span className="v2-eyebrow">
-              {activeSku.brand} · {t(`category.${activeSku.categoryId}`)}
+              {formatBrandName(activeSku.brand, locale)} · {t(`category.${activeSku.categoryId}`)}
             </span>
             <Dialog.Title className="v2-drawer-title">
               {locale === "en-US" ? activeSku.name : activeSku.nameZh}
@@ -109,7 +116,7 @@ export function ProductDetailDrawer({
         <p id="v2-drawer-desc" className="v2-drawer-shade-sub">
           <span className="v2-swatch-dot" style={{ backgroundColor: activeSku.color }} />
           <strong>{locale === "en-US" ? activeSku.shade : activeSku.shadeZh || activeSku.shade}</strong>
-          <span className="v2-tag-chip">{activeSku.tone}</span>
+          <span className="v2-tag-chip">{formatSkuToneSummary(activeSku, locale)}</span>
         </p>
 
         <div className="v2-drawer-scroll">
@@ -193,7 +200,9 @@ export function ProductDetailDrawer({
                       : null
                   }
                 />
-                <span className="v2-retailer-line">{cnOffer.retailer}</span>
+                <span className="v2-retailer-line">
+                  {formatRetailerLabel(cnOffer.retailer, "CN", locale)}
+                </span>
                 <a href={cnOffer.url} target="_blank" rel="noreferrer" className="v2-link-inline">
                   <span>{t("drawer.officialLink")}</span>
                   <ArrowTopRightIcon />
@@ -203,7 +212,9 @@ export function ProductDetailDrawer({
               <div className={`v2-offer-box ${market === "US" ? "is-selected-market" : ""}`}>
                 <small>{t("drawer.usOffer")}</small>
                 <MarketPriceTag offer={usOffer} />
-                <span className="v2-retailer-line">{usOffer.retailer}</span>
+                <span className="v2-retailer-line">
+                  {formatRetailerLabel(usOffer.retailer, "US", locale)}
+                </span>
                 <a href={usOffer.url} target="_blank" rel="noreferrer" className="v2-link-inline">
                   <span>{t("drawer.officialLink")}</span>
                   <ArrowTopRightIcon />
@@ -241,7 +252,8 @@ export function ProductDetailDrawer({
                     <span className="v2-swatch-dot" style={{ backgroundColor: match.sku.color }} />
                     <div className="v2-dupe-mini-copy">
                       <strong>
-                        {match.sku.brand} · {match.sku.shade}
+                        {formatBrandName(match.sku.brand, locale)} ·{" "}
+                        {locale === "en-US" ? match.sku.shade : match.sku.shadeZh || match.sku.shade}
                       </strong>
                       <small>{match.colorDiffNote}</small>
                     </div>

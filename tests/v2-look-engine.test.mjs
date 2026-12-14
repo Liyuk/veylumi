@@ -137,3 +137,28 @@ test("generateCompleteLook produces 8-step plan (3 quick core), 20% Face-Framing
   const swapped = domain.resolveEffectiveSkuId("blush", blushStep.primarySkuId, blushStep.candidateSkuIds, { blush: altCandidate });
   assert.equal(swapped, altCandidate);
 });
+
+test("generateCompleteLook prioritizeVanity lifts owned and holy-grail SKUs over unowned defaults while ignoring negative tags", () => {
+  const lookWithVanity = domain.generateCompleteLook({
+    styleDNA: warmDna,
+    occasion: "quick-commute",
+    season: "spring-summer",
+    styleAnchor: "korean-soft",
+    topColorId: "soft-pink",
+    budgetTier: "all",
+    allSkus: skus,
+    vanityMap: {
+      99: "owned",
+      112: "holy-grail",
+      1: "too-yellow",
+    },
+    prioritizeVanity: true,
+    locale: "en-US",
+  });
+
+  const blushStep = lookWithVanity.makeupPlan.find((s) => s.id === "blush");
+  const lipStep = lookWithVanity.makeupPlan.find((s) => s.id === "lip");
+  assert.equal(blushStep.primarySkuId, 99);
+  assert.equal(lipStep.primarySkuId, 112);
+  assert.notEqual(blushStep.primarySkuId, 1);
+});

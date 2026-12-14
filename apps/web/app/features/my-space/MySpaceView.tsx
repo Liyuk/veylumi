@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   BackpackIcon,
   CheckIcon,
   ClipboardCopyIcon,
   DownloadIcon,
   LockClosedIcon,
+  MagnifyingGlassIcon,
   TrashIcon,
 } from "@radix-ui/react-icons";
 import {
@@ -29,11 +30,11 @@ import { getPhotoThumbnail } from "../../lib/photo-storage";
 import type { LocalDb } from "../../local-db";
 import { useI18n } from "../../i18n";
 import { ProductCard } from "../../components/ProductCard";
-import { ProductImage } from "../../components/ui";
+import { formatBrandName, formatBrandOrigin, ProductImage } from "../../components/ui";
 
 export type MySpaceSubTab = "profile" | "vanity" | "wishlist" | "history" | "privacy";
 
-const QUICK_VANITY_IDS = [1, 7, 8, 22, 31, 41, 49, 55, 61, 69, 77, 82];
+const QUICK_VANITY_IDS = [99, 112, 124, 130, 132, 8, 58, 1, 5, 27, 33, 45];
 
 const VANITY_STATUSES: Array<{ value: VanityItemStatus; labelKey: string }> = [
   { value: "holy-grail", labelKey: "vanityStatus.holyGrail" },
@@ -77,8 +78,19 @@ export function MySpaceView({
   const dna = db.styleDNA;
 
   const [dnaDraft, setDnaDraft] = useState<StyleDNA>(dna);
+  const [vanityQuery, setVanityQuery] = useState("");
 
   const quickVanitySkus = products.filter((s) => QUICK_VANITY_IDS.includes(s.id));
+  const vanitySearchResults = useMemo(() => {
+    const q = vanityQuery.trim().toLowerCase();
+    if (!q) return [];
+    return products
+      .filter((sku) => {
+        const hay = `${sku.brand} ${sku.name} ${sku.nameZh} ${sku.shade} ${sku.shadeZh} ${sku.tone}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 12);
+  }, [vanityQuery]);
   const vanityEntries = Object.entries(db.vanityItems)
     .map(([id, status]) => ({ sku: skuById.get(Number(id)), status }))
     .filter((entry): entry is { sku: CatalogSku; status: VanityItemStatus } => Boolean(entry.sku));
@@ -219,7 +231,7 @@ export function MySpaceView({
                       className={`v2-pill-btn ${dnaDraft.preferredOrigin === origin ? "is-active" : ""}`}
                       onClick={() => setDnaDraft({ ...dnaDraft, preferredOrigin: origin })}
                     >
-                      {origin === "全部品牌" ? t("catalog.allBrands") : origin}
+                      {origin === "全部品牌" ? t("catalog.allBrands") : formatBrandOrigin(origin, locale)}
                     </button>
                   ))}
                 </div>
@@ -267,6 +279,50 @@ export function MySpaceView({
           <section className="v2-panel-card">
             <h3>{t("mySpace.quickVanityTitle")}</h3>
             <p className="v2-hint-text">{t("mySpace.quickVanitySub")}</p>
+
+            <div className="v2-vanity-search-row">
+              <div className="v2-search-box">
+                <MagnifyingGlassIcon />
+                <input
+                  type="search"
+                  data-vanity-search
+                  value={vanityQuery}
+                  onChange={(e) => setVanityQuery(e.target.value)}
+                  placeholder={t("mySpace.vanitySearchPlaceholder")}
+                />
+              </div>
+
+              {vanityQuery.trim() ? (
+                vanitySearchResults.length === 0 ? (
+                  <p className="v2-hint-text">{t("mySpace.vanitySearchNoMatch")}</p>
+                ) : (
+                  <div className="v2-anchor-grid" data-vanity-search-results>
+                    {vanitySearchResults.map((sku) => {
+                      const status = db.vanityItems[sku.id];
+                      const active = Boolean(status);
+                      return (
+                        <button
+                          key={sku.id}
+                          type="button"
+                          data-search-vanity={sku.id}
+                          className={`v2-anchor-tile ${active ? "is-active" : ""}`}
+                          onClick={() => onSetVanityStatus(sku.id, active ? null : "owned")}
+                        >
+                          <span className="v2-swatch-dot" style={{ backgroundColor: sku.color }} />
+                          <div className="v2-anchor-copy">
+                            <strong>{formatBrandName(sku.brand, locale)}</strong>
+                            <span>{locale === "en-US" ? sku.name : sku.nameZh}</span>
+                            <small>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</small>
+                          </div>
+                          {active ? <CheckIcon className="v2-check-mark" /> : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )
+              ) : null}
+            </div>
+
             <div className="v2-anchor-grid">
               {quickVanitySkus.map((sku) => {
                 const status = db.vanityItems[sku.id];
@@ -281,7 +337,7 @@ export function MySpaceView({
                   >
                     <span className="v2-swatch-dot" style={{ backgroundColor: sku.color }} />
                     <div className="v2-anchor-copy">
-                      <strong>{sku.brand}</strong>
+                      <strong>{formatBrandName(sku.brand, locale)}</strong>
                       <span>{locale === "en-US" ? sku.name : sku.nameZh}</span>
                       <small>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</small>
                     </div>
@@ -308,7 +364,7 @@ export function MySpaceView({
                     />
                     <div>
                       <small>
-                        {sku.brand} · {t(`category.${sku.categoryId}`)}
+                        {formatBrandName(sku.brand, locale)} · {t(`category.${sku.categoryId}`)}
                       </small>
                       <strong>{locale === "en-US" ? sku.name : sku.nameZh}</strong>
                       <span>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</span>

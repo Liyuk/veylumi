@@ -2721,3 +2721,54 @@ a {
     bottom: 76px;
   }
 }
+
+.v2-page-header.is-tabs-only {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.v2-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-owned-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--v2-ok, #1b6e44);
+  background: rgba(27, 110, 68, 0.09);
+  border: 1px solid rgba(27, 110, 68, 0.24);
+  border-radius: 99px;
+  padding: 2px 9px;
+}
+
+.v2-live-budget-savings {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-accent-strong);
+  background: var(--v2-surface-soft);
+  border: 1px solid var(--v2-border);
+}
+
+.v2-vanity-search-row {
+  margin: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-vanity-search-row .v2-search-box {
+  max-width: 100%;
+}
+

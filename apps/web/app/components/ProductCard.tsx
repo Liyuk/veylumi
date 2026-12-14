@@ -20,7 +20,14 @@ import {
 import { products, skuById, skusBySpuId } from "../catalog-data";
 import { useI18n } from "../i18n";
 import { appHref } from "../lib/assets";
-import { MarketPriceTag, ProductImage, ProductLikeButton, SuitabilityBadge } from "./ui";
+import {
+  formatBrandName,
+  formatBrandOrigin,
+  MarketPriceTag,
+  ProductImage,
+  ProductLikeButton,
+  SuitabilityBadge,
+} from "./ui";
 
 export function ProductCard({
   sku,
@@ -89,12 +96,12 @@ export function ProductCard({
             label={`${activeSku.brand} ${activeSku.shade}`}
           />
         </div>
-        <span className="v2-brand-origin-tag">{activeSku.brandOrigin}</span>
+        <span className="v2-brand-origin-tag">{formatBrandOrigin(activeSku.brandOrigin, locale)}</span>
       </div>
 
       <div className="v2-product-body">
         <div className="v2-product-head-meta">
-          <span className="v2-brand-name">{activeSku.brand}</span>
+          <span className="v2-brand-name">{formatBrandName(activeSku.brand, locale)}</span>
           <span className="v2-category-pill">{t(`category.${activeSku.categoryId}`)}</span>
         </div>
 
@@ -147,13 +154,14 @@ export function ProductCard({
           <p className="v2-vanity-similar-hint">
             <LayersIcon />
             <span>
-              {t("studio.similarInVanity")} {similarOwned.brand} · {similarOwned.shade}
+              {t("studio.similarInVanity")} {formatBrandName(similarOwned.brand, locale)} ·{" "}
+              {locale === "en-US" ? similarOwned.shade : similarOwned.shadeZh || similarOwned.shade}
             </span>
           </p>
         ) : null}
 
         <div className="v2-product-footer">
-          <MarketPriceTag offer={suit.offer} cnyApprox={priceMeta.cnyApprox} />
+          <MarketPriceTag offer={suit.offer} cnyApprox={suit.offer.market === "CN" ? priceMeta.cnyApprox : null} />
 
           <div className="v2-card-actions" onClick={(e) => e.stopPropagation()}>
             <button

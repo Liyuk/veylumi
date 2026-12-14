@@ -74,6 +74,7 @@ export default function CatalogPage() {
 
             <CatalogView
               db={db}
+              hideHeader
               activeSubTab={subTab}
               onChangeSubTab={setSubTab}
               refSkuId={refSkuId}

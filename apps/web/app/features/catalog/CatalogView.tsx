@@ -17,7 +17,7 @@ import { products, skuById, tutorials } from "../../catalog-data";
 import type { LocalDb } from "../../local-db";
 import { useI18n } from "../../i18n";
 import { ProductCard } from "../../components/ProductCard";
-import { SuitabilityBadge, TutorialCard } from "../../components/ui";
+import { formatBrandName, formatBrandOrigin, SuitabilityBadge, TutorialCard } from "../../components/ui";
 
 export type CatalogSubTab = "beauty" | "accents" | "shade-lab";
 
@@ -37,6 +37,7 @@ const ACCENT_CATEGORIES: AccentCategoryId[] = ["jewelry", "bag"];
 
 export function CatalogView({
   db,
+  hideHeader = false,
   activeSubTab,
   onChangeSubTab,
   refSkuId,
@@ -53,6 +54,7 @@ export function CatalogView({
   onFindLocalDupe,
 }: {
   db: LocalDb;
+  hideHeader?: boolean;
   activeSubTab: CatalogSubTab;
   onChangeSubTab: (tab: CatalogSubTab) => void;
   refSkuId: number;
@@ -82,8 +84,8 @@ export function CatalogView({
   const beautySkus = useMemo(() => products.filter((s) => s.domain === "beauty"), []);
   const [crossBrandOnly, setCrossBrandOnly] = useState<boolean>(true);
 
-  const filteredSpuReps = useMemo(() => {
-    if (activeSubTab === "shade-lab") return [];
+  const { filteredSpuReps, filteredShadeCount } = useMemo(() => {
+    if (activeSubTab === "shade-lab") return { filteredSpuReps: [] as CatalogSku[], filteredShadeCount: 0 };
     const domain = activeSubTab === "accents" ? "accent" : "beauty";
     const query = search.trim().toLowerCase();
 
@@ -108,7 +110,7 @@ export function CatalogView({
       seenSpu.add(sku.spuId);
       out.push(sku);
     }
-    return out;
+    return { filteredSpuReps: out, filteredShadeCount: matchingSkus.length };
   }, [activeSubTab, categoryFilter, brandOrigin, skinFilter, priceTier, localOnly, market, search]);
 
   const refSku = skuById.get(refSkuId) ?? beautySkus[0];
@@ -139,11 +141,13 @@ export function CatalogView({
 
   return (
     <div className="v2-view-stack">
-      <section className="v2-page-header">
-        <div>
-          <h1>{t("catalog.title")}</h1>
-          <p>{t("catalog.subtitle")}</p>
-        </div>
+      <section className={`v2-page-header ${hideHeader ? "is-tabs-only" : ""}`}>
+        {!hideHeader ? (
+          <div>
+            <h1>{t("catalog.title")}</h1>
+            <p>{t("catalog.subtitle")}</p>
+          </div>
+        ) : null}
 
         <div className="v2-subtabs" role="tablist">
           <button
@@ -269,7 +273,7 @@ export function CatalogView({
             </div>
 
             <p className="v2-filter-count v2-num">
-              {t("catalog.countLabel", { count: filteredSpuReps.length })}
+              {t("catalog.countLabel", { spus: filteredSpuReps.length, shades: filteredShadeCount })}
             </p>
           </section>
 
@@ -315,7 +319,8 @@ export function CatalogView({
                 >
                   {beautySkus.map((sku) => (
                     <option key={sku.id} value={sku.id}>
-                      {sku.brand} · {locale === "en-US" ? sku.name : sku.nameZh} — {sku.shade}
+                      {formatBrandName(sku.brand, locale)} · {locale === "en-US" ? sku.name : sku.nameZh} —{" "}
+                      {locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}
                     </option>
                   ))}
                 </select>
@@ -347,7 +352,9 @@ export function CatalogView({
                 <span className="v2-swatch-block" style={{ backgroundColor: refSku.color }} />
                 <div>
                   <strong>
-                    {refSku.brand} · {locale === "en-US" ? refSku.name : refSku.nameZh} ({refSku.shade})
+                    {formatBrandName(refSku.brand, locale)} ·{" "}
+                    {locale === "en-US" ? refSku.name : refSku.nameZh} (
+                    {locale === "en-US" ? refSku.shade : refSku.shadeZh || refSku.shade})
                   </strong>
                   <small className="v2-num">
                     {refSku.color.toUpperCase()} · L*{refSku.colorLab.l} a*{refSku.colorLab.a} b*{refSku.colorLab.b} ·{" "}
@@ -367,7 +374,7 @@ export function CatalogView({
                       <span className="v2-swatch-block" style={{ backgroundColor: match.sku.color }} />
                       <div>
                         <small>
-                          {match.sku.brand} · {match.sku.brandOrigin}
+                          {formatBrandName(match.sku.brand, locale)} · {formatBrandOrigin(match.sku.brandOrigin, locale)}
                         </small>
                         <strong>{locale === "en-US" ? match.sku.name : match.sku.nameZh}</strong>
                         <span>{locale === "en-US" ? match.sku.shade : match.sku.shadeZh || match.sku.shade}</span>
@@ -433,7 +440,8 @@ export function CatalogView({
                 >
                   {beautySkus.map((sku) => (
                     <option key={sku.id} value={sku.id}>
-                      {sku.brand} · {sku.name} — {sku.shade}
+                      {formatBrandName(sku.brand, locale)} · {locale === "en-US" ? sku.name : sku.nameZh} —{" "}
+                      {locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}
                     </option>
                   ))}
                 </select>
@@ -447,7 +455,8 @@ export function CatalogView({
                 >
                   {beautySkus.map((sku) => (
                     <option key={sku.id} value={sku.id}>
-                      {sku.brand} · {sku.name} — {sku.shade}
+                      {formatBrandName(sku.brand, locale)} · {locale === "en-US" ? sku.name : sku.nameZh} —{" "}
+                      {locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}
                     </option>
                   ))}
                 </select>
@@ -462,7 +471,10 @@ export function CatalogView({
                     style={{ backgroundColor: splitComparison.skuA.color }}
                   >
                     <span>
-                      {splitComparison.skuA.brand} · {splitComparison.skuA.shade}
+                      {formatBrandName(splitComparison.skuA.brand, locale)} ·{" "}
+                      {locale === "en-US"
+                        ? splitComparison.skuA.shade
+                        : splitComparison.skuA.shadeZh || splitComparison.skuA.shade}
                     </span>
                     <small className="v2-num">{splitComparison.skuA.color.toUpperCase()}</small>
                   </div>
@@ -471,7 +483,10 @@ export function CatalogView({
                     style={{ backgroundColor: splitComparison.skuB.color }}
                   >
                     <span>
-                      {splitComparison.skuB.brand} · {splitComparison.skuB.shade}
+                      {formatBrandName(splitComparison.skuB.brand, locale)} ·{" "}
+                      {locale === "en-US"
+                        ? splitComparison.skuB.shade
+                        : splitComparison.skuB.shadeZh || splitComparison.skuB.shade}
                     </span>
                     <small className="v2-num">{splitComparison.skuB.color.toUpperCase()}</small>
                   </div>

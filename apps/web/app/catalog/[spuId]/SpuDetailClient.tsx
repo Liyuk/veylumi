@@ -24,7 +24,17 @@ import { useVeylumiStore } from "../../lib/use-veylumi-store";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AuthModal } from "../../components/AuthModal";
-import { MarketPriceTag, ProductImage, SuitabilityBadge, TutorialCard } from "../../components/ui";
+import {
+  formatBrandName,
+  formatBrandOrigin,
+  formatRetailerLabel,
+  formatSkuFinish,
+  formatSkuToneSummary,
+  MarketPriceTag,
+  ProductImage,
+  SuitabilityBadge,
+  TutorialCard,
+} from "../../components/ui";
 
 const VANITY_STATUSES: Array<{ value: VanityItemStatus; labelKey: string }> = [
   { value: "holy-grail", labelKey: "vanityStatus.holyGrail" },
@@ -109,7 +119,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
               <span>{t(`category.${activeSku.categoryId}`)}</span>
               <span>/</span>
               <span>
-                {activeSku.brand} · {locale === "en-US" ? activeSku.name : activeSku.nameZh}
+                {formatBrandName(activeSku.brand, locale)} · {locale === "en-US" ? activeSku.name : activeSku.nameZh}
               </span>
             </nav>
 
@@ -117,7 +127,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
               <div className="m2-pdp-gallery">
                 <ProductImage
                   src={activeSku.imageUrl}
-                  alt={`${activeSku.brand} ${activeSku.name}`}
+                  alt={`${formatBrandName(activeSku.brand, locale)} ${activeSku.name}`}
                   fallbackColor={activeSku.color}
                   label={activeSku.shade}
                   className="m2-pdp-img"
@@ -126,7 +136,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                   <span className="v2-swatch-block" style={{ backgroundColor: activeSku.color }} />
                   <div>
                     <strong>
-                      {activeSku.color.toUpperCase()} · {activeSku.tone}
+                      {activeSku.color.toUpperCase()} · {formatSkuToneSummary(activeSku, locale)}
                     </strong>
                     <small>
                       CIELAB L* {activeSku.colorLab.l} · a* {activeSku.colorLab.a} · b* {activeSku.colorLab.b}
@@ -138,7 +148,8 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
               <div className="m2-pdp-info">
                 <div>
                   <span className="v2-eyebrow">
-                    {activeSku.brand} · {activeSku.brandOrigin} · {t(`category.${activeSku.categoryId}`)}
+                    {formatBrandName(activeSku.brand, locale)} · {formatBrandOrigin(activeSku.brandOrigin, locale)} ·{" "}
+                    {t(`category.${activeSku.categoryId}`)}
                   </span>
                   <h1>{locale === "en-US" ? activeSku.name : activeSku.nameZh}</h1>
                   <p className="v2-shade-name" style={{ marginTop: 6 }}>
@@ -146,7 +157,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                     <strong>
                       {locale === "en-US" ? activeSku.shade : activeSku.shadeZh || activeSku.shade}
                     </strong>
-                    <span className="v2-tag-chip">{activeSku.finish}</span>
+                    <span className="v2-tag-chip">{formatSkuFinish(activeSku, locale)}</span>
                   </p>
                 </div>
 
@@ -192,7 +203,9 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                           : null
                       }
                     />
-                    <span className="v2-retailer-line">{cnOffer.retailer}</span>
+                    <span className="v2-retailer-line">
+                      {formatRetailerLabel(cnOffer.retailer, "CN", locale)}
+                    </span>
                     <a href={cnOffer.url} target="_blank" rel="noreferrer" className="v2-link-inline">
                       <span>{t("drawer.officialLink")}</span>
                       <ArrowTopRightIcon />
@@ -202,7 +215,9 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                   <div className={`v2-offer-box ${market === "US" ? "is-selected-market" : ""}`}>
                     <small>{t("drawer.usOffer")}</small>
                     <MarketPriceTag offer={usOffer} />
-                    <span className="v2-retailer-line">{usOffer.retailer}</span>
+                    <span className="v2-retailer-line">
+                      {formatRetailerLabel(usOffer.retailer, "US", locale)}
+                    </span>
                     <a href={usOffer.url} target="_blank" rel="noreferrer" className="v2-link-inline">
                       <span>{t("drawer.officialLink")}</span>
                       <ArrowTopRightIcon />
@@ -298,7 +313,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                         <span className="v2-swatch-block" style={{ backgroundColor: match.sku.color }} />
                         <div>
                           <small>
-                            {match.sku.brand} · {match.sku.brandOrigin}
+                            {formatBrandName(match.sku.brand, locale)} · {formatBrandOrigin(match.sku.brandOrigin, locale)}
                           </small>
                           <strong>{locale === "en-US" ? match.sku.name : match.sku.nameZh}</strong>
                           <span>{locale === "en-US" ? match.sku.shade : match.sku.shadeZh || match.sku.shade}</span>

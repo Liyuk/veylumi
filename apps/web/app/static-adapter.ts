@@ -192,6 +192,7 @@ export async function startStaticPhotoAnalysis(params: {
     shadeDepth: number;
     faceShape: string;
   } | null;
+  prioritizeVanity?: boolean;
   onStatus?: (status: "queued" | "running" | "completed") => void;
 }): Promise<{ db: LocalDb; analysis: AnalysisRecord; lookbook: LookbookRecord; thumbnailUrl: string | null }> {
   params.onStatus?.("queued");
@@ -286,6 +287,7 @@ export async function startStaticPhotoAnalysis(params: {
     allSkus: products,
     vanityMap: current.vanityItems,
     feedback: current.feedback,
+    prioritizeVanity: params.prioritizeVanity,
     lastPracticeCheckIn: getLatestCheckIn(current),
     photoAssetId: photoId,
     analysisJobId: analysisId,

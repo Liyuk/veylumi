@@ -20,12 +20,20 @@ test("server-renders the L1 Veylumi editorial landing page without skeleton plac
   const html = await response.text();
   assert.match(html, /<title>Veylumi — Personal Beauty (&amp;|&) Shade Intelligence<\/title>/i);
   assert.match(html, /data-landing-hero/);
+  assert.match(html, /data-veylumi-logo/);
+  assert.match(html, /favicon\.svg/);
+  assert.match(html, /favicon-32x32\.png/);
+  assert.match(html, /apple-touch-icon\.png/);
   assert.match(html, /hero-portrait\.jpg/);
   assert.match(html, /data-open-auth/);
   assert.match(html, /CN ¥/);
   assert.match(html, /中文/);
   assert.doesNotMatch(html, /href="\/admin"/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|sites-skeleton/);
+
+  const faviconSvg = await readFile(new URL("../apps/web/public/favicon.svg", import.meta.url), "utf8");
+  assert.doesNotMatch(faviconSvg, /#0C79D8/i);
+  assert.match(faviconSvg, /#D67393/i);
 });
 
 const catalog = JSON.parse(

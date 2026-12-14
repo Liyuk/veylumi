@@ -128,32 +128,74 @@ export async function exportLookCardPng(
   const ctx = canvas.getContext("2d");
   if (!ctx) return false;
 
-  // Warm paper canvas
-  ctx.fillStyle = "#FAF7F4";
+  // Style 2 Ice-Porcelain canvas
+  ctx.fillStyle = "#F8F9FC";
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Plum header banner
-  ctx.fillStyle = "#3E2833";
-  ctx.fillRect(60, 60, 960, 290);
+  // Dewy Sakura-Slate header banner with rounded corners
+  const bannerGrad = ctx.createLinearGradient(60, 60, 1020, 350);
+  bannerGrad.addColorStop(0, "#332B3A");
+  bannerGrad.addColorStop(1, "#5E384D");
+  ctx.fillStyle = bannerGrad;
+  ctx.beginPath();
+  ctx.roundRect(60, 60, 960, 290, 24);
+  ctx.fill();
 
-  ctx.fillStyle = "#DFAA99";
-  ctx.font = "600 22px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText("VEYLUMI LOOKBOOK CARD", 104, 126);
+  // Mini Luminous Veil jewel emblem inside header
+  const markGrad = ctx.createLinearGradient(104, 96, 152, 144);
+  markGrad.addColorStop(0, "#F2B4C8");
+  markGrad.addColorStop(0.55, "#D67393");
+  markGrad.addColorStop(1, "#8D3E5E");
+  ctx.fillStyle = markGrad;
+  ctx.beginPath();
+  ctx.roundRect(104, 96, 48, 48, 13);
+  ctx.fill();
 
-  ctx.fillStyle = "#FFFDFC";
-  ctx.font = "700 44px Georgia, serif";
-  ctx.fillText(look.title.slice(0, 28), 104, 198);
+  // Emblem Veil V + specular glint
+  ctx.fillStyle = "#FFFFFF";
+  ctx.beginPath();
+  ctx.moveTo(115.2, 111.5);
+  ctx.lineTo(121.4, 111.5);
+  ctx.lineTo(128.0, 133.6);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = "#EADAD7";
-  ctx.font = "400 24px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(`${look.harmonyPalette.seasonName} · ${look.subtitle}`.slice(0, 56), 104, 250);
+  ctx.fillStyle = "rgba(253, 234, 242, 0.78)";
+  ctx.beginPath();
+  ctx.moveTo(127.4, 132.0);
+  ctx.lineTo(137.0, 111.5);
+  ctx.lineTo(141.0, 111.5);
+  ctx.lineTo(128.0, 133.6);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = "#BFA9A2";
+  ctx.fillStyle = "#FFF9FB";
+  ctx.beginPath();
+  ctx.moveTo(128.8, 106.0);
+  ctx.lineTo(131.6, 111.2);
+  ctx.lineTo(128.8, 116.4);
+  ctx.lineTo(126.0, 111.2);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = "#F2B4C8";
+  ctx.font = "600 21px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.fillText("VEYLUMI · LOOKBOOK CARD", 168, 128);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "700 42px Georgia, serif";
+  ctx.fillText(look.title.slice(0, 28), 104, 204);
+
+  ctx.fillStyle = "#F4E2EA";
+  ctx.font = "400 23px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.fillText(`${look.harmonyPalette.seasonName} · ${look.subtitle}`.slice(0, 56), 104, 254);
+
+  ctx.fillStyle = "#D4BAC6";
   ctx.font = "400 20px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(`${market} · ${look.faceFraming.metalLabel}`, 104, 296);
+  ctx.fillText(`${market} · ${look.faceFraming.metalLabel}`, 104, 300);
 
   // Harmony Palette strip
-  ctx.fillStyle = "#24211F";
+  ctx.fillStyle = "#232630";
   ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
   ctx.fillText(locale === "zh-CN" ? "专属色彩和谐盘" : "HARMONY PALETTE", 64, 412);
 
@@ -162,16 +204,16 @@ export async function exportLookCardPng(
     const x = 64 + idx * 242;
     ctx.fillStyle = hex;
     ctx.fillRect(x, 434, 224, 110);
-    ctx.strokeStyle = "#E7E0DA";
+    ctx.strokeStyle = "#E5E9F2";
     ctx.lineWidth = 2;
     ctx.strokeRect(x, 434, 224, 110);
-    ctx.fillStyle = "#746D68";
+    ctx.fillStyle = "#626878";
     ctx.font = "500 18px monospace";
     ctx.fillText(hex.toUpperCase(), x, 572);
   });
 
   // Core SKUs list
-  ctx.fillStyle = "#24211F";
+  ctx.fillStyle = "#232630";
   ctx.font = "700 24px -apple-system, BlinkMacSystemFont, sans-serif";
   ctx.fillText(locale === "zh-CN" ? "核心推荐清单" : "CURATED SHADE & ACCENT PICKS", 64, 636);
 
@@ -193,9 +235,9 @@ export async function exportLookCardPng(
   slotPairs.slice(0, 6).forEach(([slotTitle, skuId], idx) => {
     const sku = skuById.get(skuId);
     const y = 668 + idx * 96;
-    ctx.fillStyle = "#FFFDFC";
+    ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(64, y, 952, 82);
-    ctx.strokeStyle = "#E7E0DA";
+    ctx.strokeStyle = "#E5E9F2";
     ctx.strokeRect(64, y, 952, 82);
 
     if (sku) {
@@ -204,23 +246,23 @@ export async function exportLookCardPng(
       ctx.arc(108, y + 41, 22, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#806F67";
+      ctx.fillStyle = "#626878";
       ctx.font = "600 17px -apple-system, sans-serif";
       ctx.fillText(`${slotTitle} · ${sku.brand}`, 152, y + 32);
 
-      ctx.fillStyle = "#24211F";
+      ctx.fillStyle = "#232630";
       ctx.font = "600 22px -apple-system, sans-serif";
       ctx.fillText(`${sku.nameZh} (${sku.shade})`.slice(0, 38), 152, y + 63);
 
       const price = formatMarketPrice(sku, market).primary;
-      ctx.fillStyle = "#B7654D";
+      ctx.fillStyle = "#C36381";
       ctx.font = "700 22px monospace";
       ctx.fillText(price, 830, y + 50);
     }
   });
 
   // Footer
-  ctx.fillStyle = "#806F67";
+  ctx.fillStyle = "#626878";
   ctx.font = "400 18px -apple-system, sans-serif";
   ctx.fillText(
     locale === "zh-CN"

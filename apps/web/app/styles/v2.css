@@ -105,35 +105,82 @@ a {
   height: 100dvh;
 }
 
+.v2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .v2-brand-lockup {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
   padding: 4px 6px;
+  color: var(--v2-ink);
+  transition: opacity 0.16s ease;
 }
 
-.v2-brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #e59ab2 0%, #c96f8e 100%);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-family: var(--veylumi-font-display);
-  font-weight: 700;
-  font-size: 18px;
+.v2-brand-lockup:hover .vl-mark {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 8px 16px rgba(214, 115, 147, 0.34));
 }
 
-.v2-brand-lockup strong {
+.vl-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #232630;
+  flex-shrink: 0;
+}
+
+.vl-logo--lg {
+  gap: 12px;
+}
+
+.vl-logo--sm {
+  gap: 8px;
+}
+
+.vl-logo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+
+.vl-mark {
   display: block;
-  font-size: 16px;
-  letter-spacing: 0.01em;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(214, 115, 147, 0.24));
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease;
 }
 
-.v2-brand-lockup span {
+.vl-wordmark {
   display: block;
+  flex-shrink: 0;
+}
+
+.vl-subtitle {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #7d8496;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.v2-brand-lockup .vl-subtitle {
   font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: none;
   color: var(--v2-muted);
 }
 

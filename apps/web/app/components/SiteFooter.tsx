@@ -2,6 +2,7 @@
 
 import { useI18n } from "../i18n";
 import { appHref } from "../lib/assets";
+import { VeylumiLogo } from "./BrandLogo";
 
 export function SiteFooter() {
   const { t } = useI18n();
@@ -10,12 +11,9 @@ export function SiteFooter() {
     <footer className="m2-footer">
       <div className="m2-footer-inner">
         <div className="m2-footer-brand">
-          <div className="m2-brand-pill">
-            <span className="m2-brand-mark" aria-hidden="true">
-              V
-            </span>
-            <span className="m2-brand-name">Veylumi</span>
-          </div>
+          <a href={appHref("/")} className="m2-brand-pill">
+            <VeylumiLogo size="lg" subtitle="DEWY SHADE ATELIER" />
+          </a>
           <p>{t("footer.tagline")}</p>
         </div>
 

@@ -15,6 +15,7 @@ import {
   type VanityItemStatus,
 } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
+import { VeylumiMark } from "./BrandLogo";
 
 const ANCHOR_SUGGESTION_IDS = [99, 112, 124, 130, 132, 1, 33, 45];
 
@@ -71,9 +72,12 @@ export function AuthModal({
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Content className="v2-dialog m2-auth-dialog" aria-describedby="m2-auth-desc">
         <div className="v2-dialog-head">
-          <div>
-            <span className="v2-eyebrow">VEYLUMI MEMBER ATELIER</span>
-            <Dialog.Title className="v2-dialog-title">{t("auth.modalTitle")}</Dialog.Title>
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+            <VeylumiMark size={30} />
+            <div>
+              <span className="v2-eyebrow">VEYLUMI MEMBER ATELIER</span>
+              <Dialog.Title className="v2-dialog-title">{t("auth.modalTitle")}</Dialog.Title>
+            </div>
           </div>
           <button type="button" className="v2-close-icon-btn" onClick={onClose} aria-label={t("common.close")}>
             <Cross2Icon />

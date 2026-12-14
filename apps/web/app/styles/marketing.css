@@ -40,31 +40,14 @@
 .m2-brand-pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   text-decoration: none;
   color: #232630;
   flex-shrink: 0;
 }
 
-.m2-brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #e59ab2 0%, #c96f8e 100%);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-family: var(--veylumi-font-display);
-  font-weight: 700;
-  font-size: 16px;
-  box-shadow: 0 4px 12px rgba(217, 124, 152, 0.25);
-}
-
-.m2-brand-name {
-  font-family: var(--veylumi-font-display);
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+.m2-brand-pill:hover .vl-mark {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 8px 16px rgba(214, 115, 147, 0.34));
 }
 
 .m2-desktop-nav {
@@ -869,8 +852,18 @@
     font-size: 11px;
   }
 
-  .m2-brand-name {
-    font-size: 16px;
+  .m2-header .vl-logo {
+    gap: 7px;
+  }
+
+  .m2-header .vl-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .m2-header .vl-wordmark {
+    height: 14px;
+    width: auto;
   }
 
   .m2-signin-btn span,

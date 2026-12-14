@@ -5,6 +5,7 @@ import { HamburgerMenuIcon, Cross1Icon, PersonIcon, LockClosedIcon } from "@radi
 import type { LocaleCode, MarketCode } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
 import { appHref } from "../lib/assets";
+import { VeylumiLogo } from "./BrandLogo";
 
 export type PublicRouteKey =
   | "home"
@@ -54,10 +55,7 @@ export function SiteHeader({
       <div className="m2-header-inner">
         <div className="m2-header-brand-row">
           <a href={appHref("/")} className="m2-brand-pill" data-brand-home>
-            <span className="m2-brand-mark" aria-hidden="true">
-              V
-            </span>
-            <span className="m2-brand-name">Veylumi</span>
+            <VeylumiLogo size="md" />
           </a>
 
           <nav className="m2-desktop-nav" aria-label={pick("全站导航", "Site Navigation")}>

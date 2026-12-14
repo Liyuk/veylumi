@@ -60,7 +60,10 @@ async function ensureDirectoryIndexes(rootDir) {
 
 const escapedBase = basePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const RE_ASSETS = new RegExp(`(?<!${escapedBase})(\\/assets\\/)`, "g");
-const RE_FAVICON = new RegExp(`(?<!${escapedBase})(\\/favicon\\.svg)`, "g");
+const RE_FAVICON = new RegExp(
+  `(?<!${escapedBase})(\\/(?:favicon\\.svg|favicon\\.ico|favicon-32x32\\.png|apple-touch-icon\\.png))`,
+  "g",
+);
 const RE_DEMO = new RegExp(`(?<!${escapedBase})(\\/demo\\/)`, "g");
 const RE_BRAND = new RegExp(`(?<!${escapedBase})(\\/brand\\/)`, "g");
 

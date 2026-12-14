@@ -14,6 +14,7 @@ import {
 import type { LocaleCode, MarketCode, PhotoAsset } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
 import { appHref } from "../lib/assets";
+import { VeylumiLogo } from "./BrandLogo";
 
 export type AppSectionId = "atelier" | "studio" | "catalog" | "me";
 
@@ -62,13 +63,7 @@ export function Shell({
     <div className="v2-app-shell">
       <aside className="v2-sidebar" aria-label={pick("主导航", "Primary Navigation")}>
         <a href={appHref("/")} className="v2-brand-lockup" style={{ textDecoration: "none" }}>
-          <div className="v2-brand-mark" aria-hidden="true">
-            V
-          </div>
-          <div>
-            <strong>{t("app.name")}</strong>
-            <span>{pick("← 返回官网首页", "← Brand Homepage")}</span>
-          </div>
+          <VeylumiLogo size="md" subtitle={pick("← 返回官网首页", "← Brand Homepage")} />
         </a>
 
         <nav className="v2-side-nav">

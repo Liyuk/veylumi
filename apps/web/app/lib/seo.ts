@@ -331,7 +331,12 @@ export function buildHomeJsonLd() {
       "@id": `${rootUrl}#organization`,
       name: SITE_NAME,
       url: rootUrl,
-      logo: absoluteAssetUrl("/favicon.svg"),
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteAssetUrl("/brand/logo-mark-512.png"),
+        width: 512,
+        height: 512,
+      },
       sameAs: ["https://github.com/Liyuk/veylumi"],
     },
     {

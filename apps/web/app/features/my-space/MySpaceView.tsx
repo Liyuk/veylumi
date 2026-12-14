@@ -1,0 +1,490 @@
+"use client";
+
+import { useState } from "react";
+import {
+  BackpackIcon,
+  CheckIcon,
+  ClipboardCopyIcon,
+  DownloadIcon,
+  LockClosedIcon,
+  TrashIcon,
+} from "@radix-ui/react-icons";
+import {
+  STYLE_ANCHOR_META,
+  TOP_NECKLINE_COLORS,
+  type BrandOriginFilter,
+  type CatalogSku,
+  type LookbookRecord,
+  type PriceTier,
+  type SkinProfile,
+  type StyleAnchor,
+  type StyleDNA,
+  type TopNecklineColorId,
+  type Undertone,
+  type VanityItemStatus,
+} from "../../../../../packages/domain";
+import { products, skuById } from "../../catalog-data";
+import { exportLookCardPng, formatLookMarkdown } from "../../lib/look-preview-svg";
+import { getPhotoThumbnail } from "../../lib/photo-storage";
+import type { LocalDb } from "../../local-db";
+import { useI18n } from "../../i18n";
+import { ProductCard } from "../../components/ProductCard";
+import { ProductImage } from "../../components/ui";
+
+export type MySpaceSubTab = "profile" | "vanity" | "wishlist" | "history" | "privacy";
+
+const QUICK_VANITY_IDS = [1, 7, 8, 22, 31, 41, 49, 55, 61, 69, 77, 82];
+
+const VANITY_STATUSES: Array<{ value: VanityItemStatus; labelKey: string }> = [
+  { value: "holy-grail", labelKey: "vanityStatus.holyGrail" },
+  { value: "owned", labelKey: "vanityStatus.owned" },
+  { value: "too-yellow", labelKey: "vanityStatus.tooYellow" },
+  { value: "too-dry", labelKey: "vanityStatus.tooDry" },
+  { value: "too-deep", labelKey: "vanityStatus.tooDeep" },
+];
+
+export function MySpaceView({
+  db,
+  activeSubTab,
+  onChangeSubTab,
+  onUpdateStyleDNA,
+  onSetVanityStatus,
+  onToggleSave,
+  onToggleVanity,
+  onSelectSku,
+  onFindLocalDupe,
+  onReopenLook,
+  onDeleteLook,
+  onClearAllData,
+  onNotify,
+}: {
+  db: LocalDb;
+  activeSubTab: MySpaceSubTab;
+  onChangeSubTab: (tab: MySpaceSubTab) => void;
+  onUpdateStyleDNA: (patch: Partial<StyleDNA>) => void;
+  onSetVanityStatus: (skuId: number, status: VanityItemStatus | null) => void;
+  onToggleSave: (skuId: number) => void;
+  onToggleVanity: (skuId: number) => void;
+  onSelectSku: (sku: CatalogSku) => void;
+  onFindLocalDupe: (sku: CatalogSku) => void;
+  onReopenLook: (look: LookbookRecord) => void;
+  onDeleteLook: (lookId: string) => void;
+  onClearAllData: () => void;
+  onNotify: (msg: string) => void;
+}) {
+  const { t, locale, formatDate, pick } = useI18n();
+  const market = db.settings.market;
+  const dna = db.styleDNA;
+
+  const [dnaDraft, setDnaDraft] = useState<StyleDNA>(dna);
+
+  const quickVanitySkus = products.filter((s) => QUICK_VANITY_IDS.includes(s.id));
+  const vanityEntries = Object.entries(db.vanityItems)
+    .map(([id, status]) => ({ sku: skuById.get(Number(id)), status }))
+    .filter((entry): entry is { sku: CatalogSku; status: VanityItemStatus } => Boolean(entry.sku));
+  const savedSkus = db.savedProductIds
+    .map((id) => skuById.get(id))
+    .filter((s): s is CatalogSku => Boolean(s));
+
+  return (
+    <div className="v2-view-stack">
+      <section className="v2-page-header">
+        <div>
+          <h1>{t("mySpace.title")}</h1>
+          <p>{t("mySpace.subtitle")}</p>
+        </div>
+
+        <div className="v2-subtabs" role="tablist">
+          {(
+            [
+              ["profile", t("mySpace.tabProfile")],
+              ["vanity", `${t("mySpace.tabVanity")} (${vanityEntries.length})`],
+              ["wishlist", `${t("mySpace.tabWishlist")} (${savedSkus.length})`],
+              ["history", `${t("mySpace.tabHistory")} (${db.lookbooks.length})`],
+              ["privacy", t("mySpace.tabPrivacy")],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              data-myspace-tab={id}
+              aria-selected={activeSubTab === id}
+              className={`v2-subtab-btn ${activeSubTab === id ? "is-active" : ""}`}
+              onClick={() => onChangeSubTab(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {activeSubTab === "profile" ? (
+        <section className="v2-panel-card">
+          <div className="v2-config-grid">
+            <div className="v2-field-group">
+              <label>{t("profile.undertone")}</label>
+              <div className="v2-pill-row">
+                {(
+                  [
+                    ["warm", t("profile.undertoneWarm")],
+                    ["neutral", t("profile.undertoneNeutral")],
+                    ["cool", t("profile.undertoneCool")],
+                  ] as const
+                ).map(([val, label]) => (
+                  <button
+                    key={val}
+                    type="button"
+                    className={`v2-pill-btn ${dnaDraft.undertone === val ? "is-active" : ""}`}
+                    onClick={() => setDnaDraft({ ...dnaDraft, undertone: val as Exclude<Undertone, "unknown"> })}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="v2-field-group">
+              <label>{t("profile.skin")}</label>
+              <div className="v2-pill-row">
+                {(
+                  [
+                    ["dry", t("profile.skinDry")],
+                    ["combination", t("profile.skinCombo")],
+                    ["oily", t("profile.skinOily")],
+                    ["normal", t("profile.skinNormal")],
+                  ] as const
+                ).map(([val, label]) => (
+                  <button
+                    key={val}
+                    type="button"
+                    className={`v2-pill-btn ${dnaDraft.skinProfile === val ? "is-active" : ""}`}
+                    onClick={() =>
+                      setDnaDraft({ ...dnaDraft, skinProfile: val as Exclude<SkinProfile, "unknown"> })
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="v2-field-group">
+              <label>{t("profile.styleAnchor")}</label>
+              <div className="v2-pill-row">
+                {(Object.keys(STYLE_ANCHOR_META) as StyleAnchor[]).map((anchor) => (
+                  <button
+                    key={anchor}
+                    type="button"
+                    className={`v2-pill-btn ${dnaDraft.styleAnchor === anchor ? "is-active" : ""}`}
+                    onClick={() => setDnaDraft({ ...dnaDraft, styleAnchor: anchor })}
+                  >
+                    {locale === "en-US" ? STYLE_ANCHOR_META[anchor].nameEn : STYLE_ANCHOR_META[anchor].nameZh}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="v2-field-group-inline">
+              <div>
+                <label>{t("profile.budget")}</label>
+                <div className="v2-pill-row">
+                  {(
+                    [
+                      ["all", t("profile.budgetAll")],
+                      ["budget", t("profile.budgetBudget")],
+                      ["mid", t("profile.budgetMid")],
+                      ["prestige", t("profile.budgetPrestige")],
+                    ] as const
+                  ).map(([tier, label]) => (
+                    <button
+                      key={tier}
+                      type="button"
+                      className={`v2-pill-btn ${dnaDraft.budgetTier === tier ? "is-active" : ""}`}
+                      onClick={() => setDnaDraft({ ...dnaDraft, budgetTier: tier as PriceTier })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label>{t("catalog.brandOrigin")}</label>
+                <div className="v2-pill-row">
+                  {(["全部品牌", "欧美", "日韩", "国货"] as BrandOriginFilter[]).map((origin) => (
+                    <button
+                      key={origin}
+                      type="button"
+                      className={`v2-pill-btn ${dnaDraft.preferredOrigin === origin ? "is-active" : ""}`}
+                      onClick={() => setDnaDraft({ ...dnaDraft, preferredOrigin: origin })}
+                    >
+                      {origin === "全部品牌" ? t("catalog.allBrands") : origin}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="v2-field-group">
+              <label>{t("topColor.stripLabel")}</label>
+              <div className="v2-drape-swatches">
+                {TOP_NECKLINE_COLORS.map((color) => (
+                  <button
+                    key={color.id}
+                    type="button"
+                    className={`v2-drape-chip ${dnaDraft.defaultTopColor === color.id ? "is-active" : ""}`}
+                    onClick={() =>
+                      setDnaDraft({ ...dnaDraft, defaultTopColor: color.id as TopNecklineColorId })
+                    }
+                  >
+                    <span className="v2-drape-swatch" style={{ backgroundColor: color.hex }} />
+                    <span>{locale === "en-US" ? color.nameEn : color.nameZh}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="v2-panel-foot">
+            <button
+              type="button"
+              className="v2-btn-primary"
+              onClick={() => {
+                onUpdateStyleDNA(dnaDraft);
+                onNotify(pick("已更新肤色与偏好档案，推荐已同步刷新。", "Beauty DNA updated."));
+              }}
+            >
+              <CheckIcon />
+              <span>{t("common.apply")}</span>
+            </button>
+          </div>
+        </section>
+      ) : null}
+
+      {activeSubTab === "vanity" ? (
+        <div className="v2-view-stack">
+          <section className="v2-panel-card">
+            <h3>{t("mySpace.quickVanityTitle")}</h3>
+            <p className="v2-hint-text">{t("mySpace.quickVanitySub")}</p>
+            <div className="v2-anchor-grid">
+              {quickVanitySkus.map((sku) => {
+                const status = db.vanityItems[sku.id];
+                const active = Boolean(status);
+                return (
+                  <button
+                    key={sku.id}
+                    type="button"
+                    data-quick-vanity={sku.id}
+                    className={`v2-anchor-tile ${active ? "is-active" : ""}`}
+                    onClick={() => onSetVanityStatus(sku.id, active ? null : "owned")}
+                  >
+                    <span className="v2-swatch-dot" style={{ backgroundColor: sku.color }} />
+                    <div className="v2-anchor-copy">
+                      <strong>{sku.brand}</strong>
+                      <span>{locale === "en-US" ? sku.name : sku.nameZh}</span>
+                      <small>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</small>
+                    </div>
+                    {active ? <CheckIcon className="v2-check-mark" /> : null}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {vanityEntries.length === 0 ? (
+            <div className="v2-empty-card">{t("mySpace.vanityEmpty")}</div>
+          ) : (
+            <div className="v2-vanity-list">
+              {vanityEntries.map(({ sku, status }) => (
+                <article key={sku.id} className="v2-vanity-row">
+                  <button type="button" className="v2-vanity-sku-link" onClick={() => onSelectSku(sku)}>
+                    <ProductImage
+                      src={sku.imageUrl}
+                      alt={sku.name}
+                      fallbackColor={sku.color}
+                      label={sku.shade}
+                      className="v2-step-sku-thumb"
+                    />
+                    <div>
+                      <small>
+                        {sku.brand} · {t(`category.${sku.categoryId}`)}
+                      </small>
+                      <strong>{locale === "en-US" ? sku.name : sku.nameZh}</strong>
+                      <span>{locale === "en-US" ? sku.shade : sku.shadeZh || sku.shade}</span>
+                    </div>
+                  </button>
+
+                  <div className="v2-vanity-status-pills">
+                    {VANITY_STATUSES.map((entry) => (
+                      <button
+                        key={entry.value}
+                        type="button"
+                        className={`v2-pill-btn ${status === entry.value ? "is-active" : ""}`}
+                        onClick={() => onSetVanityStatus(sku.id, entry.value)}
+                      >
+                        <BackpackIcon />
+                        <span>{t(entry.labelKey)}</span>
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="v2-btn-ghost"
+                      onClick={() => onSetVanityStatus(sku.id, null)}
+                      aria-label={t("common.delete")}
+                    >
+                      <TrashIcon />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : null}
+
+      {activeSubTab === "wishlist" ? (
+        savedSkus.length === 0 ? (
+          <div className="v2-empty-card">{t("mySpace.wishlistEmpty")}</div>
+        ) : (
+          <div className="v2-product-grid">
+            {savedSkus.map((sku) => (
+              <ProductCard
+                key={sku.id}
+                sku={sku}
+                styleDNA={dna}
+                market={market}
+                vanityItems={db.vanityItems}
+                savedProductIds={db.savedProductIds}
+                feedback={db.feedback}
+                onSelectSku={onSelectSku}
+                onToggleSave={onToggleSave}
+                onToggleVanity={onToggleVanity}
+                onFindLocalDupe={onFindLocalDupe}
+              />
+            ))}
+          </div>
+        )
+      ) : null}
+
+      {activeSubTab === "history" ? (
+        db.lookbooks.length === 0 ? (
+          <div className="v2-empty-card">{t("mySpace.historyEmpty")}</div>
+        ) : (
+          <div className="v2-history-list">
+            {db.lookbooks.map((look) => (
+              <article key={look.id} className="v2-history-card">
+                <div className="v2-history-info">
+                  <div className="v2-moodboard-tags">
+                    <span className="v2-tag-chip">{look.harmonyPalette.seasonName}</span>
+                    <span className="v2-tag-chip v2-num">{formatDate(look.createdAt)}</span>
+                    {look.practiceCheckIn ? (
+                      <span className="v2-checkin-badge">{look.practiceCheckIn}</span>
+                    ) : null}
+                  </div>
+                  <h3>{look.title}</h3>
+                  <p>{look.subtitle}</p>
+                  <div className="v2-palette-dots">
+                    {look.harmonyPalette.makeupColors.map((hex) => (
+                      <span key={hex} className="v2-harmony-dot" style={{ backgroundColor: hex }} />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="v2-history-actions">
+                  <button type="button" className="v2-btn-primary" onClick={() => onReopenLook(look)}>
+                    {t("mySpace.reopenLook")}
+                  </button>
+                  <button
+                    type="button"
+                    className="v2-btn-secondary"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(formatLookMarkdown(look, skuById, market, locale));
+                      onNotify(t("common.copied"));
+                    }}
+                  >
+                    <ClipboardCopyIcon />
+                    <span>{t("common.copy")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="v2-btn-secondary"
+                    onClick={() => void exportLookCardPng(look, skuById, market, locale)}
+                  >
+                    <DownloadIcon />
+                    <span>PNG</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="v2-btn-ghost"
+                    aria-label={t("common.delete")}
+                    onClick={() => onDeleteLook(look.id)}
+                  >
+                    <TrashIcon />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      ) : null}
+
+      {activeSubTab === "privacy" ? (
+        <section className="v2-panel-card" data-privacy-audit>
+          <div className="v2-privacy-banner">
+            <LockClosedIcon />
+            <div>
+              <h3>{t("privacy.auditTitle")}</h3>
+              <p>{t("mySpace.retentionPolicyCopy")}</p>
+            </div>
+            <button type="button" data-clear-all-btn className="v2-btn-danger" onClick={onClearAllData}>
+              <TrashIcon />
+              <span>{t("privacy.clearAllBtn")}</span>
+            </button>
+          </div>
+
+          {db.photos.length === 0 ? (
+            <div className="v2-empty-card">{t("mySpace.auditEmpty")}</div>
+          ) : (
+            <div className="v2-audit-table-wrap">
+              <table className="v2-audit-table">
+                <thead>
+                  <tr>
+                    <th>{t("mySpace.auditTableTime")}</th>
+                    <th>{t("mySpace.auditTableAction")}</th>
+                    <th>{t("mySpace.auditTableTarget")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {db.photos.map((photo) => {
+                    const thumb = getPhotoThumbnail(photo.id);
+                    return (
+                      <tr key={photo.id}>
+                        <td className="v2-num">{formatDate(photo.createdAt)}</td>
+                        <td>
+                          <span className={`v2-channel-pill ${photo.deletedAt ? "is-local" : "is-cross"}`}>
+                            {photo.deletedAt
+                              ? pick("原图已丢弃 / 已清除", "Original Discarded")
+                              : pick("3天本地缩略图留存中", "3-Day Local Thumb Active")}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="v2-audit-target-cell">
+                            {thumb ? <img src={thumb} alt={photo.name} className="v2-audit-thumb" /> : null}
+                            <span>
+                              {photo.name} ({Math.round(photo.size / 1024)} KB)
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ) : null}
+    </div>
+  );
+}

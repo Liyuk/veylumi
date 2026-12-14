@@ -11,17 +11,35 @@ function publicJob(job) {
   return safeJob;
 }
 
-function now() { return new Date().toISOString(); }
-function inputSummary(input = {}) { return { filename: input.filename ?? "upload", mimeType: input.mimeType ?? "unknown", size: Number(input.size ?? 0) }; }
+function now() {
+  return new Date().toISOString();
+}
+
+function inputSummary(input = {}) {
+  return {
+    filename: input.filename ?? "upload",
+    mimeType: input.mimeType ?? "unknown",
+    size: Number(input.size ?? 0),
+  };
+}
+
 function publicError(error) {
   const message = error instanceof Error ? error.message : "分析任务失败";
-  if (/OPENAI_API_KEY|OpenAI API|API 失败|网络请求|Codex CLI|stderr|超时|连接失败|schema|Upstream/i.test(message)) return "分析服务暂时不可用，请稍后重试";
+  if (/OPENAI_API_KEY|OpenAI API|API 失败|网络请求|Codex CLI|stderr|超时|连接失败|schema|Upstream|byok|Bearer|sk-/i.test(message)) {
+    return "分析服务暂时不可用，请稍后重试";
+  }
   return message.slice(0, 240);
 }
 
-export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jobs.json"), runner, maxAttempts = 3, retryDelayMs = 250, maxConcurrent = 1 } = {}) {
+export function createAnalysisQueue({
+  filePath = path.resolve(".data/analysis-jobs.json"),
+  runner,
+  maxAttempts = 3,
+  retryDelayMs = 250,
+  maxConcurrent = 1,
+} = {}) {
   const jobs = new Map();
-  // 完整图片输入只保存在内存：排队/运行阶段不把 base64 落盘（隐私），重启后依赖输入的任务直接失败。
+  // 完整图片输入与可选 BYOK 会话凭据仅保存在内存：绝不落盘到队列文件，也不输出到日志。
   const memoryInputs = new Map();
   const subscribers = new Map();
   const waiting = [];
@@ -29,7 +47,10 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
   let writeQueue = Promise.resolve();
 
   function enqueueWrite(task) {
-    writeQueue = writeQueue.catch(() => undefined).then(task).catch((error) => console.error("[analysis-jobs] 持久化失败", error));
+    writeQueue = writeQueue
+      .catch(() => undefined)
+      .then(task)
+      .catch((error) => console.error("[analysis-jobs] 持久化失败", error));
     return writeQueue;
   }
 
@@ -63,13 +84,30 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
     if (!job || terminalStatuses.has(job.status)) return;
     const input = memoryInputs.get(jobId) ?? null;
     if (!input) {
-      await update(jobId, { status: "failed", completedAt: now(), error: "服务重启后图片输入已不可用，请重新上传", input: inputSummary(job.input) });
+      await update(jobId, {
+        status: "failed",
+        completedAt: now(),
+        error: "服务重启后图片输入已不可用，请重新上传",
+        input: inputSummary(job.input),
+      });
       return;
     }
-    await update(jobId, { status: "running", startedAt: job.startedAt ?? now(), attempts: job.attempts + 1, nextAttemptAt: null, error: null });
+    await update(jobId, {
+      status: "running",
+      startedAt: job.startedAt ?? now(),
+      attempts: job.attempts + 1,
+      nextAttemptAt: null,
+      error: null,
+    });
     try {
       const result = await runner(input, { jobId });
-      await update(jobId, { status: "completed", completedAt: now(), result, error: null, input: inputSummary(input) });
+      await update(jobId, {
+        status: "completed",
+        completedAt: now(),
+        result,
+        error: null,
+        input: inputSummary(input),
+      });
       memoryInputs.delete(jobId);
     } catch (error) {
       const message = publicError(error);
@@ -79,7 +117,12 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
         await update(jobId, { status: "queued", error: message, nextAttemptAt });
         schedule(jobId, retryDelayMs);
       } else {
-        await update(jobId, { status: "failed", completedAt: now(), error: message, input: inputSummary(input) });
+        await update(jobId, {
+          status: "failed",
+          completedAt: now(),
+          error: message,
+          input: inputSummary(input),
+        });
         memoryInputs.delete(jobId);
       }
     }
@@ -87,7 +130,10 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
 
   function schedule(jobId, delay = 0) {
     setTimeout(() => {
-      if (active >= maxConcurrent) { waiting.push(jobId); return; }
+      if (active >= maxConcurrent) {
+        waiting.push(jobId);
+        return;
+      }
       active += 1;
       void execute(jobId).finally(() => {
         active -= 1;
@@ -103,17 +149,23 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
       for (const savedJob of Array.isArray(saved.jobs) ? saved.jobs : []) {
         let recovered = savedJob;
         if (savedJob.status === "running" || savedJob.status === "queued") {
-          // 恢复后内存没有原图，无法重跑图片分析 → 直接失败，避免静默重跑。
-          recovered = { ...savedJob, status: "failed", completedAt: now(), error: "服务重启后图片输入已不可用，请重新上传" };
+          recovered = {
+            ...savedJob,
+            status: "failed",
+            completedAt: now(),
+            error: "服务重启后图片输入已不可用，请重新上传",
+          };
         }
         jobs.set(recovered.jobId, recovered);
       }
-    } catch { /* First run has no queue file. */ }
+    } catch {
+      /* First run has no queue file. */
+    }
   })();
 
   return {
     ready,
-    async create(input, { idempotencyKey = null } = {}) {
+    async create(input, { idempotencyKey = null, runtimeMeta = null } = {}) {
       await ready;
       if (idempotencyKey) {
         const existing = [...jobs.values()].find((job) => job.idempotencyKey === idempotencyKey);
@@ -135,25 +187,40 @@ export function createAnalysisQueue({ filePath = path.resolve(".data/analysis-jo
         input: inputSummary(input),
       };
       jobs.set(job.jobId, job);
-      memoryInputs.set(job.jobId, input);
+      memoryInputs.set(job.jobId, runtimeMeta ? { ...input, ...runtimeMeta } : input);
       await persist();
       emit(job);
       schedule(job.jobId);
       return publicJob(job);
     },
-    get(jobId) { return publicJob(jobs.get(jobId)) ?? null; },
-    flush() { return writeQueue; },
+    get(jobId) {
+      return publicJob(jobs.get(jobId)) ?? null;
+    },
+    flush() {
+      return writeQueue;
+    },
     subscribe(jobId, listener) {
       if (!jobs.has(jobId)) return () => {};
       const listeners = subscribers.get(jobId) ?? new Set();
       listeners.add(listener);
       subscribers.set(jobId, listeners);
-      return () => { listeners.delete(listener); if (!listeners.size) subscribers.delete(jobId); };
+      return () => {
+        listeners.delete(listener);
+        if (!listeners.size) subscribers.delete(jobId);
+      };
     },
     async clearPreview(jobId) {
       const current = jobs.get(jobId);
       if (!current || !current.result) return null;
-      return update(jobId, { result: { ...current.result, previewImageUrl: null, imageProvider: null, imageModel: null, previewDisclosure: null } });
+      return update(jobId, {
+        result: {
+          ...current.result,
+          previewImageUrl: null,
+          imageProvider: null,
+          imageModel: null,
+          previewDisclosure: null,
+        },
+      });
     },
   };
 }

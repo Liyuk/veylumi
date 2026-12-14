@@ -1,0 +1,1330 @@
+{
+  "fetchedAt": "2026-12-13T20:54:15.540Z",
+  "storeCount": 16,
+  "spuCount": 40,
+  "skuCount": 98,
+  "items": [
+    {
+      "spuId": "spu-rare-soft-pinch-blush",
+      "brandKey": "rarebeauty",
+      "handle": "soft-pinch-liquid-blush",
+      "titleEn": "Soft Pinch Liquid Blush",
+      "productUrl": "https://www.rarebeauty.com/products/soft-pinch-liquid-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/ECOMM-SP-LIQUID-BLUSH-DEWY-HOPE.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Hope",
+          "externalVariantId": "43734829695111",
+          "externalSku": "FGPSPB009DF1",
+          "variantTitle": "Hope",
+          "priceUsd": 25,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/ECOMM-SP-LIQUID-BLUSH-DEWY-HOPE.jpg"
+        },
+        {
+          "match": "Happy",
+          "externalVariantId": "43734829465735",
+          "externalSku": "FGPSPB002DF2",
+          "variantTitle": "Happy",
+          "priceUsd": 25,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/ECOMM-SP-LIQUID-BLUSH-DEWY-HAPPY.jpg"
+        },
+        {
+          "match": "Bliss",
+          "externalVariantId": "43734829564039",
+          "externalSku": "FGPSPB006MF2",
+          "variantTitle": "Bliss",
+          "priceUsd": 25,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/ECOMM-SP-LIQUID-BLUSH-MATTE-BLISS.jpg"
+        },
+        {
+          "match": "Worth",
+          "externalVariantId": "43734829826183",
+          "externalSku": "FGPSPB013DF1",
+          "variantTitle": "Worth",
+          "priceUsd": 25,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/ECOMM-SP-LIQUID-BLUSH-DEWY-WORTH.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tower28-beachplease",
+      "brandKey": "tower28",
+      "handle": "beachplease-luminous-tinted-balm-blush",
+      "titleEn": "BeachPlease Cream Blush",
+      "productUrl": "https://www.tower28beauty.com/products/beachplease-luminous-tinted-balm-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/FINEST_HOUR-PDP_1.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Magic Hour",
+          "externalVariantId": "12994048819255",
+          "externalSku": "T004-01-0003",
+          "variantTitle": "Magic Hour",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/BeachPlease_20Magic_20Hour_90ccf943-90c1-4d08-b927-64bf2dae2b60.webp"
+        },
+        {
+          "match": "Dream Hour",
+          "externalVariantId": "40202215358519",
+          "externalSku": "T004-09-0000",
+          "variantTitle": "Dream Hour",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/BeachPlease_20Dream_20Hour.webp"
+        },
+        {
+          "match": "Happy Hour",
+          "externalVariantId": "12994130935863",
+          "externalSku": "T004-03-0003",
+          "variantTitle": "Happy Hour",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/BeachPlease_20Happy_20Hour.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-cream-cheek",
+      "brandKey": "canmake",
+      "handle": "canmake-cream-cheek",
+      "titleEn": "CANMAKE Cream Cheek",
+      "productUrl": "https://canmakeusa.com/products/canmake-cream-cheek",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/5_dbae3dfe-d8f2-4f7f-a9f3-63439d67de1f.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "05 Sweet Apricot",
+          "externalVariantId": "41169498406993",
+          "externalSku": "4901008302966",
+          "variantTitle": "05 Sweet Apricot",
+          "priceUsd": 12.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/5_dbae3dfe-d8f2-4f7f-a9f3-63439d67de1f.jpg"
+        },
+        {
+          "match": "16 Almmond Terracotta",
+          "externalVariantId": "41169498505297",
+          "externalSku": "4901008310879",
+          "variantTitle": "16 Almmond Terracotta",
+          "priceUsd": 12.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/16_9cab2b10-4cbd-4c42-a82c-691dcd88ccec.jpg"
+        },
+        {
+          "match": "23 Cupid Pink",
+          "externalVariantId": "42020555227217",
+          "externalSku": "4901008313016",
+          "variantTitle": "23 Cupid Pink",
+          "priceUsd": 12.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/23.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-flowerknows-blush",
+      "brandKey": "flowerknows",
+      "handle": "snow-ballet-air-blush",
+      "titleEn": "Snow Ballet Air Blush",
+      "productUrl": "https://flowerknows.co/products/snow-ballet-air-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/01_a4bb4a12-d24f-4a29-9bfd-010544275e8c.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "01 Snowy Strawberry",
+          "externalVariantId": "64516881449329",
+          "externalSku": "6979163473140",
+          "variantTitle": "01 Snowy Strawberry",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/01_a4bb4a12-d24f-4a29-9bfd-010544275e8c.jpg"
+        },
+        {
+          "match": "03 Chiffon Ballet",
+          "externalVariantId": "64516881514865",
+          "externalSku": "6979163473379",
+          "variantTitle": "03 Chiffon Ballet",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/03_d2662d53-f8ff-4c2a-ac91-a04d50b63343.jpg"
+        },
+        {
+          "match": "04 Snow Dancer",
+          "externalVariantId": "64516881547633",
+          "externalSku": "6979163473386",
+          "variantTitle": "04 Snow Dancer",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/04_a0fbdc9f-ee2f-403a-8e8e-aea9f7f30478.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-kosas-revealer-foundation",
+      "brandKey": "kosas",
+      "handle": "revealer-skin-improving-foundation-spf-25",
+      "titleEn": "Revealer Skin-Improving Foundation SPF 25",
+      "productUrl": "https://kosas.com/products/revealer-skin-improving-foundation-spf-25",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/products/100.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Very Light Neutral 110",
+          "externalVariantId": "39762280120377",
+          "externalSku": "18_02",
+          "variantTitle": "Very Light Neutral 110",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/products/110.jpg"
+        },
+        {
+          "match": "Very Light Cool 120",
+          "externalVariantId": "39762280153145",
+          "externalSku": "18_03",
+          "variantTitle": "Very Light Cool 120",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/products/120.jpg"
+        },
+        {
+          "match": "Light Neutral Warm 130",
+          "externalVariantId": "39762280185913",
+          "externalSku": "18_04",
+          "variantTitle": "Light Neutral Warm 130",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/products/130.jpg"
+        },
+        {
+          "match": "Light Neutral 140",
+          "externalVariantId": "39762280218681",
+          "externalSku": "18_05",
+          "variantTitle": "Light Neutral 140",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/products/140.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-rare-longwear-foundation",
+      "brandKey": "rarebeauty",
+      "handle": "true-to-myself-natural-matte-longwear-foundation",
+      "titleEn": "True to Myself Natural Matte Longwear Foundation",
+      "productUrl": "https://www.rarebeauty.com/products/true-to-myself-natural-matte-longwear-foundation",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/SU26-ECOMM-TTM-MATTE-FOUNDATION-SHADE-1.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "1 Fair Neutral",
+          "externalVariantId": "44024686739591",
+          "externalSku": "FGPFA50007F1",
+          "variantTitle": "1 Fair Neutral",
+          "priceUsd": 38,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/SU26-ECOMM-TTM-MATTE-FOUNDATION-SHADE-1.jpg"
+        },
+        {
+          "match": "2 Fair Warm",
+          "externalVariantId": "44024686772359",
+          "externalSku": "FGPFA50008F1",
+          "variantTitle": "2 Fair Warm",
+          "priceUsd": 38,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/SU26-ECOMM-TTM-MATTE-FOUNDATION-SHADE-2.jpg"
+        },
+        {
+          "match": "3 Fair Cool",
+          "externalVariantId": "44024686805127",
+          "externalSku": "FGPFA50009F1",
+          "variantTitle": "3 Fair Cool",
+          "priceUsd": 38,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/SU26-ECOMM-TTM-MATTE-FOUNDATION-SHADE-3.jpg"
+        },
+        {
+          "match": "7 Light Warm",
+          "externalVariantId": "44024686936199",
+          "externalSku": "FGPFA50013F1",
+          "variantTitle": "7 Light Warm",
+          "priceUsd": 38,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/files/SU26-ECOMM-TTM-MATTE-FOUNDATION-SHADE-7.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tower28-sunnydays",
+      "brandKey": "tower28",
+      "handle": "sunnydays-tinted-spf",
+      "titleEn": "SunnyDays™ Tinted SPF 30",
+      "productUrl": "https://www.tower28beauty.com/products/sunnydays-tinted-spf",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/SunnyDays_20_E2_80_94_C2_A0Shade_2018_8d81dc02-f979-4596-9f56-d0e869ef2a86.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "10 Larchmont",
+          "externalVariantId": "39487644827703",
+          "externalSku": "T020-02-0000",
+          "variantTitle": "10 Larchmont",
+          "priceUsd": 32,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/SunnyDays_20_E2_80_94_C2_A0Shade_2010.webp"
+        },
+        {
+          "match": "13 La Cienega",
+          "externalVariantId": "40161690746935",
+          "externalSku": "T020-15-0000",
+          "variantTitle": "13 La Cienega",
+          "priceUsd": 32,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/SunnyDays_20_E2_80_94_C2_A0Shade_2013_1235c3b7-6bb6-4e77-a2f7-0e82074a316c.webp"
+        },
+        {
+          "match": "15 Melrose",
+          "externalVariantId": "39487646203959",
+          "externalSku": "T020-03-0000",
+          "variantTitle": "15 Melrose",
+          "priceUsd": 32,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/SunnyDays_20_E2_80_94_C2_A0Shade_2015.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-cushion",
+      "brandKey": "canmake",
+      "handle": "canmake-fit-glow-cushion-new",
+      "titleEn": "CANMAKE Fit Glow Cushion",
+      "productUrl": "https://canmakeusa.com/products/canmake-fit-glow-cushion-new",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/4901008314464_S_1m.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "01 Light",
+          "externalVariantId": "42589661102161",
+          "externalSku": "4901008312804",
+          "variantTitle": "01 Light",
+          "priceUsd": 27,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/4901008314464_S_1m.jpg"
+        },
+        {
+          "match": "02 Natural",
+          "externalVariantId": "42589661134929",
+          "externalSku": "4901008312811",
+          "variantTitle": "02 Natural",
+          "priceUsd": 27,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/4901008314464_S_1m.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-glossier-stretch-concealer",
+      "brandKey": "glossier",
+      "handle": "stretch-balm-concealer",
+      "titleEn": "Stretch Balm Concealer",
+      "productUrl": "https://www.glossier.com/products/stretch-balm-concealer",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-stretch-concealer-very-deep-4-carousel-01.png",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Very Light 2",
+          "externalVariantId": "43957671690485",
+          "externalSku": "SCO-380-00-00",
+          "variantTitle": "Very Light 2",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-stretch-concealer-verylight-2-carousel-01.png"
+        },
+        {
+          "match": "Very Light 3",
+          "externalVariantId": "43957671657717",
+          "externalSku": "SCO-381-00-00",
+          "variantTitle": "Very Light 3",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-stretch-concealer-verylight-3-carousel-01.png"
+        },
+        {
+          "match": "Light 1",
+          "externalVariantId": "43957671592181",
+          "externalSku": "SCO-383-00-00",
+          "variantTitle": "Light 1",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-stretch-concealer-light-1-carousel-01.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tower28-swipe-concealer",
+      "brandKey": "tower28",
+      "handle": "swipe-serum-concealer",
+      "titleEn": "Swipe Serum Concealer®",
+      "productUrl": "https://www.tower28beauty.com/products/swipe-serum-concealer",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A001_3100a3f8-0eff-4bdf-811d-4d351c67fd02.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "1.0 BH",
+          "externalVariantId": "40197401018423",
+          "externalSku": "T034-01-0000",
+          "variantTitle": "1.0 BH",
+          "priceUsd": 24,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A001_3100a3f8-0eff-4bdf-811d-4d351c67fd02.webp"
+        },
+        {
+          "match": "1.5 BW",
+          "externalVariantId": "42090160062519",
+          "externalSku": "T034-23-0000",
+          "variantTitle": "1.5 BW",
+          "priceUsd": 24,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/01_PACKSHOT_-_1.5_BW_7d646d12-bc9e-4996-bd88-426b077bad67.png"
+        },
+        {
+          "match": "2.0 BU",
+          "externalVariantId": "40197401051191",
+          "externalSku": "T034-02-0001",
+          "variantTitle": "2.0 BU",
+          "priceUsd": 24,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/2926/6108/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A002_a0bb19f8-32e2-449a-8911-f658f90c79e1.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-judydoll-concealer",
+      "brandKey": "judydoll",
+      "handle": "skin-melt-multi-use-concealer",
+      "titleEn": "Skin Melt Multi-Use Concealer",
+      "productUrl": "https://judydoll.com/products/skin-melt-multi-use-concealer",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/77ad065df0cdbabb08cf4475f046f61b_229e3c0c-8ad2-472a-903c-68bc7313d661.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "#00 Fair",
+          "externalVariantId": "49995118575893",
+          "externalSku": "6978647805057",
+          "variantTitle": "#00 Fair",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/00_6ac40b81-b96f-4932-8404-adcfd3cb6b80.webp"
+        },
+        {
+          "match": "#01 Light",
+          "externalVariantId": "49995118608661",
+          "externalSku": "6978647805064",
+          "variantTitle": "#01 Light",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/01_e720dfad-a621-49ed-88a2-ba0aa47138bd.webp"
+        },
+        {
+          "match": "#02 Vanilla",
+          "externalVariantId": "49995118641429",
+          "externalSku": "6978647805071",
+          "variantTitle": "#02 Vanilla",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/02_1_3b6ca7ae-9bc2-48e2-b30a-74dfdd0ac4c7.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-milk-hydro-grip",
+      "brandKey": "milk",
+      "handle": "hydro-grip-hydrating-face-primer",
+      "titleEn": "Hydro Grip Hydrating Primer",
+      "productUrl": "https://www.milkmakeup.com/products/hydro-grip-hydrating-face-primer",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0572/3645/5609/files/Hydrogrip.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Full",
+          "externalVariantId": "41249136804025",
+          "externalSku": "1505",
+          "variantTitle": "Full",
+          "priceUsd": 38,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0572/3645/5609/files/Hydrogrip_81a00cff-f101-4292-b3d3-8409cf27656e.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-moist-primer",
+      "brandKey": "canmake",
+      "handle": "canmake-moist-prism-primer",
+      "titleEn": "CANMAKE Moist Prism Primer",
+      "productUrl": "https://canmakeusa.com/products/canmake-moist-prism-primer",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/01_1_82117e26-83e0-41ef-b42f-bd5d867a1d48.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "[01] Light Beige",
+          "externalVariantId": "58348787171409",
+          "externalSku": "4901008312385",
+          "variantTitle": "[01] Light Beige",
+          "priceUsd": 16.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/01_1_82117e26-83e0-41ef-b42f-bd5d867a1d48.jpg"
+        },
+        {
+          "match": "[02] Sweet Pink",
+          "externalVariantId": "58348787204177",
+          "externalSku": "4901008312392",
+          "variantTitle": "[02] Sweet Pink",
+          "priceUsd": 16.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/02_1.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-milk-blur-stick",
+      "brandKey": "milk",
+      "handle": "pore-eclipse-matte-blur-stick",
+      "titleEn": "Pore Eclipse Non-Comedogenic Matte Blur Stick",
+      "productUrl": "https://www.milkmakeup.com/products/pore-eclipse-matte-blur-stick",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0572/3645/5609/files/1200x1500-MMU-PORE_ECLIPSE_BLUR_STICK_CAPOFF.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Default Title",
+          "externalVariantId": "44031678054585",
+          "externalSku": "1297",
+          "variantTitle": "Default Title",
+          "priceUsd": 36,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0572/3645/5609/files/1200x1500-MMU-PORE_ECLIPSE_BLUR_STICK_CAPOFF.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-marshmallow-powder",
+      "brandKey": "canmake",
+      "handle": "marshmallow-finish-powder-abloom",
+      "titleEn": "CANMAKE Marshmallow Finish Powder ~Abloom~",
+      "productUrl": "https://canmakeusa.com/products/marshmallow-finish-powder-abloom",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Abloom_03_1.png",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "01 Dearest Bouquet",
+          "externalVariantId": "41167275720785",
+          "externalSku": "4901008312965",
+          "variantTitle": "01 Dearest Bouquet",
+          "priceUsd": 17,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Abloom_01_1.png"
+        },
+        {
+          "match": "02 Sakura Tulle",
+          "externalVariantId": "41167275753553",
+          "externalSku": "4901008312972",
+          "variantTitle": "02 Sakura Tulle",
+          "priceUsd": 17,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Abloom_02_1.png"
+        },
+        {
+          "match": "03 Plumeria Wreath",
+          "externalVariantId": "41167275786321",
+          "externalSku": "4901008312989",
+          "variantTitle": "03 Plumeria Wreath",
+          "priceUsd": 17,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Abloom_03_1.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-flowerknows-powder",
+      "brandKey": "flowerknows",
+      "handle": "snow-ballet-serum-infused-pressed-powder",
+      "titleEn": "Snow Ballet Serum-Infused Pressed Powder",
+      "productUrl": "https://flowerknows.co/products/snow-ballet-serum-infused-pressed-powder",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/20260909-150554.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "01 Snowy Blue / 01 Edelweiss",
+          "externalVariantId": "64517167972721",
+          "externalSku": "6979163472167",
+          "variantTitle": "01 Snowy Blue / 01 Edelweiss",
+          "priceUsd": 35,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/20260909-150554.jpg"
+        },
+        {
+          "match": "02 Snowy Pink / 02 Sakura",
+          "externalVariantId": "64517168103793",
+          "externalSku": "6979163472181",
+          "variantTitle": "02 Snowy Pink / 02 Sakura",
+          "priceUsd": 35,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0593/5418/5889/files/20260909-150613.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-florasis-pressed-powder",
+      "brandKey": "florasis",
+      "handle": "yurong-airbrushed-tinted-pressed-powder-2",
+      "titleEn": "Yurong Airbrushed Tinted Pressed Powder",
+      "productUrl": "https://florasis.com/products/yurong-airbrushed-tinted-pressed-powder-2",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/Z20.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Z20 Cream",
+          "externalVariantId": "45081769377991",
+          "externalSku": "101401041",
+          "variantTitle": "Z20 Cream",
+          "priceUsd": 34,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/products/skuZ20.jpg"
+        },
+        {
+          "match": "Z25 Lotus",
+          "externalVariantId": "45081769410759",
+          "externalSku": "101401040",
+          "variantTitle": "Z25 Lotus",
+          "priceUsd": 24.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/products/skuZ25.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-rare-bronzer-stick",
+      "brandKey": "rarebeauty",
+      "handle": "warm-wishes-effortless-bronzer-stick",
+      "titleEn": "Warm Wishes Effortless Bronzer Stick",
+      "productUrl": "https://www.rarebeauty.com/products/warm-wishes-effortless-bronzer-stick",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/products/Bronzer-Stick-Power-Boost-SKU.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Power Boost",
+          "externalVariantId": "39620264362119",
+          "externalSku": "FGPWWB0001F1",
+          "variantTitle": "Power Boost",
+          "priceUsd": 30,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/products/Bronzer-Stick-Power-Boost-SKU.jpg"
+        },
+        {
+          "match": "Bright Side",
+          "externalVariantId": "43734831169671",
+          "externalSku": "FGPWWB0006F1",
+          "variantTitle": "Bright Side",
+          "priceUsd": 30,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/products/warm-wishes-effortless-bronzer-stick-ecomm-bright-side-1440x1952.jpg"
+        },
+        {
+          "match": "Happy Sol",
+          "externalVariantId": "43734831038599",
+          "externalSku": "FGPWWB0002F1",
+          "variantTitle": "Happy Sol",
+          "priceUsd": 30,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0314/1143/7703/products/Bronzer-Stick-Happy-Sol-SKU.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-judydoll-contour-stick",
+      "brandKey": "judydoll",
+      "handle": "dual-ended-contour-stick",
+      "titleEn": "Dual-Ended Contour Stick",
+      "productUrl": "https://judydoll.com/products/dual-ended-contour-stick",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/77ad065df0cdbabb08cf4475f046f61b_1a1e59f2-c3d9-445a-913d-29d95b64a555.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "#01 Cool & Olive Undertones",
+          "externalVariantId": "49888168149269",
+          "externalSku": "6943958906656",
+          "variantTitle": "#01 Cool & Olive Undertones",
+          "priceUsd": 11.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/01-2_a2ec252d-d132-41ed-b0c3-49f66db79e3b.webp"
+        },
+        {
+          "match": "#02 Warm Yellow Undertones",
+          "externalVariantId": "49888168182037",
+          "externalSku": "6943958906663",
+          "variantTitle": "#02 Warm Yellow Undertones",
+          "priceUsd": 11.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/02-2_0750c0b0-b7da-4bf1-bb99-24b686f9ba3e.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-glossier-boy-brow",
+      "brandKey": "glossier",
+      "handle": "boy-brow",
+      "titleEn": "Boy Brow",
+      "productUrl": "https://www.glossier.com/products/boy-brow",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-0917-boy-brow-black-carousel-1.png",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Dark Brown",
+          "externalVariantId": "43886803190005",
+          "externalSku": "BBR-378-00-00",
+          "variantTitle": "Dark Brown",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-0917-boy-brow-black-carousel-1.png"
+        },
+        {
+          "match": "Brown",
+          "externalVariantId": "43878814712053",
+          "externalSku": "BBR-008-00-00",
+          "variantTitle": "Brown",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-0917-boy-brow-black-carousel-1.png"
+        },
+        {
+          "match": "Grey",
+          "externalVariantId": "43886803222773",
+          "externalSku": "BBR-436-00-00",
+          "variantTitle": "Grey",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-0917-boy-brow-black-carousel-1.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-kosas-brow-pop",
+      "brandKey": "kosas",
+      "handle": "brow-pop-nano",
+      "titleEn": "Brow Pop Nano",
+      "productUrl": "https://kosas.com/products/brow-pop-nano",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/files/BROW_POP_NANO_BLACK_SMUDGE_ZOOM_SMUDGE.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Soft Brown",
+          "externalVariantId": "41307466498105",
+          "externalSku": "26_02",
+          "variantTitle": "Soft Brown",
+          "priceUsd": 23,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/files/BROW_POP_NANO_SOFT_BROWN_SMUDGE_ZOOM_SMUDGE.jpg"
+        },
+        {
+          "match": "Medium Brown",
+          "externalVariantId": "41307466530873",
+          "externalSku": "26_03",
+          "variantTitle": "Medium Brown",
+          "priceUsd": 23,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/files/BROW_POP_NANO_MEDIUM_BROWN_SMUDGE_ZOOM_SMUDGE.jpg"
+        },
+        {
+          "match": "Dark Brown",
+          "externalVariantId": "41307466563641",
+          "externalSku": "26_04",
+          "variantTitle": "Dark Brown",
+          "priceUsd": 23,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0131/5409/1065/files/BROW_POP_NANO_DARK_BROWN_SMUDGE_ZOOM_SMUDGE.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-clio-pro-eye",
+      "brandKey": "clubclio",
+      "handle": "clio-pro-eye-palette-air",
+      "titleEn": "[CLIO] Pro Eye Palette Air",
+      "productUrl": "https://clubclio.shop/products/clio-pro-eye-palette-air",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0310/4925/3001/files/pro_07.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "07 Lavender Staff",
+          "externalVariantId": "51750379946215",
+          "externalSku": null,
+          "variantTitle": "07 Lavender Staff",
+          "priceUsd": 27.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0310/4925/3001/files/pro_07.jpg"
+        },
+        {
+          "match": "08 Latte Senior",
+          "externalVariantId": "51750383091943",
+          "externalSku": null,
+          "variantTitle": "08 Latte Senior",
+          "priceUsd": 27.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0310/4925/3001/files/pro_08_493c2c18-435c-4769-aed2-33e11269b350.jpg"
+        },
+        {
+          "match": "09 Peach Mate Apple",
+          "externalVariantId": "51749995774183",
+          "externalSku": null,
+          "variantTitle": "09 Peach Mate Apple",
+          "priceUsd": 27.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0310/4925/3001/files/pro_09_a8a20694-bb8a-499b-bcca-b9fa9640cf12.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-dasique-shadow",
+      "brandKey": "dasique",
+      "handle": "eye-shadow-palette-sugar-brownie",
+      "titleEn": "Eyeshadow Palette - 01 Sugar Brownie",
+      "productUrl": "https://www.dasique.com/products/eye-shadow-palette-sugar-brownie",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_07c063f5-5027-4f30-b21e-83c1822ca868.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Default Title",
+          "externalVariantId": "46852504387864",
+          "externalSku": "EYE-SHAD-01",
+          "variantTitle": "Default Title",
+          "priceUsd": 31.2,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_07c063f5-5027-4f30-b21e-83c1822ca868.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-florasis-palette",
+      "brandKey": "florasis",
+      "handle": "floral-engraving-beauty-goddess-makeup-palette-02-the-first-sight",
+      "titleEn": "Floral Engraving Beauty Goddess Makeup Palette",
+      "productUrl": "https://florasis.com/products/floral-engraving-beauty-goddess-makeup-palette-02-the-first-sight",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/1cd6e33926ea803e1240634c710af156.png",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "02 The First Sight",
+          "externalVariantId": "68304498720967",
+          "externalSku": "C10353001001",
+          "variantTitle": "02 The First Sight",
+          "priceUsd": 68,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/20261104-143132.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-judydoll-iron-mascara",
+      "brandKey": "judydoll",
+      "handle": "3d-curling-eyelash-iron-mascara",
+      "titleEn": "3D Curling Iron Mascara",
+      "productUrl": "https://judydoll.com/products/3d-curling-eyelash-iron-mascara",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/3_5cec36d6-beb4-40de-8828-5d246c9dda88.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "0°Classic Design #01Black",
+          "externalVariantId": "44642004009237",
+          "externalSku": "6972786995938",
+          "variantTitle": "0°Classic Design #01Black",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/97d2ec5fbbebe108b6221a9f2df22c18.webp"
+        },
+        {
+          "match": "0°Classic Design #02Brown",
+          "externalVariantId": "44642004042005",
+          "externalSku": "6972786995945",
+          "variantTitle": "0°Classic Design #02Brown",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/48e0ce66f0ab00eec57c60a6129aa9bf.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-dasique-atelier-tint",
+      "brandKey": "dasique",
+      "handle": "juicy-dewy-lip-tint-color-atelier",
+      "titleEn": "Juicy Dewy Lip Tint - Color Atelier Collection 20~23",
+      "productUrl": "https://www.dasique.com/products/juicy-dewy-lip-tint-color-atelier",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_64cff86e-0590-4109-b094-a83677a2fee4.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "20 Bare Nude",
+          "externalVariantId": "49580112740632",
+          "externalSku": "JUICY-TINT-20",
+          "variantTitle": "20 Bare Nude",
+          "priceUsd": 14.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_64cff86e-0590-4109-b094-a83677a2fee4.jpg"
+        },
+        {
+          "match": "21 Mauve Mood",
+          "externalVariantId": "50322109333784",
+          "externalSku": "JUICY-TINT-21",
+          "variantTitle": "21 Mauve Mood",
+          "priceUsd": 14.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_64cff86e-0590-4109-b094-a83677a2fee4.jpg"
+        },
+        {
+          "match": "22 Love Coral",
+          "externalVariantId": "50322109366552",
+          "externalSku": "JUICY-TINT-22",
+          "variantTitle": "22 Love Coral",
+          "priceUsd": 14.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_64cff86e-0590-4109-b094-a83677a2fee4.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-dasique-milktea-tint",
+      "brandKey": "dasique",
+      "handle": "juicy-dewy-lip-tint-rose-milk-tea-collection",
+      "titleEn": "Juicy Dewy Lip Tint 25,26",
+      "productUrl": "https://www.dasique.com/products/juicy-dewy-lip-tint-rose-milk-tea-collection",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/US_570b988b-08f8-4a09-8068-3943f38640e3.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "25 Earl Grey Rose",
+          "externalVariantId": "49334268461336",
+          "externalSku": "JUICY-TINT-25",
+          "variantTitle": "25 Earl Grey Rose",
+          "priceUsd": 14.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/2_91dc15ac-4480-4cb4-b6a9-80b811be1629.jpg"
+        },
+        {
+          "match": "26 Rose Black Tea",
+          "externalVariantId": "49334268494104",
+          "externalSku": "JUICY-TINT-26",
+          "variantTitle": "26 Rose Black Tea",
+          "priceUsd": 14.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/3_b911bdac-ab95-44b0-bb9f-e81eedd62afd.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-merit-signature-lip",
+      "brandKey": "merit",
+      "handle": "signature-lip",
+      "titleEn": "Signature Lipstick",
+      "productUrl": "https://www.meritbeauty.com/products/signature-lip",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0412/1296/9117/files/MERIT-SignatureLipSatin-Ginger-PDP_6af6e518-8eae-47a7-b0b3-23a81d2092b1.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Baby",
+          "externalVariantId": "40919496392890",
+          "externalSku": "M011-06-0000",
+          "variantTitle": "Baby",
+          "priceUsd": 28,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0412/1296/9117/files/MERIT-SigLip-Baby_08dd5d79-90ca-4a71-a994-91694a920b07.jpg"
+        },
+        {
+          "match": "Tiger",
+          "externalVariantId": "40919496523962",
+          "externalSku": "M011-08-0000",
+          "variantTitle": "Tiger",
+          "priceUsd": 28,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0412/1296/9117/files/MERIT_Signature_Lip_Tiger_Hero.jpg"
+        },
+        {
+          "match": "L'Avenue",
+          "externalVariantId": "40919496491194",
+          "externalSku": "M011-02-0000",
+          "variantTitle": "L'Avenue",
+          "priceUsd": 28,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0412/1296/9117/files/MERIT_Signature_Lip_Lavenue_Hero.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-glossier-ultralip",
+      "brandKey": "glossier",
+      "handle": "ultralip",
+      "titleEn": "Ultralip",
+      "productUrl": "https://www.glossier.com/products/ultralip",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-makeup-ultralip-catchet-carousel-01.png",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Pony",
+          "externalVariantId": "46255423717621",
+          "externalSku": "ULT-072-00-00",
+          "variantTitle": "Pony",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-makeup-ultralip-pony-carousel-01.png"
+        },
+        {
+          "match": "Cachet",
+          "externalVariantId": "46255423848693",
+          "externalSku": "ULT-225-00-00",
+          "variantTitle": "Cachet",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-makeup-ultralip-catchet-carousel-01.png"
+        },
+        {
+          "match": "Cranberry",
+          "externalVariantId": "46255423750389",
+          "externalSku": "ULT-279-00-00",
+          "variantTitle": "Cranberry",
+          "priceUsd": 22,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0627/9164/7477/files/glossier-makeup-ultralip-cranberry-carousel-01.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-florasis-lip-gloss",
+      "brandKey": "florasis",
+      "handle": "celestial-luster-lip-gloss",
+      "titleEn": "Celestial Luster Lip Gloss",
+      "productUrl": "https://florasis.com/products/celestial-luster-lip-gloss",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/01_8001000.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "01 Dusty Mocha",
+          "externalVariantId": "45295267283143",
+          "externalSku": "C10397001001",
+          "variantTitle": "01 Dusty Mocha",
+          "priceUsd": 20,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/01_8001000.webp"
+        },
+        {
+          "match": "02 Rosé Peach",
+          "externalVariantId": "45295267315911",
+          "externalSku": "C10397002001",
+          "variantTitle": "02 Rosé Peach",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/02_8001000.webp"
+        },
+        {
+          "match": "03 Sunlit Apricot",
+          "externalVariantId": "45295267348679",
+          "externalSku": "C10397003001",
+          "variantTitle": "03 Sunlit Apricot",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0528/2486/7015/files/03_8001000.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-judydoll-lip-cream",
+      "brandKey": "judydoll",
+      "handle": "cushion-satin-lip-cream",
+      "titleEn": "Cushion Satin Lip Cream",
+      "productUrl": "https://judydoll.com/products/cushion-satin-lip-cream",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/20260907-102706.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "#S01 Fig Ganache",
+          "externalVariantId": "50140799435029",
+          "externalSku": "6943958906212",
+          "variantTitle": "#S01 Fig Ganache",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/Judydoll_Cushion_Satin_Lip_Cream_S01_Fig_Ganache.webp"
+        },
+        {
+          "match": "#S03 Cocoa Mocha",
+          "externalVariantId": "50140799500565",
+          "externalSku": "6943958906236",
+          "variantTitle": "#S03 Cocoa Mocha",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/3-S03.webp"
+        },
+        {
+          "match": "#S04 Roasted Chestnut",
+          "externalVariantId": "50140799533333",
+          "externalSku": "6943958906243",
+          "variantTitle": "#S04 Roasted Chestnut",
+          "priceUsd": 13.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0735/0098/3573/files/4-S04.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-gorjana-icon-tennis",
+      "brandKey": "gorjana",
+      "handle": "icon-tennis-necklace",
+      "titleEn": "Icon Tennis Necklace",
+      "productUrl": "https://www.gorjana.com/products/icon-tennis-necklace",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/2611-113-02-G_1_82aeb89e-5dcb-4e88-b63e-f0c6c13dfa3e.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "18K Gold Plated",
+          "externalVariantId": "67988771209347",
+          "externalSku": "2611-113-02-G",
+          "variantTitle": "18K Gold Plated",
+          "priceUsd": 120,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/2611-113-02-G_1_82aeb89e-5dcb-4e88-b63e-f0c6c13dfa3e.jpg"
+        },
+        {
+          "match": "Rhodium Plated",
+          "externalVariantId": "67988771242115",
+          "externalSku": "2611-113-02-RH",
+          "variantTitle": "Rhodium Plated",
+          "priceUsd": 120,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/2611-113-02-RH_1_4724274c-c8a5-4bbb-b295-9a0e58c45da1.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-gorjana-crew-hoops",
+      "brandKey": "gorjana",
+      "handle": "crew-helium-hoops",
+      "titleEn": "Crew Helium Hoops",
+      "productUrl": "https://www.gorjana.com/products/crew-helium-hoops",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/247-001-GS_1.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "18K Gold Plated",
+          "externalVariantId": "44449001013379",
+          "externalSku": "247-001-G",
+          "variantTitle": "18K Gold Plated",
+          "priceUsd": 78,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/247-001-GS_1.jpg"
+        },
+        {
+          "match": "Silver Plated",
+          "externalVariantId": "46323574702211",
+          "externalSku": "247-001-S",
+          "variantTitle": "Silver Plated",
+          "priceUsd": 78,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0015/3849/0427/files/247-001-S_1_868db45c-6a91-4a0a-a7a0-d190c0c31706.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-missoma-hoop",
+      "brandKey": "missoma",
+      "handle": "timeless-stone-small-hoop-earrings-18ct-gold-plated",
+      "titleEn": "Timeless Stone Small Hoop Earrings | 18ct Gold Plated/Cubic Zirconia",
+      "productUrl": "https://www.missoma.com/products/timeless-stone-small-hoop-earrings-18ct-gold-plated",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/files/timeless-stone-small-hoop-earrings-18ct-gold-platedcubic-zirconia-earrings-missoma-977859.webp",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "18ct Gold Plated/Cubic Zirconia",
+          "externalVariantId": "63163564097923",
+          "externalSku": "GWP-G-E3-CZ",
+          "variantTitle": "18ct Gold Plated/Cubic Zirconia",
+          "priceUsd": 65,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/files/timeless-stone-small-hoop-earrings-18ct-gold-platedcubic-zirconia-earrings-missoma-977859.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-missoma-silver-hoop",
+      "brandKey": "missoma",
+      "handle": "eny-puffy-small-hoop-earrings-silver-plated",
+      "titleEn": "Eny Puffy Small Hoop Earrings | Silver Plated",
+      "productUrl": "https://www.missoma.com/products/eny-puffy-small-hoop-earrings-silver-plated",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/files/eny-puffy-small-hoop-earrings-silver-plated-earrings-missoma-529164.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Silver Plated",
+          "externalVariantId": "55662310031747",
+          "externalSku": "ELP-S-E3-NS",
+          "variantTitle": "Silver Plated",
+          "priceUsd": 125,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/files/eny-puffy-small-hoop-earrings-silver-plated-earrings-missoma-529164.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-missoma-pearl-pendant",
+      "brandKey": "missoma",
+      "handle": "molten-baroque-pearl-drop-pendant-necklace-18ct-gold-plated-pearl",
+      "titleEn": "Molten Pearl Drop Pendant Necklace",
+      "productUrl": "https://www.missoma.com/products/molten-baroque-pearl-drop-pendant-necklace-18ct-gold-plated-pearl",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/products/molten-baroque-pearl-drop-pendant-necklace-18ct-gold-platedpearl-necklaces-missoma-618704.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "18ct Gold Plated/Pearl",
+          "externalVariantId": "40013591576679",
+          "externalSku": "MP-G-N3-CH7-WP",
+          "variantTitle": "18ct Gold Plated/Pearl",
+          "priceUsd": 198,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0277/6262/2567/products/molten-baroque-pearl-drop-pendant-necklace-18ct-gold-platedpearl-necklaces-missoma-618704.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-songmont-song-bag",
+      "brandKey": "songmont",
+      "handle": "large-song-bag-ivory",
+      "titleEn": "Large Song Bag",
+      "productUrl": "https://songmontofficial.com/products/large-song-bag-ivory",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/large-song-bag-ivory-0.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Ivory",
+          "externalVariantId": "41507413098687",
+          "externalSku": "B21CL13001-14WL",
+          "variantTitle": "Ivory",
+          "priceUsd": 520,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/large-song-bag-ivory-0.jpg"
+        },
+        {
+          "match": "Cream Apricot",
+          "externalVariantId": "41507413065919",
+          "externalSku": "B21CL13001-14EL",
+          "variantTitle": "Cream Apricot",
+          "priceUsd": 520,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/large-song-bag-ivory-0.jpg"
+        },
+        {
+          "match": "Taupe",
+          "externalVariantId": "41507413262527",
+          "externalSku": "B21CL13001-03EL",
+          "variantTitle": "Taupe",
+          "priceUsd": 520,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/large-song-bag-ivory-0.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-songmont-underarm",
+      "brandKey": "songmont",
+      "handle": "winding-underarm-bag-cloud",
+      "titleEn": "Winding Underarm Bag",
+      "productUrl": "https://songmontofficial.com/products/winding-underarm-bag-cloud",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/winding-underarm-bag-cloud-0.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Cloud",
+          "externalVariantId": "68175883206847",
+          "externalSku": "B25TX360055-30WN",
+          "variantTitle": "Cloud",
+          "priceUsd": 220,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/winding-underarm-bag-cloud-0.jpg"
+        },
+        {
+          "match": "Ink Blue",
+          "externalVariantId": "68175883174079",
+          "externalSku": "B25TX360055-75BN",
+          "variantTitle": "Ink Blue",
+          "priceUsd": 220,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/winding-underarm-bag-cloud-0.jpg"
+        },
+        {
+          "match": "Onyx",
+          "externalVariantId": "68175883141311",
+          "externalSku": "B25TX360055-28AN",
+          "variantTitle": "Onyx",
+          "priceUsd": 220,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/winding-underarm-bag-cloud-0.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-songmont-drippy-roof",
+      "brandKey": "songmont",
+      "handle": "small-drippy-roof-bag-chocolate",
+      "titleEn": "Small Drippy Roof Bag",
+      "productUrl": "https://songmontofficial.com/products/small-drippy-roof-bag-chocolate",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/small-drippy-roof-bag-chocolate-0.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Chocolate",
+          "externalVariantId": "68176349757631",
+          "externalSku": "B24GE18901-15CS",
+          "variantTitle": "Chocolate",
+          "priceUsd": 490,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/small-drippy-roof-bag-chocolate-0.jpg"
+        },
+        {
+          "match": "Emerald",
+          "externalVariantId": "68176334389439",
+          "externalSku": "B25GE18301-37GS",
+          "variantTitle": "Emerald",
+          "priceUsd": 490,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0538/1295/3279/files/small-drippy-roof-bag-chocolate-0.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-cuyana-bella",
+      "brandKey": "cuyana",
+      "handle": "bella-bag",
+      "titleEn": "Bella Bag",
+      "productUrl": "https://www.cuyana.com/products/bella-bag",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0712/5054/2907/files/PDP_2000x2500_HO26_BellaBag_Cherry_7247.jpg",
+      "fetchedAt": "2026-12-13T20:54:15.540Z",
+      "variants": [
+        {
+          "match": "Ecru / One Size",
+          "externalVariantId": "54713936183662",
+          "externalSku": "10010282-102-000",
+          "variantTitle": "Ecru / One Size",
+          "priceUsd": 358,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0712/5054/2907/files/PDP_Hero_2000x2500_HO26_BellaBag_Ecru_7242.jpg"
+        },
+        {
+          "match": "Black / One Size",
+          "externalVariantId": "54713936118126",
+          "externalSku": "10010282-001-000",
+          "variantTitle": "Black / One Size",
+          "priceUsd": 358,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0712/5054/2907/files/PDP_Hero_2000x2500_HO26_BellaBag_Black_7239.jpg"
+        }
+      ]
+    }
+  ]
+}

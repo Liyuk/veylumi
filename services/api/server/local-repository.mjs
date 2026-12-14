@@ -1,17 +1,51 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const demoUser = { id: "mock-user-yuki", displayName: "Yuki", email: "yuki@local.veylumi", createdAt: "2026-06-16T09:00:00.000Z" };
-const defaultSettings = { displayName: "Yuki", email: "yuki@local.veylumi", region: "中国大陆", language: "中文", skinProfile: "未设置", undertone: "未设置", savePhotosForThreeDays: false, personalizedTutorials: true };
+const demoUser = {
+  id: "mock-user-yuki",
+  displayName: "Yuki",
+  email: "yuki@local.veylumi",
+  createdAt: "2026-06-16T09:00:00.000Z",
+};
 
-// 结构修复只补中性默认值，绝不把 demo fixture 注入真实用户数据。
-function structuralDefaults() {
+const defaultSettings = {
+  displayName: "Yuki",
+  email: "yuki@local.veylumi",
+  region: "中国大陆",
+  market: "CN",
+  language: "zh-CN",
+  skinProfile: "混合皮",
+  undertone: "暖调",
+  savePhotosForThreeDays: false,
+  personalizedTutorials: true,
+};
+
+const defaultStyleDNA = {
+  undertone: "warm",
+  skinProfile: "combination",
+  shadeDepth: 3,
+  faceShape: "椭圆偏长",
+  styleAnchor: "editorial-commute",
+  budgetTier: "all",
+  market: "CN",
+  preferredOrigin: "全部品牌",
+  defaultTopColor: "oatmeal",
+  anchorProductIds: [1],
+};
+
+export function structuralDefaults() {
   return {
     version: 1,
     authenticated: true,
+    onboardingCompleted: false,
     user: demoUser,
+    styleDNA: defaultStyleDNA,
     savedProductIds: [],
+    ownedProductIds: [],
+    vanityItems: {},
     analyses: [],
+    lookbooks: [],
+    capsules: [],
     photos: [],
     feedback: [],
     settings: defaultSettings,
@@ -22,20 +56,47 @@ function emptyState() {
   return { ...structuralDefaults(), revision: 0 };
 }
 
-// 修复缺失字段的类型/结构；对已存在字段保留原值，不覆盖。
+function syncMarket(settings = {}, styleDNA = {}) {
+  const rawMarket = settings.market ?? styleDNA.market ?? (settings.region === "美国/海外" ? "US" : "CN");
+  const market = rawMarket === "US" ? "US" : "CN";
+  const region = market === "US" ? "美国/海外" : "中国大陆";
+  return { market, region };
+}
+
 export function normalizeState(value = {}) {
   const defaults = structuralDefaults();
   const state = { ...defaults, ...value };
+  const mergedSettings = { ...defaults.settings, ...(state.settings ?? {}) };
+  const mergedDna = { ...defaults.styleDNA, ...(state.styleDNA ?? {}) };
+  const { market, region } = syncMarket(mergedSettings, mergedDna);
+  const language =
+    mergedSettings.language === "English" || mergedSettings.language === "en-US" ? "en-US" : "zh-CN";
+
+  const rawVanity = state.vanityItems && typeof state.vanityItems === "object" ? state.vanityItems : {};
+  const ownedSet = new Set(Array.isArray(state.ownedProductIds) ? state.ownedProductIds : []);
+  for (const [id, status] of Object.entries(rawVanity)) {
+    const numId = Number(id);
+    if (Number.isInteger(numId) && (status === "holy-grail" || status === "owned")) {
+      ownedSet.add(numId);
+    }
+  }
+
   return {
     version: 1,
     revision: Number.isFinite(Number(state.revision)) ? Number(state.revision) : 0,
     authenticated: state.authenticated !== false,
+    onboardingCompleted: Boolean(state.onboardingCompleted),
     user: { ...defaults.user, ...(state.user ?? {}) },
+    styleDNA: { ...mergedDna, market },
     savedProductIds: Array.isArray(state.savedProductIds) ? state.savedProductIds : [],
+    ownedProductIds: [...ownedSet],
+    vanityItems: rawVanity,
     analyses: Array.isArray(state.analyses) ? state.analyses : [],
+    lookbooks: Array.isArray(state.lookbooks) ? state.lookbooks : [],
+    capsules: Array.isArray(state.capsules) ? state.capsules : [],
     photos: Array.isArray(state.photos) ? state.photos : [],
     feedback: Array.isArray(state.feedback) ? state.feedback : [],
-    settings: { ...defaults.settings, ...(state.settings ?? {}) },
+    settings: { ...mergedSettings, market, region, language },
   };
 }
 
@@ -51,8 +112,12 @@ export function createJsonRepository(filePath = path.resolve(".data/veylumi.json
   let queue = Promise.resolve();
 
   async function read() {
-    try { return normalizeState(JSON.parse(await readFile(filePath, "utf8"))); }
-    catch (error) { if (error?.code === "ENOENT") return emptyState(); throw new Error("本地数据文件损坏或无法读取"); }
+    try {
+      return normalizeState(JSON.parse(await readFile(filePath, "utf8")));
+    } catch (error) {
+      if (error?.code === "ENOENT") return emptyState();
+      throw new Error("本地数据文件损坏或无法读取");
+    }
   }
 
   async function write(state) {
@@ -64,12 +129,20 @@ export function createJsonRepository(filePath = path.resolve(".data/veylumi.json
   }
 
   function transaction(mutator) {
-    queue = queue.catch(() => undefined).then(mutator).catch((error) => { console.error("[local-repository] 写入失败", error); throw error; });
+    queue = queue
+      .catch(() => undefined)
+      .then(mutator)
+      .catch((error) => {
+        console.error("[local-repository] 写入失败", error);
+        throw error;
+      });
     return queue;
   }
 
   return {
-    async snapshot() { return read(); },
+    async snapshot() {
+      return read();
+    },
     async replace(state, { expectedRevision, skipConflict = false } = {}) {
       return transaction(async () => {
         const current = await read();
@@ -83,7 +156,9 @@ export function createJsonRepository(filePath = path.resolve(".data/veylumi.json
     async update(mutator, { expectedRevision } = {}) {
       return transaction(async () => {
         const current = await read();
-        if (expectedRevision !== undefined && Number(current.revision) !== Number(expectedRevision)) throw new ConflictError();
+        if (expectedRevision !== undefined && Number(current.revision) !== Number(expectedRevision)) {
+          throw new ConflictError();
+        }
         const next = { ...normalizeState(mutator(current)), revision: Number(current.revision) + 1 };
         return write(next);
       });
@@ -91,7 +166,11 @@ export function createJsonRepository(filePath = path.resolve(".data/veylumi.json
     async append(collection, value) {
       return transaction(async () => {
         const current = await read();
-        const next = { ...current, revision: Number(current.revision) + 1, [collection]: [...(current[collection] ?? []), value] };
+        const next = {
+          ...current,
+          revision: Number(current.revision) + 1,
+          [collection]: [...(current[collection] ?? []), value],
+        };
         return write(next);
       });
     },

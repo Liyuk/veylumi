@@ -1,33 +1,199 @@
-import { Button } from "@radix-ui/themes";
-import { ArrowRightIcon, ArrowTopRightIcon, CheckCircledIcon, HeartFilledIcon, HeartIcon } from "@radix-ui/react-icons";
+"use client";
+
+import { useState } from "react";
+import {
+  ArrowTopRightIcon,
+  CheckCircledIcon,
+  ExclamationTriangleIcon,
+  HeartFilledIcon,
+  HeartIcon,
+  InfoCircledIcon,
+} from "@radix-ui/react-icons";
+import type { MarketOffer, SuitabilityVerdict } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
 
-type ProductLikeButtonProps = {
+export function SuitabilityBadge({
+  verdict,
+  score,
+}: {
+  verdict: SuitabilityVerdict;
+  score?: number;
+}) {
+  const { t } = useI18n();
+  const label =
+    verdict === "strong-match"
+      ? t("product.verdictStrong")
+      : verdict === "try-with-care"
+        ? t("product.verdictCare")
+        : t("product.verdictRisk");
+
+  const Icon =
+    verdict === "strong-match"
+      ? CheckCircledIcon
+      : verdict === "try-with-care"
+        ? InfoCircledIcon
+        : ExclamationTriangleIcon;
+
+  return (
+    <span className={`v2-verdict-badge v2-verdict-${verdict}`}>
+      <Icon />
+      <span>{label}</span>
+      {typeof score === "number" && <em className="v2-num">{score}%</em>}
+    </span>
+  );
+}
+
+export function ConfidencePill({
+  confidence,
+  label,
+}: {
+  confidence: number;
+  label?: string;
+}) {
+  const { pick } = useI18n();
+  return (
+    <span className="v2-confidence-pill">
+      <InfoCircledIcon />
+      <span>{label ?? pick("匹配置信度", "Confidence")}</span>
+      <strong className="v2-num">{confidence}%</strong>
+    </span>
+  );
+}
+
+export function MarketPriceTag({
+  offer,
+  cnyApprox,
+}: {
+  offer: MarketOffer;
+  cnyApprox?: number | null;
+}) {
+  const { t } = useI18n();
+  const isLocal = offer.availability === "local-official";
+  return (
+    <div className="v2-price-block">
+      <div className="v2-price-main v2-num">
+        <strong>{offer.priceDisplay}</strong>
+        {cnyApprox ? <span className="v2-price-approx">· 约 ¥{cnyApprox}</span> : null}
+      </div>
+      <span className={`v2-channel-pill ${isLocal ? "is-local" : "is-cross"}`}>
+        {isLocal ? t("market.localOfficial") : t("market.crossBorder")}
+      </span>
+    </div>
+  );
+}
+
+export function ProductImage({
+  src,
+  alt,
+  fallbackColor,
+  label,
+  className = "v2-product-img",
+}: {
+  src: string | null | undefined;
+  alt: string;
+  fallbackColor: string;
+  label?: string;
+  className?: string;
+}) {
+  const [errored, setErrored] = useState(false);
+
+  if (!src || errored) {
+    return (
+      <div
+        className={`${className} v2-product-fallback`}
+        style={{
+          background: `radial-gradient(circle at 30% 30%, #ffffff55, transparent 58%), ${fallbackColor}`,
+        }}
+        role="img"
+        aria-label={alt}
+      >
+        <span>{label ?? alt.slice(0, 12)}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      className={className}
+      onError={() => setErrored(true)}
+    />
+  );
+}
+
+export function ProductLikeButton({
+  saved,
+  onToggle,
+  label,
+  className = "v2-icon-toggle",
+}: {
   saved: boolean;
   onToggle: () => void;
   label?: string;
   className?: string;
-};
-
-export function ProductLikeButton({ saved, onToggle, label, className = "catalog-heart" }: ProductLikeButtonProps) {
+}) {
   const { t } = useI18n();
-  const accessibleLabel = label ?? t("catalog.product");
-  return <Button variant="ghost" className={className} aria-label={saved ? `${t("common.removeSaved")}${accessibleLabel}` : `${t("common.save")}${accessibleLabel}`} onClick={onToggle}>{saved ? <HeartFilledIcon /> : <HeartIcon />}</Button>;
+  return (
+    <button
+      type="button"
+      className={`${className} ${saved ? "is-active" : ""}`}
+      aria-label={label ?? (saved ? t("common.saved") : t("common.save"))}
+      aria-pressed={saved}
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle();
+      }}
+    >
+      {saved ? <HeartFilledIcon /> : <HeartIcon />}
+    </button>
+  );
 }
 
-export function Metric({ label, value, score }: { label: string; value: string; score?: string }) {
-  return <div className="metric"><small>{label}</small><strong>{value}</strong>{score && <span>{score}</span>}</div>;
+export function Metric({
+  label,
+  value,
+  sub,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+}) {
+  return (
+    <div className="v2-metric">
+      <small>{label}</small>
+      <strong className="v2-num">{value}</strong>
+      {sub ? <span>{sub}</span> : null}
+    </div>
+  );
 }
 
-export function PlanStep({ n, title, detail }: { n: string; title: string; detail: string }) {
-  return <div className="plan-step"><b>{n}</b><div><strong>{title}</strong><p>{detail}</p></div><ArrowRightIcon /></div>;
-}
-
-export function CheckItem({ title, text }: { title: string; text: string }) {
-  return <div className="check-item"><CheckCircledIcon /><div><strong>{title}</strong><p>{text}</p></div></div>;
-}
-
-export function TutorialCard({ platform, title, creator, tags, url }: { platform: string; title: string; creator: string; tags: string; url: string }) {
-  const { t } = useI18n();
-  return <a className="tutorial-card" href={url} target="_blank" rel="noreferrer"><span>{platform}</span><h3>{title}</h3><p>{creator} · {tags}</p><b>{t("catalog.openTutorial")} <ArrowTopRightIcon /></b></a>;
+export function TutorialCard({
+  platform,
+  title,
+  creator,
+  tags,
+  url,
+}: {
+  platform: string;
+  title: string;
+  creator: string;
+  tags: string;
+  url: string;
+}) {
+  const { pick } = useI18n();
+  return (
+    <a className="v2-tutorial-card" href={url} target="_blank" rel="noreferrer">
+      <div className="v2-tutorial-meta">
+        <span className="v2-platform-pill">{platform}</span>
+        <ArrowTopRightIcon />
+      </div>
+      <h4>{title}</h4>
+      <p>
+        {creator} · {tags}
+      </p>
+      <span className="v2-tutorial-cta">{pick("打开跟练视频", "Open tutorial")}</span>
+    </a>
+  );
 }

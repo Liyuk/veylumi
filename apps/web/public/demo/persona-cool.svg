@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="title">
+  <title id="title">Sora — Cool Fair Sample Portrait</title>
+  <defs>
+    <linearGradient id="bgCool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#efe8ed"/>
+      <stop offset="100%" stop-color="#d8cdd8"/>
+    </linearGradient>
+    <radialGradient id="skinCool" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#f5e2dd"/>
+      <stop offset="100%" stop-color="#e8cbc5"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="560" rx="28" fill="url(#bgCool)"/>
+  <circle cx="380" cy="110" r="88" fill="#f7eff3" opacity=".6"/>
+  <circle cx="105" cy="460" r="95" fill="#c7b5c8" opacity=".4"/>
+  <!-- Hair back -->
+  <path d="M140 190c0-78 46-125 100-125s100 47 100 125v180c0 24-24 44-100 44s-100-20-100-44V190z" fill="#2c272c"/>
+  <!-- Neck and shoulders (Mist Blue top) -->
+  <path d="M90 560c14-96 64-136 150-136s136 40 150 136H90z" fill="#9db4c4"/>
+  <rect x="206" y="346" width="68" height="96" rx="24" fill="#e6c8c1"/>
+  <!-- Face -->
+  <path d="M162 214c0-58 34-100 78-100s78 42 78 100c0 68-33 138-78 138s-78-70-78-138z" fill="url(#skinCool)"/>
+  <!-- Cheek blush -->
+  <ellipse cx="195" cy="264" rx="22" ry="12" fill="#e58da3" opacity=".32"/>
+  <ellipse cx="285" cy="264" rx="22" ry="12" fill="#e58da3" opacity=".32"/>
+  <!-- Soft hair fringe -->
+  <path d="M158 192c14-56 46-84 82-84s68 28 82 84c-24-24-50-32-82-32s-58 8-82 32z" fill="#2c272c"/>
+  <!-- Brows -->
+  <path d="M182 206c15-6 31-6 43 0" fill="none" stroke="#474147" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M255 206c12-6 28-6 43 0" fill="none" stroke="#474147" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <path d="M185 232c14-7 28-7 39 1" fill="none" stroke="#31292d" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M256 233c11-8 25-8 39-1" fill="none" stroke="#31292d" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="205" cy="233" r="4.5" fill="#31292d"/>
+  <circle cx="275" cy="233" r="4.5" fill="#31292d"/>
+  <!-- Nose -->
+  <path d="M240 238v34c0 5-5 8-9 8" fill="none" stroke="#cfaaa4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Muted mauve lips -->
+  <path d="M214 303c8-5 17-5 26-1 9-4 18-4 26 1-8 14-18 18-26 18s-18-4-26-18z" fill="#b66e80"/>
+  <!-- Silver hoop earring -->
+  <circle cx="158" cy="276" r="10" fill="none" stroke="#d9dde2" stroke-width="4"/>
+  <circle cx="322" cy="276" r="10" fill="none" stroke="#d9dde2" stroke-width="4"/>
+</svg>

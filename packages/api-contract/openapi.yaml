@@ -40,11 +40,27 @@ paths:
             schema:
               oneOf:
                 - $ref: '#/components/schemas/ToggleSavedProductOperation'
+                - $ref: '#/components/schemas/ToggleOwnedProductOperation'
+                - $ref: '#/components/schemas/SetVanityItemOperation'
                 - $ref: '#/components/schemas/UpdateSettingsOperation'
+                - $ref: '#/components/schemas/UpdateStyleDNAOperation'
+                - $ref: '#/components/schemas/CompleteOnboardingOperation'
                 - $ref: '#/components/schemas/AddFeedbackOperation'
+                - $ref: '#/components/schemas/SaveLookbookOperation'
+                - $ref: '#/components/schemas/UpdateLookbookOperation'
+                - $ref: '#/components/schemas/DeleteLookbookOperation'
+                - $ref: '#/components/schemas/SetPhotoRetentionOperation'
+                - $ref: '#/components/schemas/ClearAllDataOperation'
+                - $ref: '#/components/schemas/ResetDemoDataOperation'
       responses:
         '200': { $ref: '#/components/responses/StateResponse' }
         '409': { $ref: '#/components/responses/ErrorResponse' }
+  /api/catalog:
+    get:
+      summary: Full V2 catalog envelope including SPUs, SKUs, tutorials, and health report
+      responses:
+        '200':
+          description: Full V2 catalog envelope
   /api/catalog/products:
     get:
       summary: Authenticated product catalog used by all clients
@@ -59,14 +75,32 @@ paths:
         '200':
           description: Tutorial catalog envelope
           content: { application/json: { schema: { $ref: '#/components/schemas/TutorialListEnvelope' } } }
+  /api/ai/providers:
+    get:
+      summary: Report active AI provider, available modes, and BYOK support without exposing secrets
+      responses:
+        '200':
+          description: AI provider capability envelope
   /api/recommendations:
     get:
       summary: Return server-owned product recommendations for the authenticated user
       parameters:
+        - name: domain
+          in: query
+          required: false
+          schema: { type: string, enum: [beauty, accent] }
         - name: categoryId
           in: query
           required: false
           schema: { type: string }
+        - name: market
+          in: query
+          required: false
+          schema: { type: string, enum: [CN, US] }
+        - name: budgetTier
+          in: query
+          required: false
+          schema: { type: string, enum: [all, budget, mid, prestige] }
         - name: limit
           in: query
           required: false
@@ -139,9 +173,15 @@ components:
         version: { type: integer }
         revision: { type: integer }
         authenticated: { type: boolean }
+        onboardingCompleted: { type: boolean }
         user: { type: object, additionalProperties: true }
+        styleDNA: { type: object, additionalProperties: true }
         savedProductIds: { type: array, items: { type: integer } }
+        ownedProductIds: { type: array, items: { type: integer } }
+        vanityItems: { type: object, additionalProperties: { type: string } }
         analyses: { type: array, items: { type: object, additionalProperties: true } }
+        lookbooks: { type: array, items: { type: object, additionalProperties: true } }
+        capsules: { type: array, items: { type: object, additionalProperties: true } }
         photos: { type: array, items: { type: object, additionalProperties: true } }
         feedback: { type: array, items: { type: object, additionalProperties: true } }
         settings: { type: object, additionalProperties: true }
@@ -150,6 +190,8 @@ components:
       required: [id, brand, name, type, price, tone, shade, region, color, url, categoryId, undertone, finish, skinTags]
       properties:
         id: { type: integer }
+        spuId: { type: string }
+        skuCode: { type: string }
         brand: { type: string }
         name: { type: string }
         type: { type: string }
@@ -157,6 +199,7 @@ components:
         tone: { type: string }
         shade: { type: string }
         region: { type: string }
+        domain: { type: string }
         color: { type: string }
         url: { type: string, format: uri }
         categoryId: { type: string }
@@ -179,11 +222,37 @@ components:
       properties:
         operation: { const: toggleSavedProduct }
         productId: { type: integer }
+    ToggleOwnedProductOperation:
+      type: object
+      required: [operation, productId]
+      properties:
+        operation: { const: toggleOwnedProduct }
+        productId: { type: integer }
+    SetVanityItemOperation:
+      type: object
+      required: [operation, productId, status]
+      properties:
+        operation: { const: setVanityItem }
+        productId: { type: integer }
+        status: { type: [string, 'null'] }
     UpdateSettingsOperation:
       type: object
       required: [operation, settings]
       properties:
         operation: { const: updateSettings }
+        settings: { type: object, additionalProperties: true }
+    UpdateStyleDNAOperation:
+      type: object
+      required: [operation, styleDNA]
+      properties:
+        operation: { const: updateStyleDNA }
+        styleDNA: { type: object, additionalProperties: true }
+    CompleteOnboardingOperation:
+      type: object
+      required: [operation]
+      properties:
+        operation: { const: completeOnboarding }
+        styleDNA: { type: object, additionalProperties: true }
         settings: { type: object, additionalProperties: true }
     AddFeedbackOperation:
       type: object
@@ -191,6 +260,42 @@ components:
       properties:
         operation: { const: addFeedback }
         feedback: { type: object, additionalProperties: true }
+    SaveLookbookOperation:
+      type: object
+      required: [operation, lookbook]
+      properties:
+        operation: { const: saveLookbook }
+        lookbook: { type: object, additionalProperties: true }
+    UpdateLookbookOperation:
+      type: object
+      required: [operation, id, patch]
+      properties:
+        operation: { const: updateLookbook }
+        id: { type: string }
+        patch: { type: object, additionalProperties: true }
+    DeleteLookbookOperation:
+      type: object
+      required: [operation, id]
+      properties:
+        operation: { const: deleteLookbook }
+        id: { type: string }
+    SetPhotoRetentionOperation:
+      type: object
+      required: [operation, photoId, retention]
+      properties:
+        operation: { const: setPhotoRetention }
+        photoId: { type: string }
+        retention: { type: string, enum: [immediate, 3d] }
+    ClearAllDataOperation:
+      type: object
+      required: [operation]
+      properties:
+        operation: { const: clearAllData }
+    ResetDemoDataOperation:
+      type: object
+      required: [operation]
+      properties:
+        operation: { const: resetDemoData }
     ProductListEnvelope:
       type: object
       required: [ok, data, meta]

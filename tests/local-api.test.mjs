@@ -11,7 +11,7 @@ const JPEG = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
 async function setup() {
   const dir = await mkdtemp(path.join(os.tmpdir(), "veylumi-api-test-"));
   const previewStore = createPreviewStore({ dir: path.join(dir, "preview") });
-  const repository = { snapshot: async () => ({ version: 1, revision: 3, authenticated: true, user: {}, savedProductIds: [], analyses: [], photos: [], feedback: [], settings: {} }), replace: async () => ({ ok: true }) };
+  const repository = { snapshot: async () => ({ version: 1, revision: 3, authenticated: true, user: {}, savedProductIds: [], analyses: [], photos: [], feedback: [], settings: { market: "US" } }), replace: async () => ({ ok: true }) };
   const jobs = [];
   const byKey = new Map();
   const analysisQueue = {

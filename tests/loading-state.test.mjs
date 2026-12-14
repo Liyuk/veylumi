@@ -1,14 +1,18 @@
-import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
 
-test("upload enters processing state before the asynchronous analysis request", () => {
-  const source = fs.readFileSync("apps/web/app/page.tsx", "utf8");
-  const uploadStart = source.indexOf("async function handleUpload");
-  const requestStart = source.indexOf("startPhotoAnalysis(file)", uploadStart);
-  const loadingState = source.indexOf("setProcessing(true)", uploadStart);
-  assert.ok(uploadStart >= 0, "upload handler should exist");
-  assert.ok(requestStart >= 0, "upload should submit an analysis request");
-  assert.ok(loadingState >= 0, "upload should enter processing state");
-  assert.ok(loadingState < requestStart, "processing state must be visible before request/SSE waiting begins");
+test("Look Studio enters processing state before awaiting photo analysis requests", async () => {
+  const source = await readFile(
+    new URL("../apps/web/app/features/studio/LookStudioView.tsx", import.meta.url),
+    "utf8",
+  );
+  const startFn = source.indexOf("const handleGenerate = async () =>");
+  assert.notEqual(startFn, -1, "handleGenerate handler should exist");
+  const slice = source.slice(startFn, startFn + 2200);
+  const stageIdx = slice.indexOf("setJobStage(");
+  const callIdx = slice.indexOf("await onRunPhotoLook(");
+  assert.notEqual(stageIdx, -1, "setJobStage should be called before awaiting analysis");
+  assert.notEqual(callIdx, -1, "onRunPhotoLook call should exist");
+  assert.ok(stageIdx < callIdx, "processing job stage must be set before awaiting analysis");
 });

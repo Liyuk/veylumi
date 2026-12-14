@@ -1,0 +1,19 @@
+name: Catalog Health & Official SKU Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify existing catalog integrity and live brand links
+        run: node scripts/catalog/verify.mjs --check-links
+      - name: Dry-run live Shopify catalog fetch
+        run: npm run catalog:fetch

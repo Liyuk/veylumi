@@ -16,7 +16,7 @@ function validRankRequest(value) {
   return value && typeof value === "object" && value.context && typeof value.context === "object" && Array.isArray(value.products) && value.products.length <= 500;
 }
 
-export function createServer({ internalToken = process.env.VEYLUMI_RECOMMENDATION_TOKEN ?? "", modelVersion = "rules-v1" } = {}) {
+export function createServer({ internalToken = process.env.VEYLUMI_RECOMMENDATION_TOKEN ?? "", modelVersion = "rules-v2" } = {}) {
   const server = createHttpServer(async (request, response) => {
     const requestId = randomUUID();
     const send = (status, body) => { response.writeHead(status, { "content-type": "application/json; charset=utf-8", "x-request-id": requestId }); response.end(JSON.stringify(body)); };

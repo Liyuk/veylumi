@@ -1,0 +1,144 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { BRAND_MANIFEST, SPU_SEEDS } from "./sources.mjs";
+
+const USER_AGENT = "VeylumiCatalogSync/2.0 (+https://liyuk.github.io/veylumi/)";
+
+async function fetchJson(url) {
+  const response = await fetch(url, {
+    headers: { "user-agent": USER_AGENT, accept: "application/json" },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} from ${url}`);
+  }
+  return response.json();
+}
+
+async function fetchStoreCatalog(brandKey, storeUrl) {
+  const page1 = await fetchJson(`${storeUrl}/products.json?limit=250`);
+  const products = Array.isArray(page1?.products) ? [...page1.products] : [];
+  if (products.length >= 250) {
+    try {
+      const page2 = await fetchJson(`${storeUrl}/products.json?limit=250&page=2`);
+      if (Array.isArray(page2?.products)) {
+        products.push(...page2.products);
+      }
+    } catch {
+      // Optional page 2
+    }
+  }
+  return new Map(products.map((item) => [item.handle, item]));
+}
+
+function normalizeVariantMatch(variants, needle) {
+  const target = needle.trim().toLowerCase();
+  return (
+    variants.find((variant) => String(variant.title ?? "").trim().toLowerCase() === target) ??
+    variants.find((variant) => String(variant.title ?? "").trim().toLowerCase().includes(target)) ??
+    null
+  );
+}
+
+async function main() {
+  const fetchedAt = new Date().toISOString();
+  const byBrand = new Map();
+  for (const seed of SPU_SEEDS) {
+    if (!byBrand.has(seed.brandKey)) byBrand.set(seed.brandKey, []);
+    byBrand.get(seed.brandKey).push(seed);
+  }
+
+  const storeMaps = new Map();
+  await Promise.all(
+    [...byBrand.keys()].map(async (brandKey) => {
+      const brand = BRAND_MANIFEST[brandKey];
+      const map = await fetchStoreCatalog(brandKey, brand.storeUrl);
+      storeMaps.set(brandKey, map);
+      console.log(`[catalog:fetch] ${brand.brand}: loaded ${map.size} live products`);
+    }),
+  );
+
+  const items = [];
+  const warnings = [];
+
+  for (const seed of SPU_SEEDS) {
+    const brand = BRAND_MANIFEST[seed.brandKey];
+    const storeMap = storeMaps.get(seed.brandKey);
+    let rawProduct = storeMap?.get(seed.handle) ?? null;
+
+    if (!rawProduct) {
+      try {
+        const single = await fetchJson(`${brand.storeUrl}/products/${seed.handle}.json`);
+        rawProduct = single?.product ?? null;
+      } catch (error) {
+        warnings.push(`Missing product ${seed.brandKey}/${seed.handle}: ${error.message}`);
+        continue;
+      }
+    }
+
+    if (!rawProduct) {
+      warnings.push(`Product not found: ${seed.brandKey}/${seed.handle}`);
+      continue;
+    }
+
+    const productImages = Array.isArray(rawProduct.images) ? rawProduct.images : [];
+    const fallbackImage = rawProduct.image?.src ?? productImages[0]?.src ?? null;
+    const rawVariants = Array.isArray(rawProduct.variants) ? rawProduct.variants : [];
+    const matchedVariants = [];
+
+    for (const vSeed of seed.variants) {
+      const found = normalizeVariantMatch(rawVariants, vSeed.match);
+      if (!found) {
+        warnings.push(`Missing variant "${vSeed.match}" on ${seed.brandKey}/${seed.handle}`);
+        continue;
+      }
+      const imageFromVariant =
+        found.featured_image?.src ??
+        productImages.find((img) => Array.isArray(img.variant_ids) && img.variant_ids.includes(found.id))?.src ??
+        fallbackImage;
+
+      matchedVariants.push({
+        match: vSeed.match,
+        externalVariantId: String(found.id),
+        externalSku: found.sku ? String(found.sku) : null,
+        variantTitle: String(found.title ?? vSeed.match),
+        priceUsd: Number(found.price ?? 0),
+        available: found.available !== false,
+        imageUrl: imageFromVariant ? String(imageFromVariant).split("?")[0] : null,
+      });
+    }
+
+    items.push({
+      spuId: seed.spuId,
+      brandKey: seed.brandKey,
+      handle: seed.handle,
+      titleEn: String(rawProduct.title ?? seed.nameZh),
+      productUrl: `${brand.storeUrl}/products/${seed.handle}`,
+      imageUrl: fallbackImage ? String(fallbackImage).split("?")[0] : null,
+      fetchedAt,
+      variants: matchedVariants,
+    });
+  }
+
+  const totalVariants = items.reduce((sum, item) => sum + item.variants.length, 0);
+  if (warnings.length) {
+    console.warn(`[catalog:fetch] warnings (${warnings.length}):\n  - ${warnings.join("\n  - ")}`);
+  }
+  if (totalVariants < 70) {
+    throw new Error(`Expected >= 70 fetched variants, got ${totalVariants}`);
+  }
+
+  const outputPath = path.resolve("packages/catalog/raw-snapshot.json");
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(
+    outputPath,
+    JSON.stringify({ fetchedAt, storeCount: byBrand.size, spuCount: items.length, skuCount: totalVariants, items }, null, 2) + "\n",
+    "utf8",
+  );
+  console.log(`[catalog:fetch] wrote ${items.length} SPUs / ${totalVariants} real variants to ${outputPath}`);
+}
+
+main().catch((error) => {
+  console.error("[catalog:fetch] failed:", error);
+  process.exit(1);
+});

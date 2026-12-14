@@ -1,185 +1,508 @@
 "use client";
 
-import { ChangeEvent, useCallback, useEffect, useMemo, useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
-import { Badge, Button, Card, Dialog, DropdownMenu, Select, Theme } from "@radix-ui/themes";
-import { ArrowRightIcon, ArrowTopRightIcon, CaretDownIcon, CheckCircledIcon, ClockIcon, Cross1Icon, CrossCircledIcon, DashboardIcon, DotsHorizontalIcon, ExitIcon, GearIcon, HeartIcon, LockClosedIcon, MagicWandIcon, QuestionMarkCircledIcon, ReloadIcon, UploadIcon } from "@radix-ui/react-icons";
-import { AnalysisRecord, LocalDb, UserSettings, emptyDb, formatLocalDate, makeId, purgeExpiredPhotos } from "./local-db";
-import { deletePhotoPreview, getPhotoAnalysis, waitForPhotoAnalysis, fetchDb, fetchRecommendations, saveDb, startPhotoAnalysis, fetchPreviewImage, isStaticMode } from "./server-api";
-import { RecommendationContext, makeupPlan, rankProducts, rankTutorials } from "./v1-domain";
-import { products, tutorials } from "./catalog-data";
-import { CatalogCard, CatalogFilters, CatalogNotice, MatchedProductRow, TutorialGrid } from "./components/beauty";
-import { CheckItem, Metric, PlanStep, ProductLikeButton } from "./components/ui";
-import { I18nProvider, localeFromLanguage, translate, useI18n } from "./i18n";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Theme } from "@radix-ui/themes";
+import {
+  generateCompleteLook,
+  type CatalogSku,
+  type FeedbackKind,
+  type LocaleCode,
+  type LookbookRecord,
+  type MarketCode,
+  type OccasionId,
+  type PriceTier,
+  type SeasonId,
+  type StyleAnchor,
+  type StyleDNA,
+  type TopNecklineColorId,
+  type VanityItemStatus,
+} from "../../../packages/domain";
+import { products } from "./catalog-data";
+import { I18nProvider, createTranslator } from "./i18n";
+import {
+  applyLocalOperation,
+  createDefaultDb,
+  getLatestCheckIn,
+  seedColdStartData,
+  type LocalDb,
+  type StateOperation,
+  type UserSettings,
+} from "./local-db";
+import { applyStateOperation, fetchDb, startPhotoAnalysis } from "./server-api";
+import type { SamplePersona } from "./lib/assets";
+import { Shell, type AppSectionId } from "./components/Shell";
+import { OnboardingModal } from "./components/OnboardingModal";
+import { ProductDetailDrawer } from "./components/ProductDetailDrawer";
+import { AtelierView } from "./features/atelier/AtelierView";
+import { LookStudioView } from "./features/studio/LookStudioView";
+import { CatalogView, type CatalogSubTab } from "./features/catalog/CatalogView";
+import { MySpaceView, type MySpaceSubTab } from "./features/my-space/MySpaceView";
+import { SettingsDialog } from "./features/settings/SettingsDialog";
 
-type View = "forYou" | "analyze" | "me" | "library" | "history" | "saved";
-type FeedbackKind = "too-yellow" | "too-deep" | "too-dry" | "too-oily" | "not-for-me";
-type DemoResult = { faceShape: string; undertone: string; skinCondition: string; direction: string; confidence: number; caveats?: string[]; makeupPlan?: AnalysisRecord["result"]["makeupPlan"]; styleMatches?: AnalysisRecord["result"]["styleMatches"]; colorProfile?: AnalysisRecord["result"]["colorProfile"]; skinObservation?: AnalysisRecord["result"]["skinObservation"] };
+function buildInitialSsrDb(): LocalDb {
+  return seedColdStartData({ ...createDefaultDb(), onboardingCompleted: true }, products, "zh-CN");
+}
 
-const navItems: Array<[View, string, ReactNode]> = [["forYou", "For you", <DashboardIcon key="for-you" />], ["analyze", "Analyze", <MagicWandIcon key="analyze" />], ["me", "Me", <HeartIcon key="me" />]];
+export default function HomePage() {
+  const [db, setDb] = useState<LocalDb>(() => buildInitialSsrDb());
+  const dbRef = useRef<LocalDb>(db);
 
-const defaultResult: DemoResult = { faceShape: "椭圆偏长", undertone: "中性偏暖", skinCondition: "混合皮 · T 区轻微出油", direction: "柔和暖中性日常妆", confidence: 68 };
+  useEffect(() => {
+    dbRef.current = db;
+  }, [db]);
 
-export default function Home() {
-  const [view, setView] = useState<View>("forYou");
-  const [showUpload, setShowUpload] = useState(false);
-  const [uploaded, setUploaded] = useState(false);
-  const [processing, setProcessing] = useState(false);
-  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ url: string; revoke: () => void } | null>(null);
-  useEffect(() => () => { if (preview) preview.revoke(); }, [preview]);
-  const [activeAnalysis, setActiveAnalysis] = useState<AnalysisRecord | null>(null);
-  const [db, setDb] = useState<LocalDb>(emptyDb());
   const [hydrated, setHydrated] = useState(false);
-  const [toast, setToast] = useState<{ message: string; kind: "success" | "error" } | null>(null);
+  const [activeTab, setActiveTab] = useState<AppSectionId>("atelier");
+  const [catalogSubTab, setCatalogSubTab] = useState<CatalogSubTab>("beauty");
+  const [mySpaceSubTab, setMySpaceSubTab] = useState<MySpaceSubTab>("vanity");
+
+  const [selectedSku, setSelectedSku] = useState<CatalogSku | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [apiError, setApiError] = useState<string | null>(null);
-  const [recommendations, setRecommendations] = useState<Awaited<ReturnType<typeof fetchRecommendations>> | null>(null);
-  const copy = useCallback((key: string) => translate(localeFromLanguage(db.settings.language), key), [db.settings.language]);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  useEffect(() => { fetchDb().then((remoteDb) => { const next = purgeExpiredPhotos(remoteDb); setDb(next); setHydrated(true); if (JSON.stringify(next) !== JSON.stringify(remoteDb)) void saveDb(next).catch(() => undefined); }).catch(() => { setApiError(copy("toast.apiUnavailable")); setHydrated(true); }); }, [copy]);
-  useEffect(() => { if (hydrated && !apiError) void fetchRecommendations().then(setRecommendations).catch(() => setRecommendations(null)); }, [hydrated, apiError, db.revision]);
+  const [studioLookId, setStudioLookId] = useState<string | null>(null);
+  const [anchorSku, setAnchorSku] = useState<CatalogSku | null>(null);
 
-  useEffect(() => { if (hydrated && !apiError) { const timer = window.setTimeout(() => void saveDb(db).catch(() => setApiError(copy("toast.saveFailed"))), 500); return () => window.clearTimeout(timer); } }, [db, hydrated, apiError, copy]);
+  const [shadeLabRefId, setShadeLabRefId] = useState<number>(1);
+  const [shadeLabLocalOnly, setShadeLabLocalOnly] = useState(false);
+  const [compareLeftId, setCompareLeftId] = useState<number>(1);
+  const [compareRightId, setCompareRightId] = useState<number>(8);
 
-  function notify(message: string, kind: "success" | "error" = "success") {
-    setToast({ message, kind });
-    window.setTimeout(() => setToast(null), 2600);
-  }
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+  }, []);
 
-  async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (event.target) event.target.value = "";
-    if (!file) return;
-    if (!file.type.startsWith("image/")) return notify(copy("toast.invalidImage"), "error");
-    if (file.size > 10 * 1024 * 1024) return notify(copy("toast.imageTooLarge"), "error");
-    const inspection = await inspectPhoto(file);
-    if (!inspection.ok) return notify(inspection.message, "error");
-    const createdAt = new Date().toISOString();
-    const analysisId = makeId("analysis");
-    const photoId = makeId("photo");
-    const retainForThreeDays = db.settings.savePhotosForThreeDays;
-    const photo = { id: photoId, analysisId, name: file.name, mimeType: file.type, size: file.size, retention: retainForThreeDays ? "3d" as const : "immediate" as const, expiresAt: retainForThreeDays ? new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString() : createdAt, createdAt, deletedAt: retainForThreeDays ? null : createdAt };
-    let localAnalysis: Awaited<ReturnType<typeof getPhotoAnalysis>>["result"];
-    let submitted: Awaited<ReturnType<typeof startPhotoAnalysis>>;
-    setShowUpload(false); setView("analyze"); setProcessing(true);
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = window.setTimeout(() => setToastMessage(null), 2600);
+    return () => window.clearTimeout(timer);
+  }, [toastMessage]);
+
+  // Hydrate strictly once on mount — prevents P0 race where language switches re-trigger fetchDb
+  useEffect(() => {
+    let active = true;
+    void fetchDb()
+      .then((loaded) => {
+        if (!active) return;
+        const normalized =
+          loaded.onboardingCompleted && loaded.lookbooks.length === 0
+            ? seedColdStartData(loaded, products, loaded.settings.language)
+            : loaded;
+        dbRef.current = normalized;
+        setDb(normalized);
+        if (normalized.lookbooks[0]) {
+          setStudioLookId(normalized.lookbooks[0].id);
+        }
+        setHydrated(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setHydrated(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const dispatchOp = useCallback(async (op: StateOperation) => {
+    const previous = dbRef.current;
+    const optimistic = applyLocalOperation(previous, op);
+    dbRef.current = optimistic;
+    setDb(optimistic);
     try {
-      submitted = await startPhotoAnalysis(file);
-      notify(copy("toast.photoReceived"));
-      const job = await waitForPhotoAnalysis(submitted.jobId);
-      if (job.status === "failed" || !job.result) throw new Error(job.error ?? copy("toast.analysisFailed"));
-      localAnalysis = job.result;
-    } catch (error) {
-      setProcessing(false);
-      return notify(error instanceof Error ? error.message.slice(0, 180) : copy("toast.analysisUnavailable"), "error");
+      const persisted = await applyStateOperation(op, previous.revision);
+      dbRef.current = persisted;
+      setDb(persisted);
+      return persisted;
+    } catch {
+      return optimistic;
     }
-    const result = localAnalysis.analysis;
-    const record: AnalysisRecord = { id: analysisId, userId: db.user.id, title: result.direction, detail: `${result.undertone} · 单人正脸`, createdAt, photoAssetId: photoId, analysisJobId: submitted.jobId, provider: localAnalysis.provider ?? null, previewImageUrl: localAnalysis.previewImageUrl ?? null, imageProvider: localAnalysis.imageProvider ?? null, imageModel: localAnalysis.imageModel ?? null, previewDisclosure: localAnalysis.previewDisclosure, context: { skinProfile: db.settings.skinProfile, region: db.settings.region, occasion: "日常妆" }, status: "complete", result };
-    setDb((current) => ({ ...current, analyses: [record, ...current.analyses], photos: [photo, ...current.photos] }));
-    setActiveAnalysis(record);
-    const reader = new FileReader();
-    reader.onload = () => setPhotoPreview(typeof reader.result === "string" ? reader.result : null);
-    reader.readAsDataURL(file);
-    setPreview(null);
-    if (submitted.jobId) void fetchPreviewImage(submitted.jobId).then((next) => { if (next) { setPreview((prev) => { if (prev) prev.revoke(); return next; }); } });
-    setProcessing(false); setUploaded(true); setShowUpload(false); setView("analyze");
-    notify(inspection.warning ?? copy("toast.analysisComplete"));
-  }
+  }, []);
 
-  function toggleSaved(id: number) {
-    const wasSaved = db.savedProductIds.includes(id);
-    setDb((current) => ({ ...current, savedProductIds: wasSaved ? current.savedProductIds.filter((item) => item !== id) : [...current.savedProductIds, id] }));
-    notify(wasSaved ? copy("toast.removedSaved") : copy("toast.addedSaved"));
-  }
+  const locale = db.settings.language;
+  const market = db.settings.market;
+  const t = useMemo(() => createTranslator(locale), [locale]);
 
-  function updateRetention(value: boolean) {
-    const now = new Date();
-    setDb((current) => ({ ...current, photos: current.photos.map((photo) => photo.id !== activeAnalysis?.photoAssetId ? photo : { ...photo, retention: value ? "3d" : "immediate", expiresAt: value ? new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString() : now.toISOString(), deletedAt: value ? null : now.toISOString() }) }));
-    if (!value && activeAnalysis?.analysisJobId) { void deletePhotoPreview(activeAnalysis.analysisJobId).catch(() => undefined); setActiveAnalysis((current) => current ? { ...current, previewImageUrl: null, imageProvider: null, imageModel: null, previewDisclosure: null } : current); setPreview((prev) => { if (prev) prev.revoke(); return null; }); }
-    notify(value ? copy("toast.photoRetention") : copy("toast.photoDeleted"));
-  }
+  const [atelierSalt, setAtelierSalt] = useState(0);
+  const todayLook = useMemo<LookbookRecord>(() => {
+    const matchedSaved = db.lookbooks.find(
+      (look) =>
+        look.topColorId === db.styleDNA.defaultTopColor &&
+        look.market === db.settings.market &&
+        look.styleAnchor === db.styleDNA.styleAnchor,
+    );
+    if (matchedSaved && atelierSalt === 0) {
+      return matchedSaved;
+    }
+    return generateCompleteLook({
+      id: `look_today_${db.styleDNA.defaultTopColor}_${market}_${atelierSalt}`,
+      userId: db.user.id,
+      styleDNA: { ...db.styleDNA, market },
+      occasion: "quick-commute",
+      season: "spring-summer",
+      styleAnchor: db.styleDNA.styleAnchor,
+      topColorId: db.styleDNA.defaultTopColor,
+      budgetTier: db.styleDNA.budgetTier,
+      allSkus: products,
+      vanityMap: db.vanityItems,
+      feedback: db.feedback,
+      lastPracticeCheckIn: getLatestCheckIn(db),
+      locale,
+    });
+  }, [db, market, locale, atelierSalt]);
 
-  function submitFeedback(kind: FeedbackKind, productId: number | null = null) {
-    if (!activeAnalysis) return notify(copy("toast.completeAnalysisFirst"), "error");
-    setDb((current) => ({ ...current, feedback: [...current.feedback, { id: makeId("feedback"), userId: current.user.id, analysisId: activeAnalysis.id, productId, kind, note: "用户对本次推荐的快速反馈", createdAt: new Date().toISOString() }] }));
-    notify(copy("toast.feedbackSaved"));
-  }
+  const activeStudioLook = useMemo<LookbookRecord | null>(() => {
+    if (studioLookId) {
+      const found = db.lookbooks.find((item) => item.id === studioLookId);
+      if (found) return found;
+    }
+    return db.lookbooks[0] ?? todayLook;
+  }, [db.lookbooks, studioLookId, todayLook]);
 
-  function signOut() { setDb((current) => ({ ...current, authenticated: false })); setView("forYou"); notify(copy("toast.signedOut")); }
-  function signIn() { setDb((current) => ({ ...current, authenticated: true })); notify(copy("toast.signedIn")); }
-  function saveSettings(settings: UserSettings) { const normalizedSettings = { ...settings, language: settings.language === "English" ? "en-US" as const : settings.language === "中文" ? "zh-CN" as const : settings.language }; setDb((current) => ({ ...current, settings: normalizedSettings, user: { ...current.user, displayName: normalizedSettings.displayName, email: normalizedSettings.email } })); setSettingsOpen(false); notify(copy("toast.settingsSaved")); }
+  const handleChangeLanguage = (nextLang: LocaleCode) => {
+    void dispatchOp({ operation: "updateSettings", settings: { language: nextLang } });
+  };
 
-  const savedProducts = useMemo(() => products.filter((product) => db.savedProductIds.includes(product.id)), [db.savedProductIds]);
-  const analyses = db.analyses;
-  const pageName = translate(localeFromLanguage(db.settings.language), { forYou: "navigation.forYou", analyze: "navigation.analyze", me: "navigation.me", library: "navigation.library", history: "navigation.history", saved: "navigation.saved" }[view]);
-  const activePhoto = activeAnalysis ? db.photos.find((photo) => photo.id === activeAnalysis.photoAssetId) : null;
-  const saving = activePhoto?.retention === "3d";
+  const handleChangeMarket = (nextMarket: MarketCode) => {
+    void dispatchOp({ operation: "updateSettings", settings: { market: nextMarket } });
+  };
 
-  if (apiError) return <I18nProvider language={db.settings.language}><Theme accentColor="brown" grayColor="sand" radius="medium" scaling="100%"><ApiUnavailable message={apiError} onRetry={() => { setApiError(null); setHydrated(false); fetchDb().then((remoteDb) => { setDb(purgeExpiredPhotos(remoteDb)); setHydrated(true); }).catch(() => { setApiError(copy("toast.apiUnavailable")); setHydrated(true); }); }} /></Theme></I18nProvider>;
-  if (!hydrated) return <I18nProvider language={db.settings.language}><Theme accentColor="brown" grayColor="sand" radius="medium" scaling="100%"><div className="api-loading">{copy("system.connecting")}</div></Theme></I18nProvider>;
-  if (!db.authenticated) return <I18nProvider language={db.settings.language}><Theme accentColor="brown" grayColor="sand" radius="medium" scaling="100%"><MockLogin onSignIn={signIn} /></Theme></I18nProvider>;
-  return <I18nProvider language={db.settings.language}><Theme accentColor="brown" grayColor="sand" radius="medium" scaling="100%"><main className="app-shell editorial-shell"><Sidebar view={view} onNavigate={setView} onSignOut={signOut} onOpenSettings={() => setSettingsOpen(true)} displayName={db.user.displayName} onLanguageChange={(language) => setDb((current) => ({ ...current, settings: { ...current.settings, language }, user: current.user }))} /><section className="main-panel"><header className="topbar editorial-topbar"><div className="breadcrumb"><span>Veylumi</span><i>/</i>{pageName}</div><div className="topbar-right">{isStaticMode() && <Badge className="static-mode-badge" color="bronze" variant="soft" title={copy("system.staticModeDescription")}>{copy("system.staticBadge")}</Badge>}<Button variant="ghost" className="icon-button" aria-label={copy("common.help")} onClick={() => notify(copy("toast.help"))}><QuestionMarkCircledIcon /></Button><AccountStatus compact displayName={db.user.displayName} onSignOut={signOut} onOpenSettings={() => setSettingsOpen(true)} /></div></header><PageContent view={view} recommendations={recommendations} uploaded={uploaded} processing={processing} analysis={activeAnalysis} photoPreview={photoPreview} preview={preview} saving={saving} analyses={analyses} feedback={db.feedback} savedProducts={savedProducts} savedIds={db.savedProductIds} displayName={db.user.displayName} onStart={() => setShowUpload(true)} onNavigate={setView} onUpload={() => setShowUpload(true)} onSave={updateRetention} onFeedback={submitFeedback} onToggleSaved={toggleSaved} onOpenAnalysis={(record) => { setActiveAnalysis(record); setPreview(null); setPhotoPreview(null); setUploaded(true); setView("analyze"); if (record.analysisJobId) void fetchPreviewImage(record.analysisJobId).then((next) => { if (next) setPreview((prev) => { if (prev) prev.revoke(); return next; }); }); }} onAgain={() => { setUploaded(false); setShowUpload(true); }} /></section>{showUpload && <UploadModal onClose={() => setShowUpload(false)} onUpload={handleUpload} />}{settingsOpen && <SettingsDialog key={db.settings.displayName + db.settings.email + db.settings.region + db.settings.language + db.settings.skinProfile + db.settings.undertone + String(db.settings.savePhotosForThreeDays)} settings={db.settings} onClose={() => setSettingsOpen(false)} onSave={saveSettings} />}{toast && <div className={`toast ${toast.kind === "error" ? "toast-error" : ""}`}>{toast.kind === "error" ? <CrossCircledIcon className="icon-sm" /> : <CheckCircledIcon className="icon-sm" />}{toast.message}</div>}</main></Theme></I18nProvider>;
+  const handleChangeTopColor = (topColorId: TopNecklineColorId) => {
+    setAtelierSalt(0);
+    void dispatchOp({ operation: "updateStyleDNA", styleDNA: { defaultTopColor: topColorId } });
+  };
+
+  const handleRefreshTodayLook = () => {
+    const generated = generateCompleteLook({
+      id: `look_atelier_${Date.now()}`,
+      userId: db.user.id,
+      styleDNA: { ...db.styleDNA, market },
+      occasion: "quick-commute",
+      season: "spring-summer",
+      styleAnchor: db.styleDNA.styleAnchor,
+      topColorId: db.styleDNA.defaultTopColor,
+      budgetTier: db.styleDNA.budgetTier,
+      allSkus: products,
+      vanityMap: db.vanityItems,
+      feedback: db.feedback,
+      lastPracticeCheckIn: getLatestCheckIn(db),
+      locale,
+    });
+    setAtelierSalt((s) => s + 1);
+    void dispatchOp({ operation: "saveLookbook", lookbook: generated }).then(() => {
+      setStudioLookId(generated.id);
+      showToast(locale === "zh-CN" ? "已按当前上衣与档案刷新今日妆容。" : "Refreshed today's look.");
+    });
+  };
+
+  const handleCompleteOnboarding = (payload: {
+    market: MarketCode;
+    language: LocaleCode;
+    styleDNA: Partial<StyleDNA>;
+    seedVanity: Record<number, VanityItemStatus>;
+  }) => {
+    const current = dbRef.current;
+    const nextDna: StyleDNA = { ...current.styleDNA, ...payload.styleDNA, market: payload.market };
+    const seededPreview = seedColdStartData(
+      {
+        ...current,
+        onboardingCompleted: true,
+        styleDNA: nextDna,
+        vanityItems: { ...current.vanityItems, ...payload.seedVanity },
+        settings: { ...current.settings, market: payload.market, language: payload.language },
+      },
+      products,
+      payload.language,
+    );
+
+    void dispatchOp({
+      operation: "completeOnboarding",
+      styleDNA: nextDna,
+      settings: { market: payload.market, language: payload.language },
+      seedVanity: seededPreview.vanityItems,
+      seedSavedIds: seededPreview.savedProductIds,
+      seedLookbook: seededPreview.lookbooks[0] ?? null,
+    }).then((persisted) => {
+      if (persisted.lookbooks[0]) {
+        setStudioLookId(persisted.lookbooks[0].id);
+      }
+    });
+  };
+
+  const handleSkipOnboarding = () => {
+    const current = dbRef.current;
+    const seededPreview = seedColdStartData(
+      { ...current, onboardingCompleted: true },
+      products,
+      current.settings.language,
+    );
+    void dispatchOp({
+      operation: "completeOnboarding",
+      seedVanity: seededPreview.vanityItems,
+      seedSavedIds: seededPreview.savedProductIds,
+      seedLookbook: seededPreview.lookbooks[0] ?? null,
+    }).then((persisted) => {
+      if (persisted.lookbooks[0]) setStudioLookId(persisted.lookbooks[0].id);
+    });
+  };
+
+  const handleGenerateNoPhotoLook = (config: {
+    occasion: OccasionId;
+    season: SeasonId;
+    styleAnchor: StyleAnchor;
+    topColorId: TopNecklineColorId;
+    budgetTier: PriceTier;
+    anchorSku: CatalogSku | null;
+  }) => {
+    const look = generateCompleteLook({
+      id: `look_${Date.now()}`,
+      userId: db.user.id,
+      styleDNA: { ...db.styleDNA, market },
+      occasion: config.occasion,
+      season: config.season,
+      styleAnchor: config.styleAnchor,
+      topColorId: config.topColorId,
+      budgetTier: config.budgetTier,
+      anchorSku: config.anchorSku,
+      allSkus: products,
+      vanityMap: db.vanityItems,
+      feedback: db.feedback,
+      lastPracticeCheckIn: getLatestCheckIn(db),
+      provider: "veylumi-look-engine-v2",
+      locale,
+    });
+    void dispatchOp({ operation: "saveLookbook", lookbook: look }).then(() => {
+      setStudioLookId(look.id);
+      showToast(locale === "zh-CN" ? "已生成完整妆容卡与搭配建议。" : "Lookbook ready.");
+    });
+  };
+
+  const handleRunPhotoLook = async (params: {
+    file?: File | null;
+    imageData?: string;
+    fileName: string;
+    mimeType: string;
+    size: number;
+    retain3d: boolean;
+    occasion: OccasionId;
+    season: SeasonId;
+    styleAnchor: StyleAnchor;
+    topColorId: TopNecklineColorId;
+    budgetTier: PriceTier;
+    anchorSkuId?: number | null;
+    personaOverride?: SamplePersona | null;
+    onStatus?: (s: "queued" | "running" | "completed") => void;
+  }) => {
+    try {
+      const res = await startPhotoAnalysis(params);
+      setDb(res.db);
+      setStudioLookId(res.lookbook.id);
+      showToast(
+        params.retain3d
+          ? locale === "zh-CN"
+            ? "已完成采样，已保存 3 天本地压缩缩略图。"
+            : "Look generated; compressed thumbnail retained locally for 3 days."
+          : locale === "zh-CN"
+            ? "已完成采样，原图已立即丢弃。"
+            : "Look generated; original image discarded.",
+      );
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : "Photo analysis failed");
+    }
+  };
+
+  const handleUpdateLook = (lookId: string, patch: Partial<LookbookRecord>) => {
+    void dispatchOp({ operation: "updateLookbook", id: lookId, patch });
+  };
+
+  const handleAddFeedback = (kind: FeedbackKind, analysisId: string) => {
+    void dispatchOp({
+      operation: "addFeedback",
+      feedback: { analysisId, kind, note: kind },
+    });
+    showToast(
+      locale === "zh-CN"
+        ? "已记录避雷信号，后续生成与推荐将自动绕开。"
+        : "Feedback logged; future looks will adapt.",
+    );
+  };
+
+  const handleFindLocalDupe = (sku: CatalogSku) => {
+    setShadeLabRefId(sku.id);
+    setShadeLabLocalOnly(true);
+    setActiveTab("catalog");
+    setCatalogSubTab("shade-lab");
+  };
+
+  const handleCompareShade = (sku: CatalogSku) => {
+    setCompareLeftId(sku.id);
+    const companion =
+      products.find((s) => s.id !== sku.id && s.categoryId === sku.categoryId && s.domain === "beauty") ??
+      products.find((s) => s.id !== sku.id && s.domain === "beauty");
+    if (companion) setCompareRightId(companion.id);
+    setActiveTab("catalog");
+    setCatalogSubTab("shade-lab");
+  };
+
+  const handleBuildLookWithSku = (sku: CatalogSku) => {
+    setAnchorSku(sku);
+    setActiveTab("studio");
+  };
+
+  return (
+    <Theme appearance="light" accentColor="tomato" grayColor="sand" radius="medium">
+      <I18nProvider locale={locale}>
+        <Shell
+          activeTab={activeTab}
+          onSelectTab={setActiveTab}
+          market={market}
+          onChangeMarket={handleChangeMarket}
+          language={locale}
+          onChangeLanguage={handleChangeLanguage}
+          photos={db.photos}
+          vanityCount={db.ownedProductIds.length}
+          displayName={db.user.displayName}
+          onOpenSettings={() => setSettingsOpen(true)}
+        >
+          {activeTab === "atelier" ? (
+            <AtelierView
+              db={db}
+              todayLook={todayLook}
+              onChangeTopColor={handleChangeTopColor}
+              onRefreshTodayLook={handleRefreshTodayLook}
+              onOpenStudio={(look) => {
+                if (look) {
+                  void dispatchOp({ operation: "saveLookbook", lookbook: look });
+                  setStudioLookId(look.id);
+                }
+                setActiveTab("studio");
+              }}
+              onOpenEditProfile={() => {
+                setMySpaceSubTab("profile");
+                setActiveTab("me");
+              }}
+              onSelectSku={setSelectedSku}
+              onToggleSave={(id) => void dispatchOp({ operation: "toggleSavedProduct", productId: id })}
+              onToggleVanity={(id) => void dispatchOp({ operation: "toggleOwnedProduct", productId: id })}
+              onFindLocalDupe={handleFindLocalDupe}
+            />
+          ) : null}
+
+          {activeTab === "studio" ? (
+            <LookStudioView
+              db={db}
+              activeLook={activeStudioLook}
+              anchorSku={anchorSku}
+              onClearAnchorSku={() => setAnchorSku(null)}
+              onGenerateNoPhoto={handleGenerateNoPhotoLook}
+              onRunPhotoLook={handleRunPhotoLook}
+              onUpdateLook={handleUpdateLook}
+              onAddFeedback={handleAddFeedback}
+              onSelectSku={setSelectedSku}
+              onNotify={showToast}
+            />
+          ) : null}
+
+          {activeTab === "catalog" ? (
+            <CatalogView
+              db={db}
+              activeSubTab={catalogSubTab}
+              onChangeSubTab={setCatalogSubTab}
+              refSkuId={shadeLabRefId}
+              onChangeRefSkuId={setShadeLabRefId}
+              localDupesOnly={shadeLabLocalOnly}
+              onChangeLocalDupesOnly={setShadeLabLocalOnly}
+              compareLeftId={compareLeftId}
+              onChangeCompareLeftId={setCompareLeftId}
+              compareRightId={compareRightId}
+              onChangeCompareRightId={setCompareRightId}
+              onSelectSku={setSelectedSku}
+              onToggleSave={(id) => void dispatchOp({ operation: "toggleSavedProduct", productId: id })}
+              onToggleVanity={(id) => void dispatchOp({ operation: "toggleOwnedProduct", productId: id })}
+              onFindLocalDupe={handleFindLocalDupe}
+            />
+          ) : null}
+
+          {activeTab === "me" ? (
+            <MySpaceView
+              db={db}
+              activeSubTab={mySpaceSubTab}
+              onChangeSubTab={setMySpaceSubTab}
+              onUpdateStyleDNA={(patch) => void dispatchOp({ operation: "updateStyleDNA", styleDNA: patch })}
+              onSetVanityStatus={(productId, status) =>
+                void dispatchOp({ operation: "setVanityItem", productId, status })
+              }
+              onToggleSave={(id) => void dispatchOp({ operation: "toggleSavedProduct", productId: id })}
+              onToggleVanity={(id) => void dispatchOp({ operation: "toggleOwnedProduct", productId: id })}
+              onSelectSku={setSelectedSku}
+              onFindLocalDupe={handleFindLocalDupe}
+              onReopenLook={(look) => {
+                setStudioLookId(look.id);
+                setActiveTab("studio");
+              }}
+              onDeleteLook={(id) => void dispatchOp({ operation: "deleteLookbook", id })}
+              onClearAllData={() => {
+                void dispatchOp({ operation: "clearAllData" });
+                showToast(t("privacy.clearedNotice"));
+              }}
+              onNotify={showToast}
+            />
+          ) : null}
+
+          <OnboardingModal
+            open={hydrated && !db.onboardingCompleted}
+            initialDna={db.styleDNA}
+            initialMarket={market}
+            initialLanguage={locale}
+            allSkus={products}
+            onSwitchLanguage={handleChangeLanguage}
+            onComplete={handleCompleteOnboarding}
+            onSkip={handleSkipOnboarding}
+          />
+
+          <ProductDetailDrawer
+            sku={selectedSku}
+            styleDNA={db.styleDNA}
+            market={market}
+            vanityItems={db.vanityItems}
+            savedProductIds={db.savedProductIds}
+            feedback={db.feedback}
+            onClose={() => setSelectedSku(null)}
+            onSwitchSku={setSelectedSku}
+            onToggleSave={(id) => void dispatchOp({ operation: "toggleSavedProduct", productId: id })}
+            onSetVanityStatus={(productId, status) =>
+              void dispatchOp({ operation: "setVanityItem", productId, status })
+            }
+            onCompareShade={handleCompareShade}
+            onBuildLookWithSku={handleBuildLookWithSku}
+          />
+
+          <SettingsDialog
+            key={settingsOpen ? "open" : "closed"}
+            open={settingsOpen}
+            db={db}
+            onClose={() => setSettingsOpen(false)}
+            onUpdateSettings={(patch: Partial<UserSettings>) =>
+              void dispatchOp({ operation: "updateSettings", settings: patch })
+            }
+            onResetDemo={() => {
+              void dispatchOp({ operation: "resetDemoData" });
+              showToast(t("common.reset"));
+            }}
+            onClearAll={() => {
+              void dispatchOp({ operation: "clearAllData" });
+              showToast(t("privacy.clearedNotice"));
+            }}
+            onNotify={showToast}
+          />
+
+          {toastMessage ? (
+            <div className="v2-toast" role="status" aria-live="polite">
+              {toastMessage}
+            </div>
+          ) : null}
+        </Shell>
+      </I18nProvider>
+    </Theme>
+  );
 }
-
-function PageContent({ view, recommendations, uploaded, processing, analysis, photoPreview, preview, saving, analyses, feedback, savedProducts, savedIds, displayName, onStart, onNavigate, onUpload, onSave, onFeedback, onToggleSaved, onOpenAnalysis, onAgain }: { view: View; recommendations: Awaited<ReturnType<typeof fetchRecommendations>> | null; uploaded: boolean; processing: boolean; analysis: AnalysisRecord | null; photoPreview: string | null; preview: { url: string; revoke: () => void } | null; saving: boolean; analyses: AnalysisRecord[]; feedback: LocalDb["feedback"]; savedProducts: typeof products; savedIds: number[]; displayName: string; onStart: () => void; onNavigate: (view: View) => void; onUpload: () => void; onSave: (value: boolean) => void; onFeedback: (kind: FeedbackKind) => void; onToggleSaved: (id: number) => void; onOpenAnalysis: (record: AnalysisRecord) => void; onAgain: () => void }) {
-  if (view === "forYou") return <ForYouPage displayName={displayName} recommendations={recommendations} savedIds={savedIds} onStart={onStart} onToggleSaved={onToggleSaved} onLibrary={() => onNavigate("library")} />;
-  if (view === "analyze") return <AnalyzePage uploaded={uploaded} processing={processing} analysis={analysis} photoPreview={photoPreview} preview={preview} saving={saving} savedIds={savedIds} onUpload={onUpload} onSave={onSave} onFeedback={onFeedback} onToggleSaved={onToggleSaved} onAgain={onAgain} />;
-  if (view === "me") return <MePage savedProducts={savedProducts} analyses={analyses} onHistory={() => onNavigate("history")} onSaved={() => onNavigate("saved")} />;
-  if (view === "library") return <LibraryPage savedIds={savedIds} onToggleSaved={onToggleSaved} />;
-  if (view === "history") return <HistoryPage records={analyses} feedback={feedback} onOpen={onOpenAnalysis} onNewAnalysis={onStart} />;
-  return <SavedPage savedProducts={savedProducts} onToggleSaved={onToggleSaved} />;
-}
-
-function Sidebar({ view, onNavigate, onSignOut, onOpenSettings, displayName, onLanguageChange }: { view: View; onNavigate: (view: View) => void; onSignOut: () => void; onOpenSettings: () => void; displayName: string; onLanguageChange: (language: UserSettings["language"]) => void }) {
-  const { t, locale } = useI18n();
-  const labels: Record<View, string> = { forYou: t("navigation.forYou"), analyze: t("navigation.analyze"), me: t("navigation.me"), library: t("navigation.library"), history: t("navigation.history"), saved: t("navigation.saved") };
-  return <aside className="sidebar"><div className="brand-lockup"><div className="brand-mark">V</div><div><strong>Veylumi</strong><small>beauty intelligence</small></div></div><div className="sidebar-label">{t("navigation.workspace")}</div><nav className="nav-list" aria-label={t("navigation.main")}>{navItems.map(([key, , icon]) => <Button key={key} variant="ghost" className={`nav-item ${view === key ? "active" : ""}`} onClick={() => onNavigate(key)}><span className="nav-icon">{icon}</span>{labels[key]}{view === key && <span className="active-bar" />}</Button>)}</nav><div className="sidebar-spacer" />{isStaticMode() && <div className="static-mode-banner"><Badge color="bronze" variant="soft">{t("system.staticBadge")}</Badge><span>{t("system.staticModeDescription")}</span></div>}<div className="privacy-card"><LockClosedIcon /><div><strong>{t("privacy.photoControl")}</strong><p>{t("privacy.defaultRetention")}</p></div></div><div className="sidebar-footer"><DropdownMenu.Root><DropdownMenu.Trigger><Button variant="ghost" className="language-button">{t("navigation.language")} <CaretDownIcon /></Button></DropdownMenu.Trigger><DropdownMenu.Content align="start"><DropdownMenu.Item onSelect={() => onLanguageChange("zh-CN")}>{locale === "zh-CN" ? "✓ " : ""}{t("common.chinese")}</DropdownMenu.Item><DropdownMenu.Item onSelect={() => onLanguageChange("en-US")}>{locale === "en-US" ? "✓ " : ""}{t("common.english")}</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Root><AccountStatus displayName={displayName} onSignOut={onSignOut} onOpenSettings={onOpenSettings} /></div></aside>;
-}
-
-function AccountStatus({ compact = false, displayName = "演示账号", onSignOut, onOpenSettings }: { compact?: boolean; displayName?: string; onSignOut?: () => void; onOpenSettings?: () => void }) {
-  const { t } = useI18n();
-  const initial = (displayName.trim() || "Y").slice(0, 1).toUpperCase();
-  const trigger = compact ? <button type="button" className="account-status compact profile-trigger" aria-label={t("account.openMenu")}><span>{initial}</span><strong>{displayName}</strong><DotsHorizontalIcon /></button> : <button type="button" className="profile-card profile-trigger" aria-label={t("account.openMenu")}><span>{initial}</span><div><strong>{displayName}</strong><small>{t("account.signedInDemo")}</small></div><DotsHorizontalIcon /></button>;
-  return <DropdownMenu.Root><DropdownMenu.Trigger>{trigger}</DropdownMenu.Trigger><DropdownMenu.Content className="account-menu" align={compact ? "end" : "start"} sideOffset={8}><DropdownMenu.Label>{t("account.account")}</DropdownMenu.Label><DropdownMenu.Item onSelect={onOpenSettings}><GearIcon />{t("account.settings")}</DropdownMenu.Item><DropdownMenu.Item onSelect={onOpenSettings}><LockClosedIcon />{t("account.privacy")}</DropdownMenu.Item><DropdownMenu.Separator /><DropdownMenu.Item color="red" onSelect={onSignOut}><ExitIcon />{t("account.signOut")}</DropdownMenu.Item></DropdownMenu.Content></DropdownMenu.Root>;
-}
-
-function ApiUnavailable({ message, onRetry }: { message: string; onRetry: () => void }) { const { t } = useI18n(); return <main className="mock-login-shell"><Card className="mock-login-card"><div className="brand-lockup mock-login-brand"><div className="brand-mark">V</div><div><strong>Veylumi</strong><small>server-backed workspace</small></div></div><span className="eyebrow">SERVER API REQUIRED</span><h1>{t("system.apiUnavailableTitle")}</h1><p>{message}</p><Button className="primary-button mock-login-button" onClick={onRetry}>{t("system.reconnect")} <ReloadIcon /></Button><small className="mock-login-note">{t("system.noLocalStorageFallback")}</small></Card></main>; }
-
-function MockLogin({ onSignIn }: { onSignIn: () => void }) { const { t } = useI18n(); return <main className="mock-login-shell"><Card className="mock-login-card"><div className="brand-lockup mock-login-brand"><div className="brand-mark">V</div><div><strong>Veylumi</strong><small>beauty intelligence</small></div></div><span className="eyebrow">LOCAL DEMO AUTH</span><h1>{t("auth.welcome")}</h1><p>{t("auth.localDemoDescription")}</p><Button className="primary-button mock-login-button" onClick={onSignIn}>{t("auth.signInDemo")} <ArrowRightIcon /></Button><small className="mock-login-note">{t("auth.demoAccount")}</small></Card></main>; }
-
-
-function ForYouPage({ displayName, recommendations, savedIds, onStart, onToggleSaved, onLibrary }: { displayName: string; recommendations: Awaited<ReturnType<typeof fetchRecommendations>> | null; savedIds: number[]; onStart: () => void; onToggleSaved: (id: number) => void; onLibrary: () => void }) {
-  const { t } = useI18n();
-  const picks = (recommendations?.items ?? []).map((item) => ({ item, product: products.find((product) => product.id === item.productId) })).filter((value): value is { item: NonNullable<typeof recommendations>["items"][number]; product: typeof products[number] } => Boolean(value.product));
-  return <div className="content-wrap editorial-home"><header className="editorial-intro"><span className="eyebrow">{t("overview.heroEyebrow")}</span><h1>{t("overview.goodMorning")}{displayName}。</h1><p>{t("overview.heroDescription")}</p></header><section className="editorial-hero"><div><span className="eyebrow light">{t("overview.recommendedDirection")}</span><h2>{t("overview.bestLook")}</h2><p>{t("overview.lookDescription")}</p><Button className="primary-button" onClick={onStart}>{t("overview.startAnalysis")} <ArrowTopRightIcon /></Button></div><div className="editorial-palette" aria-hidden="true"><i /><i /><i /><b>soft<br />plum</b></div></section><div className="section-intro"><div><span className="eyebrow">{t("catalog.pickedForYou")}</span><h2>{t("catalog.pickedForYou")}</h2></div><Button variant="ghost" className="quiet-link" onClick={onLibrary}>{t("overview.explore")} <ArrowRightIcon /></Button></div><section className="editorial-picks" aria-busy={recommendations === null}>{picks.length ? picks.map(({ item, product }) => <article key={product.id} className="editorial-product" style={{ "--product-color": product.color } as CSSProperties}><div className="product-swatch" /><div><small>{product.brand}</small><h3>{product.name}</h3><p>{product.finish} · {product.shade}</p><em>{item.reason}</em></div><ProductLikeButton saved={savedIds.includes(product.id)} onToggle={() => onToggleSaved(product.id)} /></article>) : <div className="recommendation-skeleton"><span /><span /><span /></div>}</section></div>;
-}
-
-function MePage({ savedProducts, analyses, onHistory, onSaved }: { savedProducts: typeof products; analyses: AnalysisRecord[]; onHistory: () => void; onSaved: () => void }) { const { t } = useI18n(); return <div className="content-wrap me-page"><span className="eyebrow">{t("history.eyebrow")}</span><h1>{t("navigation.me")}</h1><p>{t("history.description")}</p><section className="me-actions"><button type="button" onClick={onHistory}><ClockIcon /><span><strong>{t("navigation.history")}</strong><small>{analyses.length} {t("history.count")}</small></span><ArrowRightIcon /></button><button type="button" onClick={onSaved}><HeartIcon /><span><strong>{t("navigation.saved")}</strong><small>{savedProducts.length} {t("saved.count")}</small></span><ArrowRightIcon /></button></section></div>; }
-
-function AnalyzePage({ uploaded, processing, analysis, photoPreview, preview, saving, savedIds, onUpload, onSave, onFeedback, onToggleSaved, onAgain }: { uploaded: boolean; processing: boolean; analysis: AnalysisRecord | null; photoPreview: string | null; preview: { url: string; revoke: () => void } | null; saving: boolean; savedIds: number[]; onUpload: () => void; onSave: (value: boolean) => void; onFeedback: (kind: FeedbackKind) => void; onToggleSaved: (id: number) => void; onAgain: () => void }) { if (processing) return <ProcessingCard />; if (!uploaded) return <UploadPrompt onUpload={onUpload} />; return <AnalysisReport analysis={analysis} photoPreview={photoPreview} preview={preview} saving={saving} savedIds={savedIds} onSave={onSave} onFeedback={onFeedback} onToggleSaved={onToggleSaved} onAgain={onAgain} />; }
-
-function ProcessingCard() { const { t } = useI18n(); return <div className="content-wrap analyze-page"><div className="page-heading"><span className="eyebrow">STEP 02 / ANALYSIS</span><h1>{t("analysis.understandingPhoto")}</h1><p>{t("analysis.asyncDescription")}</p></div><Card className="upload-card"><div className="upload-symbol"><ReloadIcon /></div><h2>{t("analysis.inProgress")}</h2><p>{t("analysis.asyncDescription")}</p><div className="loading-bar"><i /></div><small>{t("analysis.status")}</small></Card></div>; }
-
-function UploadPrompt({ onUpload }: { onUpload: () => void }) { const { t } = useI18n(); return <div className="content-wrap analyze-page"><div className="page-heading"><span className="eyebrow">STEP 01 / PHOTO CHECK</span><h1>{t("analysis.letUsSeeYou")}</h1><p>{t("analysis.frontPhotoIntro")}</p></div><div className="upload-layout"><Card className="upload-card"><div className="upload-symbol"><UploadIcon /></div><h2>{t("analysis.uploadFrontPhoto")}</h2><p>{t("analysis.photoRules")}</p><Button className="primary-button" onClick={onUpload}>{t("analysis.choosePhoto")} <ArrowTopRightIcon /></Button><small>JPG / PNG / WEBP · {t("analysis.photoTip")} · {t("analysis.localDemo")}</small></Card><Card className="checklist-card"><span className="eyebrow">BEFORE YOU UPLOAD</span><h3>{t("analysis.goodPhoto")}</h3><CheckItem title={t("analysis.singleFace")} text={t("analysis.multipleFaces")} /><CheckItem title={t("analysis.naturalLight")} text={t("analysis.avoidFilters")} /><CheckItem title={t("analysis.yourPrivacy")} text={t("analysis.defaultDelete")} /></Card></div></div>; }
-
-function AnalysisReport({ analysis, photoPreview, preview, saving, savedIds, onSave, onFeedback, onToggleSaved, onAgain }: { analysis: AnalysisRecord | null; photoPreview: string | null; preview: { url: string; revoke: () => void } | null; saving: boolean; savedIds: number[]; onSave: (value: boolean) => void; onFeedback: (kind: FeedbackKind) => void; onToggleSaved: (id: number) => void; onAgain: () => void }) { const { t } = useI18n(); const result = analysis?.result ?? defaultResult; const plan = result.makeupPlan?.length ? result.makeupPlan : makeupPlan; const previewProvider = analysis?.imageProvider; const context: RecommendationContext = { undertone: /暖|warm/i.test(result.undertone) ? "warm" : /冷|cool/i.test(result.undertone) ? "cool" : "neutral", skin: analysis?.context?.skinProfile === "干皮" ? "dry" : analysis?.context?.skinProfile === "油皮" ? "oily" : "combination", region: analysis?.context?.region === "中国大陆" ? "日韩" : "全部品牌" }; const recommendations = rankProducts(products, context).slice(0, 3); const matchedTutorials = rankTutorials(tutorials, context, products).slice(0, 2); return <div className="content-wrap report-page"><div className="report-heading"><div><div className="status-line"><Badge color="green" variant="soft"><span className="badge-dot" /> {t("report.personalizedReport")}</Badge><span>{analysis ? formatLocalDate(analysis.createdAt) : t("report.justGenerated")} · {analysis?.provider ? (analysis.provider === "local-mock" ? t("report.localDemoAnalysis") : t("report.aiVisionAnalysis")) : t("report.localCodex")} · {previewProvider === "openai" ? t("report.previewModel") : previewProvider === "openai-mock" ? t("report.previewLocalMock") : t("report.localCodex")}</span></div><h1>{result.direction}</h1><p>{t("report.description")}</p></div><Button variant="outline" className="outline-button" onClick={onAgain}><ReloadIcon /> {t("analysis.generateAgain")}</Button></div><div className="report-grid"><div className="report-main"><Card className="preview-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.aiPreview")}</span><h2>{t("report.previewTitle")}</h2></div><Badge color="brown" variant="soft">{previewProvider === "openai" ? t("report.previewOpenAI") : previewProvider === "openai-mock" ? t("report.previewLocalMockLabel") : t("report.previewPlaceholder")}</Badge></div><div className="comparison"><div className="face-preview before" style={photoPreview ? { backgroundImage: `url(${photoPreview})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}><small>{t("report.before")}</small><div className="face-shape face-outline" /><span>{photoPreview ? t("report.localPhoto") : t("report.photoNotSaved")}</span></div><ArrowRightIcon className="compare-divider" /><div className="face-preview after" style={preview ? { backgroundImage: `url(${preview.url})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}><small>{t("report.after")}</small><div className="face-shape face-glow" style={preview ? { display: "none" } : undefined} /><span>{preview ? t("report.aiPreviewReview") : t("report.naturalContour")}</span></div></div><div className="preview-footer"><span>{analysis?.previewDisclosure ?? t("report.placeholderDisclosure")}</span><Button variant="ghost" className="quiet-link" onClick={() => onSave(true)}>{t("analysis.keepThreeDays")} <ArrowTopRightIcon /></Button></div></Card><Card className="insight-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.faceNotesEyebrow")}</span><h2>{t("report.faceNotes")}</h2></div><span className="confidence">{t("report.confidence")} {result.confidence}%</span></div><div className="metric-row"><Metric label={t("report.faceShape")} value={result.faceShape} /><Metric label={t("report.undertone")} value={result.undertone} /><Metric label={t("report.visibleSkin")} value={result.skinCondition} /></div><div className="recommendation-note"><strong>{t("report.bestDirection")}</strong><p>{result.styleMatches?.[0]?.why ?? t("report.recommendationFallback")}</p><div className="feedback-row"><span>{t("analysis.needAdjustment")}</span>{[["too-yellow", "analysis.tooYellow"], ["too-deep", "analysis.tooDeep"], ["too-dry", "analysis.tooDry"], ["not-for-me", "analysis.notForMe"]].map(([kind, label]) => <Button key={kind} variant="ghost" onClick={() => (onFeedback as (feedbackKind: FeedbackKind, productId?: number | null) => void)(kind as FeedbackKind, recommendations[0]?.product.id ?? null)}>{t(label)}</Button>)}</div></div></Card><BeautyProfilePanel result={result} caveats={result.caveats ?? (analysis?.provider === "local-mock" ? ["这是本地演示分析结果，不是真实视觉模型结论；接入 Codex 后基于照片推导。", "肤色和肤质判断会受到光线、相机和底妆影响。"] : [])} /><Card className="steps-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.makeupPlanEyebrow")}</span><h2>{t("report.makeupPlan")}</h2></div><span className="step-count">{plan.length} steps</span></div>{plan.map((step) => <PlanStep key={step.id} n={String(step.order).padStart(2, "0")} title={step.title} detail={`${step.action} ${step.amount ? `（${step.amount}）` : ""}`} />)}</Card></div><aside className="report-side"><Card className="privacy-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.privacyEyebrow")}</span><h2>{t("report.photoRetention")}</h2></div><LockClosedIcon /></div><p>{t("report.retentionDescription")}</p><label className="switch-row"><span>{t("analysis.savePhotos")}</span><input type="checkbox" checked={saving} onChange={(event) => onSave(event.target.checked)} /><i /></label><small>{saving ? t("analysis.expireInThreeDays") : t("analysis.deleteAfterGeneration")}</small></Card><Card className="product-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.crossBrandMatch")}</span><h2>{t("catalog.pickedForYou")}</h2></div><Badge color="orange" variant="soft">{recommendations.length} {t("report.matches")}</Badge></div>{recommendations.map((match) => <MatchedProductRow key={match.product.id} match={match} saved={savedIds.includes(match.product.id)} onToggle={() => onToggleSaved(match.product.id)} />)}</Card><Card className="tutorial-match-panel"><div className="card-heading"><div><span className="eyebrow">{t("report.linkedTutorials")}</span><h2>{t("catalog.tutorials")}</h2></div><Badge color="brown" variant="soft">{matchedTutorials.length} {t("report.links")}</Badge></div>{matchedTutorials.map((tutorial) => <a className="linked-tutorial" href={tutorial.url} target="_blank" rel="noreferrer" key={tutorial.title}><span>{tutorial.platform}</span><strong>{tutorial.title}</strong><small>{tutorial.creator} · {tutorial.tags} · {t("report.searchEntry")}</small><b>{t("report.openTutorial")} <ArrowTopRightIcon /></b></a>)}<p className="catalog-note" style={{ marginTop: 12 }}>{t("report.tutorialDisclosure")}</p></Card></aside></div></div>; }
-
-function BeautyProfilePanel({ result, caveats = [] }: { result: AnalysisRecord["result"] | DemoResult; caveats?: string[] }) { const { t } = useI18n(); const styles = result.styleMatches ?? []; const colors = result.colorProfile; const skin = result.skinObservation; return <Card className="beauty-profile-panel"><div className="card-heading"><div><span className="eyebrow">STYLE / COLOR / SKIN</span><h2>{t("catalog.whyRecommended")}</h2></div><Badge color="orange" variant="soft">{t("analysis.photoObservation")}</Badge></div>{styles.length > 0 && <div className="style-match-grid">{styles.map((style) => <div className={`style-match ${style === styles[0] ? "best" : ""}`} key={style.id}><div><strong>{style.name}</strong><b>{style.score}%</b></div><p>{style.why}</p><small>{style.colors.join(" · ")}</small></div>)}</div>}{colors && <div className="color-profile"><div><strong>{t("analysis.colorSeason")}</strong><span>{colors.season}</span></div><div className="palette-row">{colors.palette.map((color) => <i key={color} style={{ background: color }} title={color} />)}</div><small>{t("analysis.suitable")}{colors.bestColors.join(" · ")}　{t("analysis.avoid")}{colors.avoidColors.join(" · ")}</small></div>}{skin && <div className="skin-observation"><strong>{t("analysis.skinObservation")}</strong><span>{skin.summary}</span><small>{skin.areas.join(" · ")} · {skin.caveat}</small></div>}{caveats.length > 0 && <div className="analysis-caveats">{caveats.map((caveat, index) => <small key={index}>⚠ {caveat}</small>)}</div>}</Card>; }
-
-function LibraryPage({ savedIds, onToggleSaved }: { savedIds: number[]; onToggleSaved: (id: number) => void }) { const { t } = useI18n(); const [referenceId, setReferenceId] = useState("1"); const [skin, setSkin] = useState<"combination" | "dry" | "oily">("combination"); const [region, setRegion] = useState<"日韩" | "欧美" | "全部品牌">("全部品牌"); const reference = products.find((product) => String(product.id) === referenceId) ?? products[0]; const ranked = rankProducts(products.filter((product) => product.id !== reference.id), { undertone: reference.undertone, skin, region, categoryId: reference.categoryId }).slice(0, 3); return <div className="content-wrap library-page"><div className="page-heading library-heading"><div><span className="eyebrow">{t("library.discovery")}</span><h1>{t("library.title")}</h1><p>{t("library.description")}</p></div><Badge color="brown" variant="soft">{t("library.explainableMatch")}</Badge></div><Card className="shade-match-bar"><div><span className="eyebrow">{t("report.crossBrandMatch")}</span><h2>{reference.brand} · {reference.shade} {t("library.alternativeShade")}</h2><p>{t("library.matchDescription")}</p></div><CatalogFilters referenceId={referenceId} onReferenceChange={setReferenceId} skin={skin} onSkinChange={setSkin} region={region} onRegionChange={setRegion} products={products} /></Card><section className="catalog-grid">{ranked.map((match) => <CatalogCard key={match.product.id} product={match.product} match={match} saved={savedIds.includes(match.product.id)} onToggle={() => onToggleSaved(match.product.id)} />)}</section><div className="section-intro content-section"><div><span className="eyebrow">{t("library.creatorLinks")}</span><h2>{t("library.practice")}</h2></div><span className="section-note">{t("library.stepsLinked")}</span></div><TutorialGrid items={tutorials} /><CatalogNotice>{t("library.notice")}</CatalogNotice></div>; }
-
-function HistoryPage({ records, feedback, onOpen, onNewAnalysis }: { records: AnalysisRecord[]; feedback: LocalDb["feedback"]; onOpen: (record: AnalysisRecord) => void; onNewAnalysis: () => void }) { const { t } = useI18n(); const feedbackCount = new Map<string, number>(); feedback.forEach((item) => feedbackCount.set(item.analysisId, (feedbackCount.get(item.analysisId) ?? 0) + 1)); return <div className="content-wrap list-page"><div className="page-heading list-heading"><div><span className="eyebrow">{t("history.eyebrow")}</span><h1>{t("navigation.history")}</h1><p>{t("history.description")}</p></div><Button className="primary-button" onClick={onNewAnalysis}>{t("history.new")}</Button></div><Card className="history-card"><div className="history-card-head"><span>{t("history.recent")}</span><small>{t("history.serverSummary")} · {records.length} {t("history.count")} · {t("history.feedbackSummary")}</small></div>{records.map((item) => <button className="history-item" key={item.id} onClick={() => onOpen(item)}><div className="history-thumb"><MagicWandIcon /></div><div><small>{formatLocalDate(item.createdAt)}</small><strong>{item.title}</strong><span>{item.detail}{feedbackCount.has(item.id) ? ` · ${feedbackCount.get(item.id)} ${t("history.feedbackRecorded")}` : ""}</span></div><Badge color="green" variant="soft">{t("history.completed")}</Badge><ArrowRightIcon /></button>)}</Card><div className="retention-banner"><LockClosedIcon /><div><strong>{t("history.photoPolicy")}</strong><p>{t("history.retentionDescription")}</p></div></div></div>; }
-
-function SavedPage({ savedProducts, onToggleSaved }: { savedProducts: typeof products; onToggleSaved: (id: number) => void }) { const { t } = useI18n(); return <div className="content-wrap list-page"><div className="page-heading list-heading"><div><span className="eyebrow">{t("saved.eyebrow")}</span><h1>{t("navigation.saved")}</h1><p>{t("saved.description")}</p></div><Badge color="brown" variant="soft">{savedProducts.length} {t("saved.count")}</Badge></div>{savedProducts.length ? <section className="saved-grid">{savedProducts.map((product) => <Card className="saved-card" key={product.id}><div className="saved-visual" style={{ background: `linear-gradient(135deg, ${product.color}, #f5eae2)` }}><ProductLikeButton saved onToggle={() => onToggleSaved(product.id)} /><span>{product.type}</span></div><div className="saved-copy"><small>{product.brand}</small><h3>{product.name}</h3><p>{product.tone}</p><a href={product.url} target="_blank" rel="noreferrer">{t("saved.shop")} <ArrowTopRightIcon /></a></div></Card>)}</section> : <div className="empty-list"><HeartIcon /><h2>{t("saved.emptyTitle")}</h2><p>{t("saved.emptyDescription")}</p></div>}</div>; }
-
-function SettingsDialog({ settings, onClose, onSave }: { settings: UserSettings; onClose: () => void; onSave: (settings: UserSettings) => void }) {
-  const { t } = useI18n();
-  const [draft, setDraft] = useState({ ...settings, language: settings.language === "zh-CN" ? "中文" as const : settings.language === "en-US" ? "English" as const : settings.language });
-  const update = <K extends keyof UserSettings>(key: K, value: UserSettings[K]) => setDraft((current) => ({ ...current, [key]: value }));
-  return <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}><Dialog.Content className="settings-dialog-content" aria-describedby="settings-description"><Dialog.Close className="modal-close" aria-label={t("common.close")}><Cross1Icon /></Dialog.Close><span className="eyebrow">{t("account.settings")}</span><Dialog.Title>{t("account.settings")}</Dialog.Title><Dialog.Description id="settings-description">{t("settings.description")}</Dialog.Description><div className="settings-section"><div className="settings-section-heading"><strong>{t("settings.profile")}</strong><span>{t("settings.profileHint")}</span></div><div className="settings-grid"><label className="field-label">{t("settings.displayName")}<input value={draft.displayName} onChange={(event) => update("displayName", event.target.value)} /></label><label className="field-label">{t("settings.email")}<input value={draft.email} onChange={(event) => update("email", event.target.value)} /></label></div></div><div className="settings-section"><div className="settings-section-heading"><strong>{t("settings.preference")}</strong><span>{t("settings.preferenceHint")}</span></div><div className="settings-grid"><label className="field-label">{t("settings.market")}<Select.Root value={draft.region} onValueChange={(value) => update("region", value as UserSettings["region"])}><Select.Trigger aria-label={t("settings.market")} /><Select.Content><Select.Item value="中国大陆">{t("settings.mainlandChina")}</Select.Item><Select.Item value="美国/海外">{t("settings.usOverseas")}</Select.Item></Select.Content></Select.Root></label><label className="field-label">{t("settings.language")}<Select.Root value={draft.language} onValueChange={(value) => update("language", value as UserSettings["language"])}><Select.Trigger aria-label={t("settings.language")} /><Select.Content><Select.Item value="中文">中文</Select.Item><Select.Item value="English">English</Select.Item></Select.Content></Select.Root></label><label className="field-label">{t("settings.skinType")}<Select.Root value={draft.skinProfile} onValueChange={(value) => update("skinProfile", value as UserSettings["skinProfile"])}><Select.Trigger aria-label={t("settings.skinType")} /><Select.Content><Select.Item value="未设置">{t("settings.notSet")}</Select.Item><Select.Item value="干皮">{t("settings.dry")}</Select.Item><Select.Item value="油皮">{t("settings.oily")}</Select.Item><Select.Item value="混合皮">{t("settings.combination")}</Select.Item><Select.Item value="中性皮肤">{t("settings.normal")}</Select.Item></Select.Content></Select.Root></label><label className="field-label">{t("settings.undertone")}<Select.Root value={draft.undertone} onValueChange={(value) => update("undertone", value as UserSettings["undertone"])}><Select.Trigger aria-label={t("settings.undertone")} /><Select.Content><Select.Item value="未设置">{t("settings.notSet")}</Select.Item><Select.Item value="冷调">{t("settings.cool")}</Select.Item><Select.Item value="中性">{t("settings.neutral")}</Select.Item><Select.Item value="暖调">{t("settings.warm")}</Select.Item></Select.Content></Select.Root></label></div></div><div className="settings-section"><div className="settings-section-heading"><strong>{t("settings.content")}</strong><span>{t("settings.contentHint")}</span></div><label className="settings-toggle"><span><strong>{t("settings.keepByDefault")}</strong><small>{t("settings.keepByDefaultHint")}</small></span><input type="checkbox" checked={draft.savePhotosForThreeDays} onChange={(event) => update("savePhotosForThreeDays", event.target.checked)} /><i /></label><label className="settings-toggle"><span><strong>{t("settings.personalizedTutorials")}</strong><small>{t("settings.personalizedTutorialsHint")}</small></span><input type="checkbox" checked={draft.personalizedTutorials} onChange={(event) => update("personalizedTutorials", event.target.checked)} /><i /></label></div><div className="settings-actions"><Button variant="ghost" onClick={onClose}>{t("settings.cancel")}</Button><Button className="primary-button" onClick={() => onSave(draft)}>{t("settings.save")}</Button></div></Dialog.Content></Dialog.Root>;
-}
-
-function UploadModal({ onClose, onUpload }: { onClose: () => void; onUpload: (event: ChangeEvent<HTMLInputElement>) => void }) { const { t } = useI18n(); return <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}><Dialog.Content className="upload-dialog-content" aria-describedby="photo-policy"><Dialog.Close className="modal-close" aria-label={t("upload.close")}><Cross1Icon /></Dialog.Close><span className="eyebrow">{t("upload.title")}</span><Dialog.Title>{t("upload.title")}</Dialog.Title><Dialog.Description>{t("upload.description")}</Dialog.Description><label className="dropzone"><input type="file" accept="image/png,image/jpeg,image/webp" onChange={onUpload} /><span className="upload-icon"><UploadIcon /></span><strong>{t("upload.choose")}</strong><small>JPG / PNG / WEBP · {t("upload.maxSize")} · {t("upload.naturalLightTip")}</small></label><div className="modal-policy" id="photo-policy"><LockClosedIcon /><p>{t("upload.policy")}</p></div></Dialog.Content></Dialog.Root>; }
-
-type FaceDetectorLike = { detect: (source: ImageBitmap) => Promise<Array<unknown>> };
-async function inspectPhoto(file: File): Promise<{ ok: boolean; message: string; warning?: string }> { if (typeof window === "undefined" || !("FaceDetector" in window)) return { ok: true, message: "ok", warning: "照片已接收；当前浏览器未提供人脸检测 API，已按本地 Demo 流程继续。" }; let bitmap: ImageBitmap | null = null; try { const Detector = (window as unknown as { FaceDetector: new (options?: { maxDetectedFaces?: number }) => FaceDetectorLike }).FaceDetector; const detector = new Detector({ maxDetectedFaces: 3 }); bitmap = await createImageBitmap(file); const faces = await detector.detect(bitmap); if (faces.length > 1) return { ok: false, message: "检测到多张脸，请上传单人正脸照片" }; if (faces.length === 0) return { ok: false, message: "没有检测到清晰人脸，请上传无遮挡的正脸照片" }; return { ok: true, message: "ok" }; } catch { return { ok: true, message: "ok", warning: "基础校验完成；当前浏览器无法运行完整人脸检测，已按本地 Demo 流程继续。" }; } finally { bitmap?.close(); } }

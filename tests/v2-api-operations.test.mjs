@@ -1,0 +1,137 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import os from "node:os";
+import path from "node:path";
+import { mkdtemp } from "node:fs/promises";
+import { createApp } from "../services/api/server/local-api.mjs";
+import { createJsonRepository } from "../services/api/server/local-repository.mjs";
+import { rankCandidates } from "../packages/recommendation-contract/engine.mjs";
+
+async function startTestApp() {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "veylumi-v2-api-"));
+  const repository = createJsonRepository(path.join(dir, "veylumi.json"));
+  const app = createApp({
+    mode: "demo",
+    repository,
+    allowedOrigins: new Set(["http://localhost:3000"]),
+  });
+  await new Promise((resolve) => app.server.listen(0, "127.0.0.1", resolve));
+  const addr = app.server.address();
+  const baseUrl = `http://127.0.0.1:${addr.port}`;
+  const boot = await fetch(`${baseUrl}/api/bootstrap`).then((r) => r.json());
+  const token = boot.data.token;
+  return { app, baseUrl, token };
+}
+
+test("local API executes V2 state operations atomically with optimistic revision concurrency", async () => {
+  const { app, baseUrl, token } = await startTestApp();
+  const headers = { authorization: `Bearer ${token}`, "content-type": "application/json" };
+
+  try {
+    let state = (await fetch(`${baseUrl}/api/state`, { headers }).then((r) => r.json())).data;
+    assert.equal(state.onboardingCompleted, false);
+
+    // 1. Complete onboarding + StyleDNA
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "completeOnboarding",
+          styleDNA: { undertone: "cool", skinProfile: "dry", market: "CN", anchorProductIds: [8] },
+          settings: { market: "CN", language: "en-US" },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.onboardingCompleted, true);
+    assert.equal(state.styleDNA.undertone, "cool");
+    assert.equal(state.settings.language, "en-US");
+    assert.ok(state.ownedProductIds.includes(8));
+
+    // 2. Set negative Vanity status removes from ownedProductIds cleanly
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "setVanityItem",
+          productId: 8,
+          status: "too-yellow",
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.vanityItems[8], "too-yellow");
+    assert.equal(state.ownedProductIds.includes(8), false);
+
+    // 3. Save Lookbook + update Lookbook practiceCheckIn
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "saveLookbook",
+          lookbook: { id: "look_test_1", title: "Test Look", practiceCheckIn: null },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.lookbooks.length, 1);
+
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "updateLookbook",
+          id: "look_test_1",
+          patch: { practiceCheckIn: "nailed-it" },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.lookbooks[0].practiceCheckIn, "nailed-it");
+  } finally {
+    app.server.close();
+  }
+});
+
+test("rules-v2 boosts local-official SKUs per CN vs US consumer market", () => {
+  const candidates = [
+    {
+      id: 101,
+      inStock: true,
+      undertone: "warm",
+      skinTags: ["dry"],
+      region: "欧美",
+      categoryId: "blush",
+      offers: [
+        { market: "CN", availability: "cross-border" },
+        { market: "US", availability: "local-official" },
+      ],
+    },
+    {
+      id: 102,
+      inStock: true,
+      undertone: "warm",
+      skinTags: ["dry"],
+      region: "国货",
+      categoryId: "blush",
+      offers: [
+        { market: "CN", availability: "local-official" },
+        { market: "US", availability: "cross-border" },
+      ],
+    },
+  ];
+
+  const cnRank = rankCandidates({
+    context: { undertone: "warm", skin: "dry", region: "全部品牌", market: "CN", categoryId: "blush" },
+    products: candidates,
+    limit: 2,
+  });
+  assert.equal(cnRank.items[0].productId, 102);
+
+  const usRank = rankCandidates({
+    context: { undertone: "warm", skin: "dry", region: "全部品牌", market: "US", categoryId: "blush" },
+    products: candidates,
+    limit: 2,
+  });
+  assert.equal(usRank.items[0].productId, 101);
+});

@@ -1,0 +1,351 @@
+import type { LabColor } from "./color-science";
+
+export type LocaleCode = "zh-CN" | "en-US";
+export type MarketCode = "CN" | "US";
+export type ProductDomain = "beauty" | "accent";
+
+export type BeautyCategoryId =
+  | "primer"
+  | "concealer"
+  | "base"
+  | "powder"
+  | "contour"
+  | "brow"
+  | "eye"
+  | "blush"
+  | "lip";
+
+export type AccentCategoryId = "jewelry" | "bag";
+export type CatalogCategoryId = BeautyCategoryId | AccentCategoryId;
+
+export type Undertone = "warm" | "neutral" | "cool" | "unknown";
+export type SkinProfile = "dry" | "oily" | "combination" | "normal" | "unknown";
+export type PriceTier = "all" | "budget" | "mid" | "prestige";
+export type BrandOriginFilter = "全部品牌" | "欧美" | "日韩" | "国货";
+
+export type StyleAnchor =
+  | "editorial-commute"
+  | "korean-soft"
+  | "minimalist-western"
+  | "romantic-french"
+  | "modern-chinese";
+
+export type OccasionId =
+  | "quick-commute"
+  | "office-meeting"
+  | "soft-date"
+  | "photo-ready"
+  | "evening-social"
+  | "weekend-travel";
+
+export type SeasonId = "spring-summer" | "autumn-winter";
+
+export type TopNecklineColorId =
+  | "oatmeal"
+  | "black"
+  | "navy"
+  | "warm-brown"
+  | "soft-pink"
+  | "mist-blue"
+  | "olive";
+
+export type MetalTone = "warm-gold" | "cool-silver" | "mixed-pearl-gold";
+
+export type VanityItemStatus = "holy-grail" | "owned" | "too-yellow" | "too-dry" | "too-deep";
+export type PracticeCheckIn = "nailed-it" | "eye-tricky" | "base-cakey" | "shade-off";
+export type SuitabilityVerdict = "strong-match" | "try-with-care" | "high-risk";
+
+export type FeedbackKind =
+  | "too-yellow"
+  | "too-deep"
+  | "too-dry"
+  | "too-oily"
+  | "too-bold"
+  | "over-budget"
+  | "not-for-me"
+  | "broken-link"
+  | "other";
+
+export type MarketOffer = {
+  market: MarketCode;
+  currency: "CNY" | "USD";
+  priceAmount: number;
+  priceDisplay: string;
+  sourcePriceUsd: number | null;
+  retailer: string;
+  url: string;
+  linkKind: "direct" | "flagship-search";
+  availability: "local-official" | "cross-border";
+  inStock: boolean;
+  verifiedAt: string;
+  // V2.5 affiliate & tracking reservation
+  affiliateNetwork?: string;
+  trackingMeta?: Record<string, string>;
+};
+
+export type CatalogSpu = {
+  spuId: string;
+  brand: string;
+  brandKey: string;
+  brandOrigin: "欧美" | "日韩" | "国货";
+  domain: ProductDomain;
+  categoryId: CatalogCategoryId;
+  typeZh: string;
+  name: string;
+  nameZh: string;
+  finish: string;
+  skinTags: SkinProfile[];
+  styles: StyleAnchor[];
+  occasions: OccasionId[];
+  seasons: SeasonId[];
+  productUrl: string;
+  imageUrl: string | null;
+  skuIds: number[];
+};
+
+export type CatalogSku = {
+  id: number;
+  spuId: string;
+  skuCode: string;
+  externalVariantId: string;
+  externalSku: string | null;
+  brand: string;
+  brandKey: string;
+  brandOrigin: "欧美" | "日韩" | "国货";
+  region: string;
+  domain: ProductDomain;
+  categoryId: CatalogCategoryId;
+  type: string;
+  name: string;
+  nameZh: string;
+  shade: string;
+  shadeZh: string;
+  tone: string;
+  finish: string;
+  undertone: Undertone;
+  shadeDepth: number | null;
+  metalTone: MetalTone | null;
+  color: string;
+  colorLab: LabColor;
+  imageUrl: string | null;
+  skin: string;
+  skinTags: SkinProfile[];
+  styles: StyleAnchor[];
+  occasions: OccasionId[];
+  seasons: SeasonId[];
+  price: string;
+  priceAmount: number;
+  currency: "USD";
+  priceTier: Exclude<PriceTier, "all">;
+  latest: boolean;
+  url: string;
+  inStock: boolean;
+  offers: MarketOffer[];
+  source: {
+    provider: string;
+    storeUrl: string;
+    handle: string;
+    fetchedAt: string;
+    verifiedAt: string;
+  };
+};
+
+export type TutorialLink = {
+  id: string;
+  platform: "YouTube" | "小红书" | "抖音" | "Instagram";
+  creator: string;
+  title: string;
+  titleEn: string;
+  tags: string;
+  url: string;
+  stepIds: string[];
+  categoryIds: string[];
+  skinTags: SkinProfile[];
+  productIds: number[];
+};
+
+export type StyleDNA = {
+  undertone: Exclude<Undertone, "unknown">;
+  skinProfile: Exclude<SkinProfile, "unknown">;
+  shadeDepth: number;
+  faceShape: string;
+  styleAnchor: StyleAnchor;
+  budgetTier: PriceTier;
+  market: MarketCode;
+  preferredOrigin: BrandOriginFilter;
+  defaultTopColor: TopNecklineColorId;
+  anchorProductIds: number[];
+};
+
+export type HarmonyPalette = {
+  seasonName: string;
+  makeupColors: string[];
+  topColorHex: string;
+  topColorId: TopNecklineColorId;
+  metalTone: MetalTone;
+  avoidColors: string[];
+  rationale: string;
+};
+
+export type LookMakeupStep = {
+  id: string;
+  order: number;
+  area: "base" | "brow" | "eye" | "cheek" | "lip";
+  isQuickCore: boolean;
+  title: string;
+  action: string;
+  amount: string;
+  texture: string;
+  avoid: string;
+  productCategoryId: BeautyCategoryId;
+  primarySkuId: number;
+  candidateSkuIds: number[];
+  tutorialIds: string[];
+};
+
+export type FaceFramingSlot = {
+  slot: AccentCategoryId;
+  title: string;
+  rationale: string;
+  tip: string;
+  primarySkuId: number;
+  candidateSkuIds: number[];
+};
+
+export type FaceFramingHarmony = {
+  topColorId: TopNecklineColorId;
+  topColorName: string;
+  topColorHex: string;
+  makeupAdjustment: string;
+  flatteringTopColors: Array<{ id: TopNecklineColorId; name: string; hex: string }>;
+  metalTone: MetalTone;
+  metalLabel: string;
+  slots: FaceFramingSlot[];
+};
+
+export type BeautyObservation = {
+  faceShape: string;
+  undertone: string;
+  skinCondition: string;
+  direction: string;
+  confidence: number;
+  caveats: string[];
+  colorProfile: {
+    season: string;
+    palette: string[];
+    bestColors: string[];
+    avoidColors: string[];
+  };
+  skinObservation: {
+    summary: string;
+    areas: string[];
+    caveat: string;
+  };
+  styleMatches: Array<{
+    id: string;
+    name: string;
+    score: number;
+    why: string;
+    colors: string[];
+  }>;
+  previewPrompt?: {
+    prompt: string;
+    negativePrompt: string;
+    preserveIdentity: boolean;
+    disclosure: string;
+  };
+};
+
+export type LookbookRecord = {
+  id: string;
+  userId: string;
+  title: string;
+  subtitle: string;
+  createdAt: string;
+  occasion: OccasionId;
+  season: SeasonId;
+  styleAnchor: StyleAnchor;
+  topColorId: TopNecklineColorId;
+  budgetTier: PriceTier;
+  market: MarketCode;
+  sourceAnchorSkuId: number | null;
+  photoAssetId: string | null;
+  analysisJobId: string | null;
+  provider: string;
+  previewImageUrl: string | null;
+  imageProvider: string | null;
+  previewDisclosure: string | null;
+  observation: BeautyObservation;
+  harmonyPalette: HarmonyPalette;
+  makeupPlan: LookMakeupStep[];
+  faceFraming: FaceFramingHarmony;
+  slotOverrides: Record<string, number>;
+  completedStepIds: string[];
+  practiceCheckIn: PracticeCheckIn | null;
+  // V2.5 sharing & travel capsule reservation
+  visibility: "private" | "unlisted";
+  shareSlug?: string;
+  capsuleId?: string;
+};
+
+export type CapsuleTrip = {
+  id: string;
+  title: string;
+  days: number;
+  lookbookIds: string[];
+  sharedSkuIds: number[];
+  createdAt: string;
+};
+
+export type PhotoAsset = {
+  id: string;
+  analysisId: string;
+  name: string;
+  mimeType: string;
+  size: number;
+  retention: "immediate" | "3d";
+  expiresAt: string;
+  createdAt: string;
+  deletedAt: string | null;
+};
+
+export type RecommendationFeedback = {
+  id: string;
+  userId: string;
+  analysisId: string;
+  productId: number | null;
+  kind: FeedbackKind;
+  note: string;
+  createdAt: string;
+};
+
+export type SkuSuitabilityResult = {
+  score: number;
+  verdict: SuitabilityVerdict;
+  reasonCodes: string[];
+  summary: string;
+  negativeHint: string | null;
+  similarOwnedSkuId: number | null;
+  offer: MarketOffer;
+};
+
+export type ShadeAlternativeMatch = {
+  sku: CatalogSku;
+  deltaE: number;
+  similarityScore: number;
+  colorDiffNote: string;
+  suitability: SkuSuitabilityResult;
+  priceSavingsPercent: number | null;
+  isLocalOfficial: boolean;
+};
+
+export type SplitShadeComparison = {
+  skuA: CatalogSku;
+  skuB: CatalogSku;
+  deltaE: number;
+  similarityScore: number;
+  colorDiffNote: string;
+  suitabilityA: SkuSuitabilityResult;
+  suitabilityB: SkuSuitabilityResult;
+  priceDiffNote: string;
+};

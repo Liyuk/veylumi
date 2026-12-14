@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-13T20:54:29.648Z",
+  "sourceFetchedAt": "2026-12-13T20:54:15.540Z",
+  "schemaVersion": 2,
+  "totalBrands": 17,
+  "totalSpus": 40,
+  "totalSkus": 98,
+  "totalTutorials": 12,
+  "byDomain": {
+    "beauty": 81,
+    "accent": 17
+  },
+  "byCategory": {
+    "blush": 13,
+    "base": 13,
+    "concealer": 9,
+    "primer": 4,
+    "powder": 7,
+    "contour": 5,
+    "brow": 6,
+    "eye": 7,
+    "lip": 17,
+    "jewelry": 7,
+    "bag": 10
+  },
+  "byOrigin": {
+    "欧美": 50,
+    "日韩": 19,
+    "国货": 29
+  },
+  "coverage": {
+    "cnOffers": 98,
+    "usOffers": 98,
+    "cnLocalOfficial": 42,
+    "usLocalOfficial": 98,
+    "inStockCount": 91,
+    "withOfficialImage": 98
+  }
+}

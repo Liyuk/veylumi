@@ -13,9 +13,9 @@ test("recommendation engine filters candidates and supplies an auditable base sc
   const result = rankCandidates({ context: { undertone: "warm", skin: "dry", region: "欧美", categoryId: "blush" }, products, limit: 10 });
   assert.equal(result.items.length, 2);
   assert.equal(result.items[0].productId, 1);
-  assert.equal(result.items[0].score, 99);
+  assert.equal(result.items[0].score, 95);
   assert.match(result.items[0].reason, /undertone/);
-  assert.equal(result.ruleVersion, 1);
+  assert.equal(result.ruleVersion, 2);
   assert.equal(result.fallback, false);
 });
 
@@ -36,7 +36,7 @@ test("recommendation service returns a versioned ranking over its internal API",
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.data.items[0].productId, 1);
-    assert.equal(body.data.modelVersion, "rules-v1");
+    assert.equal(body.data.modelVersion, "rules-v2");
   } finally { app.server.close(); }
 });
 

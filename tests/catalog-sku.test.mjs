@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const catalog = JSON.parse(
+  await readFile(new URL("../packages/catalog/catalog.json", import.meta.url), "utf8"),
+);
+const health = JSON.parse(
+  await readFile(new URL("../packages/catalog/health-report.json", import.meta.url), "utf8"),
+);
+
+test("catalog schema v2 contains 40 SPUs and 98 real SKUs across 11 categories", () => {
+  assert.equal(catalog.schemaVersion, 2);
+  assert.equal(catalog.spus.length, 40);
+  assert.equal(catalog.products.length, 98);
+  assert.equal(health.totalSpus, 40);
+  assert.equal(health.totalSkus, 98);
+
+  const beautyCategories = ["primer", "concealer", "base", "powder", "contour", "brow", "eye", "blush", "lip"];
+  const accentCategories = ["jewelry", "bag"];
+  for (const cat of [...beautyCategories, ...accentCategories]) {
+    assert.ok((health.byCategory[cat] ?? 0) > 0, `expected SKUs in category ${cat}`);
+  }
+});
+
+test("catalog preserves Rare Beauty Soft Pinch Liquid Blush Hope as id 1", () => {
+  const hero = catalog.products.find((p) => p.id === 1);
+  assert.ok(hero, "id: 1 must exist");
+  assert.equal(hero.brand, "Rare Beauty");
+  assert.match(hero.shade, /Hope/i);
+  assert.equal(hero.categoryId, "blush");
+});
+
+test("every SKU carries valid CIELAB coordinates, dual CN/US offers, and official images", () => {
+  for (const sku of catalog.products) {
+    assert.equal(typeof sku.skuCode, "string");
+    assert.ok(sku.skuCode.length > 0);
+    assert.ok(sku.colorLab && Number.isFinite(sku.colorLab.l) && Number.isFinite(sku.colorLab.a) && Number.isFinite(sku.colorLab.b));
+    assert.ok(/^#[0-9a-f]{6}$/i.test(sku.color), `invalid hex for ${sku.id}: ${sku.color}`);
+    assert.ok(typeof sku.imageUrl === "string" && sku.imageUrl.startsWith("https://"), `expected official image URL on ${sku.id}`);
+
+    const cnOffer = sku.offers.find((o) => o.market === "CN");
+    const usOffer = sku.offers.find((o) => o.market === "US");
+    assert.ok(cnOffer, `missing CN offer for SKU ${sku.id}`);
+    assert.ok(usOffer, `missing US offer for SKU ${sku.id}`);
+    assert.ok(cnOffer.verifiedAt && usOffer.verifiedAt);
+    assert.ok(["local-official", "cross-border"].includes(cnOffer.availability));
+    assert.ok(["local-official", "cross-border"].includes(usOffer.availability));
+  }
+});

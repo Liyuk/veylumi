@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="title">
+  <title id="title">Claire — Neutral Medium Sample Portrait</title>
+  <defs>
+    <linearGradient id="bgNeutral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ebe3"/>
+      <stop offset="100%" stop-color="#dfd0c4"/>
+    </linearGradient>
+    <radialGradient id="skinNeutral" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#e7c6ab"/>
+      <stop offset="100%" stop-color="#d2aa8b"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="560" rx="28" fill="url(#bgNeutral)"/>
+  <circle cx="105" cy="115" r="80" fill="#fffaf4" opacity=".65"/>
+  <circle cx="385" cy="445" r="95" fill="#c9a895" opacity=".35"/>
+  <!-- Hair bun & frame -->
+  <circle cx="240" cy="84" r="36" fill="#46322b"/>
+  <path d="M150 205c0-66 40-108 90-108s90 42 90 108v62H150v-62z" fill="#46322b"/>
+  <!-- Neck and oatmeal top -->
+  <path d="M88 560c14-94 65-134 152-134s138 40 152 134H88z" fill="#232122"/>
+  <path d="M192 426l48 56 48-56z" fill="#e7c6ab"/>
+  <rect x="206" y="346" width="68" height="94" rx="24" fill="#cfa788"/>
+  <!-- Face -->
+  <path d="M162 214c0-56 34-98 78-98s78 42 78 98c0 68-33 136-78 136s-78-68-78-136z" fill="url(#skinNeutral)"/>
+  <!-- Cheek blush -->
+  <ellipse cx="195" cy="264" rx="23" ry="12" fill="#bc6f73" opacity=".28"/>
+  <ellipse cx="285" cy="264" rx="23" ry="12" fill="#bc6f73" opacity=".28"/>
+  <!-- Hair part -->
+  <path d="M160 198c16-54 44-80 80-82 36 2 64 28 80 82-22-34-48-48-80-52-32 4-58 18-80 52z" fill="#46322b"/>
+  <!-- Brows -->
+  <path d="M180 204c16-7 32-6 45 1" fill="none" stroke="#46322b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M255 205c13-7 29-8 45-1" fill="none" stroke="#46322b" stroke-width="5" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <path d="M184 232c14-7 29-7 41 1" fill="none" stroke="#362621" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M255 233c12-8 27-8 41-1" fill="none" stroke="#362621" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="205" cy="233" r="4.5" fill="#362621"/>
+  <circle cx="275" cy="233" r="4.5" fill="#362621"/>
+  <!-- Nose -->
+  <path d="M240 238v34c0 5-5 8-9 8" fill="none" stroke="#b68c6e" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rosewood lip -->
+  <path d="M213 302c8-5 18-5 27-1 9-4 19-4 27 1-8 15-19 19-27 19s-19-4-27-19z" fill="#a85f5e"/>
+  <!-- Pearl & gold accent -->
+  <circle cx="158" cy="274" r="7" fill="#f3ebe1" stroke="#d5b16a" stroke-width="2.5"/>
+  <circle cx="322" cy="274" r="7" fill="#f3ebe1" stroke="#d5b16a" stroke-width="2.5"/>
+</svg>

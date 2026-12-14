@@ -1,25 +1,20 @@
-# Veylumi V2 预留范围
+# Veylumi V2 — Frozen Scope & Implementation Status
 
-V2 在 V1/MVP 阶段只做能力边界留档，不进入当前交付，不对用户承诺精确的人体测量、尺码或穿搭效果。
+## Scope Freeze
 
-## 预留方向
+- **Included**:
+  - Web-only responsive app (`apps/web`, desktop `1440px` & mobile `390px`).
+  - Dual-market (`CN ¥` / `US $`) catalog of **40 SPUs / 98 SKUs** across 9 beauty + 2 face-framing accent (`jewelry`, `bag`) categories.
+  - 10-second Findation-style onboarding with automatic cold-start seeding (1 Lookbook + 2 Vanity items + 2 Saved items).
+  - Today's Atelier with 7-color Top Neckline Drape strip and Market-ranked picks.
+  - Look Studio (No-photo DNA / 3 Sample Personas / Photo Upload), SVG placement card, Quick 3-Step ↔ Full 8-Step toggle, live slot swap budget, Markdown/PNG export, Check-in, and 20% Face-Framing Harmony card.
+  - Catalog with SPU inline swatches, responsive Detail Drawer, Shade & Dupe Lab ($\Delta E$ local dupes + Zero-Gap Split Swatch Compare).
+  - My Space (Beauty DNA, 15s Quick Vanity Picker, Wishlist, Look History, Privacy Audit Log + 1-click clear).
+  - Static GitHub Pages export (`npm run build:static`) and local API with session-only BYOK OpenAI-compatible Vision.
+  - Isolated `/admin` catalog health inspector (not linked in user nav).
 
-- 人体信息建模：身高、体型比例、肩腰胯和服装偏好。
-- 穿搭推荐：按场景、季节、预算、地区和可购买链接推荐服装与配饰。
-- 妆容与穿搭联动：让妆容色调、发型、服装和配饰形成完整造型方案。
-- 视觉演示：在明确标注“效果预览”的前提下，支持更高保真妆容/穿搭合成。
-- 多人和非正脸输入：需要重新设计隐私、身份、脸部归因和错误提示，不直接复用 V1 规则。
-
-## V2 不应提前实现的内容
-
-- 不把脸型或体型分析包装成医学、审美或身份结论。
-- 不在没有尺码表、库存和地区数据时承诺“适合购买”。
-- 不默认保存人体或面部原图；仍需显式授权、最短保存周期和删除审计。
-- 不把生成图片当成真实试穿或真实上脸效果。
-
-## 进入 V2 的门槛
-
-1. V1 分析完成率、有效反馈率和商品链接有效率达到 PRD 设定门槛。
-2. 商品、色号、教程数据具备来源、更新时间和失效检测。
-3. 真实视觉模型的授权、内容安全和跨中美部署方案完成评审。
-4. 用户研究确认用户愿意为“完整造型”而非单次图片生成持续使用。
+- **Explicitly Excluded**:
+  - Native iOS / Android builds (`apps/ios`, `apps/android` removed).
+  - 5-slot full wardrobe/sizing/body-shape forms and avoid-rule managers.
+  - Blocking login walls before value delivery.
+  - Multi-marketplace live price scraping at request time.

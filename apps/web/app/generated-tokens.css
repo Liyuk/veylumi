@@ -1,7 +1,7 @@
 /* Generated from packages/design-tokens/tokens.json. Do not edit. */
 :root {
-  --veylumi-canvas: #faf9f7;
-  --veylumi-surface: #ffffff;
+  --veylumi-canvas: #faf7f4;
+  --veylumi-surface: #fffdfc;
   --veylumi-surface-warm: #f5f1ed;
   --veylumi-surface-blush: #f3e8e1;
   --veylumi-surface-glass: #fffaf4;
@@ -26,7 +26,7 @@
   --veylumi-success: #6f8e68;
   --veylumi-warning: #a97943;
   --veylumi-danger: #b45b55;
-  --veylumi-plum: #3e2931;
+  --veylumi-plum: #3e2833;
   --veylumi-blush: #f1d6ce;
   --veylumi-moss: #516657;
   --veylumi-focus-ring: #b7654d;

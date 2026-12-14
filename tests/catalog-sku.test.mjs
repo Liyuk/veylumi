@@ -9,12 +9,12 @@ const health = JSON.parse(
   await readFile(new URL("../packages/catalog/health-report.json", import.meta.url), "utf8"),
 );
 
-test("catalog schema v2 contains 40 SPUs and 98 real SKUs across 11 categories", () => {
+test("catalog schema v2 contains 53 SPUs and 133 real SKUs across 11 categories", () => {
   assert.equal(catalog.schemaVersion, 2);
-  assert.equal(catalog.spus.length, 40);
-  assert.equal(catalog.products.length, 98);
-  assert.equal(health.totalSpus, 40);
-  assert.equal(health.totalSkus, 98);
+  assert.equal(catalog.spus.length, 53);
+  assert.equal(catalog.products.length, 133);
+  assert.equal(health.totalSpus, 53);
+  assert.equal(health.totalSkus, 133);
 
   const beautyCategories = ["primer", "concealer", "base", "powder", "contour", "brow", "eye", "blush", "lip"];
   const accentCategories = ["jewelry", "bag"];

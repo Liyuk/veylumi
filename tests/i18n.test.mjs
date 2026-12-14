@@ -62,8 +62,8 @@ test("Web design tokens and generated contracts are consistent", async () => {
     readFile(new URL("../packages/api-contract/openapi.yaml", import.meta.url), "utf8"),
     readFile(new URL("../packages/api-contract/generated/types.ts", import.meta.url), "utf8"),
   ]);
-  assert.match(webTokens, /--veylumi-ink: #24211f/);
-  assert.match(webTokens, /--veylumi-canvas: #faf7f4/);
+  assert.match(webTokens, /--veylumi-ink: #232630/);
+  assert.match(webTokens, /--veylumi-canvas: #f8f9fc/);
   assert.match(clientContract, /"maxBytes": 10485760/);
   assert.match(recContract, /"undertone": 20/);
 

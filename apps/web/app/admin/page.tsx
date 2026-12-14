@@ -41,7 +41,7 @@ export default function AdminPage() {
   }, []);
 
   return (
-    <Theme appearance="light" accentColor="tomato" grayColor="sand" radius="medium">
+    <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
       <I18nProvider locale="zh-CN">
         <div className="v2-admin-shell" data-admin-console>
           <header className="v2-admin-head">

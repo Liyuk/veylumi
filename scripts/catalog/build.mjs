@@ -162,6 +162,32 @@ const CURATED_TUTORIALS = [
     skinTags: ["dry", "oily", "combination", "normal"],
     productIds: [1],
   },
+  {
+    id: "tutorial-aegyo-sal",
+    platform: "小红书",
+    creator: "Veylumi 精选",
+    title: "日系清透卧蚕与眼下膨膨腮红画法",
+    titleEn: "Subtle Aegyo-Sal & Dewy Under-Eye Blush Blending",
+    tags: "日韩 · 卧蚕 · 膨胀色腮红",
+    url: "https://www.xiaohongshu.com/search_result?keyword=%E6%B8%85%E9%80%8F%E5%8D%A7%E8%9A%95%E7%9C%BC%E4%B8%8B%E8%85%AE%E7%BA%A2",
+    stepIds: ["eye", "finish"],
+    categoryIds: ["eye", "blush"],
+    skinTags: ["dry", "oily", "combination", "normal"],
+    productIds: [1],
+  },
+  {
+    id: "tutorial-dewy-glass-lip",
+    platform: "YouTube",
+    creator: "Minsco 민스코",
+    title: "韩系水光镜面唇釉叠涂与唇周晕染技巧",
+    titleEn: "Korean Dewy Glass Lip Layering & Soft Edge Blurring",
+    tags: "韩系 · 水光唇 · 唇周晕染",
+    url: "https://www.youtube.com/results?search_query=korean+dewy+lip+tint+application+tutorial",
+    stepIds: ["finish"],
+    categoryIds: ["lip"],
+    skinTags: ["dry", "oily", "combination", "normal"],
+    productIds: [1],
+  },
 ];
 
 function roundPrice(num) {

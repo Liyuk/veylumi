@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { BRAND_MANIFEST, SPU_SEEDS } from "./sources.mjs";
 
@@ -41,9 +41,26 @@ function normalizeVariantMatch(variants, needle) {
 }
 
 async function main() {
+  const onlyMissing = process.argv.includes("--only-missing");
+  const outputPath = path.resolve("packages/catalog/raw-snapshot.json");
+  const existingMap = new Map();
+
+  if (onlyMissing) {
+    try {
+      const prev = JSON.parse(await readFile(outputPath, "utf8"));
+      for (const item of prev.items ?? []) {
+        existingMap.set(item.spuId, item);
+      }
+      console.log(`[catalog:fetch] --only-missing loaded ${existingMap.size} cached SPUs`);
+    } catch {
+      console.log("[catalog:fetch] no prior snapshot found; performing full fetch");
+    }
+  }
+
   const fetchedAt = new Date().toISOString();
+  const seedsToFetch = SPU_SEEDS.filter((seed) => !existingMap.has(seed.spuId));
   const byBrand = new Map();
-  for (const seed of SPU_SEEDS) {
+  for (const seed of seedsToFetch) {
     if (!byBrand.has(seed.brandKey)) byBrand.set(seed.brandKey, []);
     byBrand.get(seed.brandKey).push(seed);
   }
@@ -58,10 +75,10 @@ async function main() {
     }),
   );
 
-  const items = [];
+  const itemsBySpu = new Map(existingMap);
   const warnings = [];
 
-  for (const seed of SPU_SEEDS) {
+  for (const seed of seedsToFetch) {
     const brand = BRAND_MANIFEST[seed.brandKey];
     const storeMap = storeMaps.get(seed.brandKey);
     let rawProduct = storeMap?.get(seed.handle) ?? null;
@@ -108,7 +125,7 @@ async function main() {
       });
     }
 
-    items.push({
+    itemsBySpu.set(seed.spuId, {
       spuId: seed.spuId,
       brandKey: seed.brandKey,
       handle: seed.handle,
@@ -120,6 +137,7 @@ async function main() {
     });
   }
 
+  const items = SPU_SEEDS.map((seed) => itemsBySpu.get(seed.spuId)).filter(Boolean);
   const totalVariants = items.reduce((sum, item) => sum + item.variants.length, 0);
   if (warnings.length) {
     console.warn(`[catalog:fetch] warnings (${warnings.length}):\n  - ${warnings.join("\n  - ")}`);
@@ -128,11 +146,20 @@ async function main() {
     throw new Error(`Expected >= 70 fetched variants, got ${totalVariants}`);
   }
 
-  const outputPath = path.resolve("packages/catalog/raw-snapshot.json");
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(
     outputPath,
-    JSON.stringify({ fetchedAt, storeCount: byBrand.size, spuCount: items.length, skuCount: totalVariants, items }, null, 2) + "\n",
+    JSON.stringify(
+      {
+        fetchedAt,
+        storeCount: new Set(items.map((item) => item.brandKey)).size,
+        spuCount: items.length,
+        skuCount: totalVariants,
+        items,
+      },
+      null,
+      2,
+    ) + "\n",
     "utf8",
   );
   console.log(`[catalog:fetch] wrote ${items.length} SPUs / ${totalVariants} real variants to ${outputPath}`);

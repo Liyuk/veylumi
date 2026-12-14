@@ -103,7 +103,7 @@ export function LandingHomeView({
           <div className="m2-hero-stats">
             <span>
               <CheckCircledIcon />
-              {pick("40 品牌款 / 98 官网真实现货色号", "40 SPUs / 98 Verified Official Shades")}
+              {pick("53 品牌款 / 133 官网真实现货色号", "53 SPUs / 133 Verified Official Shades")}
             </span>
             <span>
               <LockClosedIcon />
@@ -120,10 +120,10 @@ export function LandingHomeView({
           />
           <div className="m2-hero-float-card">
             <div className="m2-hero-float-dots">
-              <span style={{ backgroundColor: "#e8dfd2" }} />
-              <span style={{ backgroundColor: "#d78b78" }} />
-              <span style={{ backgroundColor: "#ba6e6a" }} />
-              <span style={{ backgroundColor: "#c8a96e" }} />
+              <span style={{ backgroundColor: "#f2f4f8" }} />
+              <span style={{ backgroundColor: "#e79eb3" }} />
+              <span style={{ backgroundColor: "#d48283" }} />
+              <span style={{ backgroundColor: "#c77f94" }} />
             </div>
             <div>
               <strong>{t("landing.heroFloatTitle")}</strong>

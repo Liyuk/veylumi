@@ -47,23 +47,23 @@ export const STYLE_ANCHOR_META: Record<
   StyleAnchor,
   { nameZh: string; nameEn: string; descZh: string; descEn: string }
 > = {
-  "editorial-commute": {
-    nameZh: "松弛编辑通勤",
-    nameEn: "Editorial Commute",
-    descZh: "低饱和轮廓与耐看日常质感",
-    descEn: "Low-contrast definition and polished daily ease",
-  },
   "korean-soft": {
     nameZh: "清冷韩系柔雾",
     nameEn: "Korean Soft Mist",
     descZh: "通透水光底妆与柔和消肿眼颊",
     descEn: "Translucent skin and soft-focus eye/cheek blending",
   },
-  "minimalist-western": {
-    nameZh: "美式极简 Clean Girl",
-    nameEn: "Minimalist Clean Girl",
-    descZh: "原生肌理感、立体野生眉与缎光裸唇",
-    descEn: "Skin-like finish, feathered brows, and satin nude lips",
+  "editorial-commute": {
+    nameZh: "松弛编辑通勤",
+    nameEn: "Editorial Commute",
+    descZh: "低饱和轮廓与耐看日常质感",
+    descEn: "Low-contrast definition and polished daily ease",
+  },
+  "modern-chinese": {
+    nameZh: "智性新中式清雅",
+    nameEn: "Modern Chinese Elegance",
+    descZh: "柔雾匀净画布、克制留白与木质茶棕唇",
+    descEn: "Soft matte canvas, serene proportion, and tea-rosewood lips",
   },
   "romantic-french": {
     nameZh: "温柔法式轻复古",
@@ -71,11 +71,11 @@ export const STYLE_ANCHOR_META: Record<
     descZh: "极简眼妆配浆果/红茶氛围唇",
     descEn: "Undone eyes balanced with rosewood or berry lips",
   },
-  "modern-chinese": {
-    nameZh: "智性新中式清雅",
-    nameEn: "Modern Chinese Elegance",
-    descZh: "柔雾匀净画布、克制留白与木质茶棕唇",
-    descEn: "Soft matte canvas, serene proportion, and tea-rosewood lips",
+  "minimalist-western": {
+    nameZh: "美式极简 Clean Girl",
+    nameEn: "Minimalist Clean Girl",
+    descZh: "原生肌理感、立体野生眉与缎光裸唇",
+    descEn: "Skin-like finish, feathered brows, and satin nude lips",
   },
 };
 

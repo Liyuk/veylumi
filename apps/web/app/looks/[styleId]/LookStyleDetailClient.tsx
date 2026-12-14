@@ -65,7 +65,7 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
   );
 
   return (
-    <Theme appearance="light" accentColor="tomato" grayColor="sand" radius="medium">
+    <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
       <I18nProvider locale={locale}>
         <div className="m2-site-shell">
           <SiteHeader

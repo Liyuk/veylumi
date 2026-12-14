@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-13T20:54:15.540Z",
-  "storeCount": 16,
-  "spuCount": 40,
-  "skuCount": 98,
+  "fetchedAt": "2026-12-14T02:21:52.489Z",
+  "storeCount": 20,
+  "spuCount": 53,
+  "skuCount": 133,
   "items": [
     {
       "spuId": "spu-rare-soft-pinch-blush",
@@ -1323,6 +1323,464 @@
           "priceUsd": 358,
           "available": true,
           "imageUrl": "https://cdn.shopify.com/s/files/1/0712/5054/2907/files/PDP_Hero_2000x2500_HO26_BellaBag_Black_7239.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-fwee-pudding-pot",
+      "brandKey": "fwee",
+      "handle": "pudding-pot",
+      "titleEn": "Blurry Pudding Pot",
+      "productUrl": "https://fwee.us/products/pudding-pot",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_7ec77fc5-4b46-4f52-9cfa-c5cb947a638b.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "ND01 Oh! (Cool Pink)",
+          "externalVariantId": "45907150307477",
+          "externalSku": "21A09240101USA",
+          "variantTitle": "ND01 Oh! (Cool Pink)",
+          "priceUsd": 15.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND01.jpg"
+        },
+        {
+          "match": "ND02 Like (Light Pink)",
+          "externalVariantId": "45907150340245",
+          "externalSku": "21A09240102USA",
+          "variantTitle": "ND02 Like (Light Pink)",
+          "priceUsd": 15.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND02_74dbfeb6-b17c-4d47-92f4-3fa800eda066.jpg"
+        },
+        {
+          "match": "ND03 Without (Beige Pink)",
+          "externalVariantId": "45907150373013",
+          "externalSku": "21A09240103USA",
+          "variantTitle": "ND03 Without (Beige Pink)",
+          "priceUsd": 15.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND03.jpg"
+        },
+        {
+          "match": "ND04 My (Peachy Nude)",
+          "externalVariantId": "45907150405781",
+          "externalSku": "21A09240104USA",
+          "variantTitle": "ND04 My (Peachy Nude)",
+          "priceUsd": 15.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND04.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-fwee-jelly-pot",
+      "brandKey": "fwee",
+      "handle": "jelly-pot",
+      "titleEn": "Glowy Jelly Pot",
+      "productUrl": "https://fwee.us/products/jelly-pot",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_fa304a05-ea4b-4df3-85ff-f9d05a8d786c.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "JC01 Honey Peach (Vivid Coral)",
+          "externalVariantId": "45907769753749",
+          "externalSku": "21A09240804USA",
+          "variantTitle": "JC01 Honey Peach (Vivid Coral)",
+          "priceUsd": 18,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/2094db8929efcb5ac342813998feaa63_add1037b-acb2-4d4f-8aa8-219b482ebcec.jpg"
+        },
+        {
+          "match": "JP01 Sugar Coat (Coral Pink)",
+          "externalVariantId": "45907769852053",
+          "externalSku": "21A09240807USA",
+          "variantTitle": "JP01 Sugar Coat (Coral Pink)",
+          "priceUsd": 18,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/44a9e3f7a5b0de6d57be9b51c5b7cbb0_0d64c967-2be7-4254-8d7a-094af2fa2587.jpg"
+        },
+        {
+          "match": "JP02 Lolly (Candy Pink)",
+          "externalVariantId": "45907769884821",
+          "externalSku": "21A09240808USA",
+          "variantTitle": "JP02 Lolly (Candy Pink)",
+          "priceUsd": 18,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/cff1bbb7c3b020c515d81edc934274b2_c15a27f4-65e5-4e72-8a60-ce1c6995aa28.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-fwee-mellow-blush",
+      "brandKey": "fwee",
+      "handle": "mellow-dual-blush",
+      "titleEn": "Mellow Dual Blush",
+      "productUrl": "https://fwee.us/products/mellow-dual-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_ef7e1966-d2c3-4923-a698-c7297eaf4844.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "CR01 Juicy Smile",
+          "externalVariantId": "45909975105685",
+          "externalSku": "21A10240103USA",
+          "variantTitle": "CR01 Juicy Smile",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/CR01.png"
+        },
+        {
+          "match": "MV01 No More Cupid",
+          "externalVariantId": "45909975171221",
+          "externalSku": "21A10240109USA",
+          "variantTitle": "MV01 No More Cupid",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/MV01.png"
+        },
+        {
+          "match": "ND01 Lazy Tempo",
+          "externalVariantId": "45909975236757",
+          "externalSku": "21A10240101USA",
+          "variantTitle": "ND01 Lazy Tempo",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND01.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-fwee-3d-tint",
+      "brandKey": "fwee",
+      "handle": "3d-voluming-tint",
+      "titleEn": "3D Voluming Tint",
+      "productUrl": "https://fwee.us/products/3d-voluming-tint",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______02.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 Sweetie Dew",
+          "externalVariantId": "46434065973397",
+          "externalSku": "21A09250704USA",
+          "variantTitle": "01 Sweetie Dew",
+          "priceUsd": 17,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-6_e15aeac4-b517-4efc-87a7-cdc58b868882.jpg"
+        },
+        {
+          "match": "02 Vanilla Dew",
+          "externalVariantId": "46434066006165",
+          "externalSku": "21A09250705USA",
+          "variantTitle": "02 Vanilla Dew",
+          "priceUsd": 17,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-3_dcba8972-f28c-4ffa-8e68-fa404079344c.jpg"
+        },
+        {
+          "match": "04 Melba Dew",
+          "externalVariantId": "46434066071701",
+          "externalSku": "21A09250707USA",
+          "variantTitle": "04 Melba Dew",
+          "priceUsd": 17,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-2.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-romand-juicy-tint",
+      "brandKey": "romand",
+      "handle": "rom-nd-the-juicy-lasting-tint-1-ea",
+      "titleEn": "ROM&ND the Juicy Lasting Tint (1 ea)",
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40646455886075.jpg",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 POMELO SKIN",
+          "externalVariantId": "47681026195695",
+          "externalSku": "8800258080043",
+          "variantTitle": "01 POMELO SKIN",
+          "priceUsd": 11.78,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40643100705019.webp"
+        },
+        {
+          "match": "08 PINK PUMPKIN",
+          "externalVariantId": "47681026425071",
+          "externalSku": "8800258080135",
+          "variantTitle": "08 PINK PUMPKIN",
+          "priceUsd": 11.78,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40645497618683.webp"
+        },
+        {
+          "match": "09 MULLED PEACH",
+          "externalVariantId": "47681026457839",
+          "externalSku": "8800258080142",
+          "variantTitle": "09 MULLED PEACH",
+          "priceUsd": 11.78,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40643100934395.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-romand-melting-balm",
+      "brandKey": "romand",
+      "handle": "rom-nd-glasting-melting-balm",
+      "titleEn": "ROM&ND Glasting Melting Balm",
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm_a4cecea3-f796-49ee-967e-816e0278fcc8.jpg",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 Coco Nude",
+          "externalVariantId": "50149433770223",
+          "externalSku": "8809625246082",
+          "variantTitle": "01 Coco Nude",
+          "priceUsd": 11.08,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm01.jpg"
+        },
+        {
+          "match": "02 Lovely Pink",
+          "externalVariantId": "50149626216687",
+          "externalSku": "8809625246083",
+          "variantTitle": "02 Lovely Pink",
+          "priceUsd": 11.08,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm02.jpg"
+        },
+        {
+          "match": "12 Veiled Rose",
+          "externalVariantId": "50149626282223",
+          "externalSku": "8809625246085",
+          "variantTitle": "12 Veiled Rose",
+          "priceUsd": 11.08,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lipstick-01-coco-nude-rom-nd-glasting-melting-balm-41652096729339.webp"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-romand-colour-gloss",
+      "brandKey": "romand",
+      "handle": "rom-nd-glasting-colour-gloss",
+      "titleEn": "ROM&ND Glasting Colour Gloss",
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 Peony Ballet",
+          "externalVariantId": "50789206851823",
+          "externalSku": "8809625248796",
+          "variantTitle": "01 Peony Ballet",
+          "priceUsd": 12.47,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png"
+        },
+        {
+          "match": "03 Rose Finch",
+          "externalVariantId": "51496167735535",
+          "externalSku": "8809625248814",
+          "variantTitle": "03 Rose Finch",
+          "priceUsd": 12.47,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png"
+        },
+        {
+          "match": "04 Grapy Way",
+          "externalVariantId": "50141763600623",
+          "externalSku": "8809625248802",
+          "variantTitle": "04 Grapy Way",
+          "priceUsd": 12.47,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-romand-roll-cheek",
+      "brandKey": "romandSoko",
+      "handle": "romnd-juicy-roll-cheek",
+      "titleEn": "Juicy Roll Cheek",
+      "productUrl": "https://sokoglam.com/products/romnd-juicy-roll-cheek",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "03 WHITE PEACH",
+          "externalVariantId": "43296470597701",
+          "externalSku": "ROD237417",
+          "variantTitle": "03 WHITE PEACH",
+          "priceUsd": 15,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05_5cb07ba6-71ae-4684-a16a-81c48b1673e8.png"
+        },
+        {
+          "match": "04 APRICOT BEIGE",
+          "externalVariantId": "43296555139141",
+          "externalSku": "ROD237424",
+          "variantTitle": "04 APRICOT BEIGE",
+          "priceUsd": 15,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05.png"
+        },
+        {
+          "match": "02 DRAGON BERRY",
+          "externalVariantId": "43296470532165",
+          "externalSku": "ROD237400",
+          "variantTitle": "02 DRAGON BERRY",
+          "priceUsd": 15,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05_8610c499-9ef9-4754-9427-1f2135b1454c.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-plumpuku",
+      "brandKey": "canmake",
+      "handle": "plumpuku-coordinate",
+      "titleEn": "CANMAKE Plumpuku Coordinate",
+      "productUrl": "https://canmakeusa.com/products/plumpuku-coordinate",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_01_801628dd-4057-4158-8911-e75e32da7664.jpg",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 Apricot Plumpuku",
+          "externalVariantId": "58273318731857",
+          "externalSku": "4901008318837",
+          "variantTitle": "01 Apricot Plumpuku",
+          "priceUsd": 13.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_01_801628dd-4057-4158-8911-e75e32da7664.jpg"
+        },
+        {
+          "match": "02 Sakura Plumpuku",
+          "externalVariantId": "58273318764625",
+          "externalSku": "4901008318844",
+          "variantTitle": "02 Sakura Plumpuku",
+          "priceUsd": 13.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_02_fdb908ed-abfb-42f9-bf35-358ba6aeaa79.jpg"
+        },
+        {
+          "match": "03 Milk Tea Plumpuku",
+          "externalVariantId": "58273318797393",
+          "externalSku": "4901008314686",
+          "variantTitle": "03 Milk Tea Plumpuku",
+          "priceUsd": 13.5,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/plumpuku_03_2.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-muchi-puru",
+      "brandKey": "canmake",
+      "handle": "canmake-muchi-puru-tint-sheer-balm-new-arrival",
+      "titleEn": "CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival]",
+      "productUrl": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S01.jpg",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "[S01] Apricot Sorbet",
+          "externalVariantId": "62923792384081",
+          "externalSku": "4901008314495",
+          "variantTitle": "[S01] Apricot Sorbet",
+          "priceUsd": 14,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S01.jpg"
+        },
+        {
+          "match": "[S02] Strawberry Shake",
+          "externalVariantId": "62923792416849",
+          "externalSku": "4901008314501",
+          "variantTitle": "[S02] Strawberry Shake",
+          "priceUsd": 14,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S02.jpg"
+        },
+        {
+          "match": "[S03] Apple Tea",
+          "externalVariantId": "62923792449617",
+          "externalSku": "4901008314518",
+          "variantTitle": "[S03] Apple Tea",
+          "priceUsd": 14,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S03.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-dasique-ballet-blush",
+      "brandKey": "dasique",
+      "handle": "silky-veil-blush-balletcore-collection",
+      "titleEn": "Silky Veil Blush Balletcore Collection",
+      "productUrl": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/74fc38e2458fe496903330211343bce9.jpg",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "01 Soft Chiffon",
+          "externalVariantId": "51481898254616",
+          "externalSku": "silkyveil01",
+          "variantTitle": "01 Soft Chiffon",
+          "priceUsd": 17.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/7048232876617b82647ca6a1e1e370ec.jpg"
+        },
+        {
+          "match": "02 Sweetie Ribbon",
+          "externalVariantId": "51481898287384",
+          "externalSku": "silkyveil02",
+          "variantTitle": "02 Sweetie Ribbon",
+          "priceUsd": 17.9,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/b211e84db850570d4d262b6d5aae3898.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tirtir-red-cushion",
+      "brandKey": "tirtir",
+      "handle": "amz-red-cushion",
+      "titleEn": "[Amazon #1 Best Seller] Mask Fit Red Cushion",
+      "productUrl": "https://tirtir.us/products/amz-red-cushion",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/260914___Main_01.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "21N Ivory",
+          "externalVariantId": "51498588111067",
+          "externalSku": null,
+          "variantTitle": "21N Ivory",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/260914___Main_01.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tirtir-glow-cushion",
+      "brandKey": "tirtir",
+      "handle": "amz-tinted-skin-glow-cushion",
+      "titleEn": "[Natural Glow] Tinted Skin Glow Cushion Foundation",
+      "productUrl": "https://tirtir.us/products/amz-tinted-skin-glow-cushion",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/1_7b4dca8e-902d-4cdc-815b-5c0b6e385a80.png",
+      "fetchedAt": "2026-12-14T02:21:52.489Z",
+      "variants": [
+        {
+          "match": "23N Sand",
+          "externalVariantId": "51499304616155",
+          "externalSku": null,
+          "variantTitle": "23N Sand",
+          "priceUsd": 20,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/1_7b4dca8e-902d-4cdc-815b-5c0b6e385a80.png"
         }
       ]
     }

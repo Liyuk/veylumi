@@ -40,8 +40,8 @@ async function ensureDirectoryIndexes(rootDir) {
   }
   await scanDir(rootDir);
 
-  // Also ensure /looks/ has an index fallback pointing to editorial-commute
-  const looksDefault = join(rootDir, "looks", "editorial-commute.html");
+  // Also ensure /looks/ has an index fallback pointing to korean-soft
+  const looksDefault = join(rootDir, "looks", "korean-soft.html");
   const looksIndex = join(rootDir, "looks", "index.html");
   try {
     await stat(looksDefault);

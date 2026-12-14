@@ -25,11 +25,11 @@ const defaultStyleDNA = {
   skinProfile: "combination",
   shadeDepth: 3,
   faceShape: "椭圆偏长",
-  styleAnchor: "editorial-commute",
+  styleAnchor: "korean-soft",
   budgetTier: "all",
   market: "CN",
   preferredOrigin: "全部品牌",
-  defaultTopColor: "oatmeal",
+  defaultTopColor: "soft-pink",
   anchorProductIds: [1],
 };
 

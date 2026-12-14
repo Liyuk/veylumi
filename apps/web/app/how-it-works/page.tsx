@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
   const pick = (zh: string, en: string) => (locale === "en-US" ? en : zh);
 
   return (
-    <Theme appearance="light" accentColor="tomato" grayColor="sand" radius="medium">
+    <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
       <I18nProvider locale={locale}>
         <div className="m2-site-shell">
           <SiteHeader

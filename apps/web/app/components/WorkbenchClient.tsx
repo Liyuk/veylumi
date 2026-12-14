@@ -249,7 +249,7 @@ export function WorkbenchClient({
   };
 
   return (
-    <Theme appearance="light" accentColor="tomato" grayColor="sand" radius="medium">
+    <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
       <I18nProvider locale={locale}>
         <Shell
           activeTab={activeTab}

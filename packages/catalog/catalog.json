@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-13T20:54:15.540Z",
+  "updatedAt": "2026-12-14T02:21:52.489Z",
   "exchangeRateReference": 7.25,
   "brands": [
     {
@@ -121,6 +121,34 @@
       "brandOrigin": "欧美",
       "storeUrl": "https://www.missoma.com",
       "cnAvailability": "local-official"
+    },
+    {
+      "key": "fwee",
+      "name": "fwee",
+      "brandOrigin": "日韩",
+      "storeUrl": "https://fwee.us",
+      "cnAvailability": "cross-border"
+    },
+    {
+      "key": "romand",
+      "name": "rom&nd",
+      "brandOrigin": "日韩",
+      "storeUrl": "https://www.kbeauty.us",
+      "cnAvailability": "local-official"
+    },
+    {
+      "key": "romandSoko",
+      "name": "rom&nd",
+      "brandOrigin": "日韩",
+      "storeUrl": "https://sokoglam.com",
+      "cnAvailability": "local-official"
+    },
+    {
+      "key": "tirtir",
+      "name": "TIRTIR",
+      "brandOrigin": "日韩",
+      "storeUrl": "https://tirtir.us",
+      "cnAvailability": "cross-border"
     }
   ],
   "spus": [
@@ -1619,6 +1647,486 @@
       "skuIds": [
         97,
         98
+      ]
+    },
+    {
+      "spuId": "spu-fwee-pudding-pot",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "typeZh": "唇颊霜",
+      "name": "Blurry Pudding Pot",
+      "nameZh": "fwee 唇颊两用布丁膏",
+      "finish": "柔雾云朵绒光",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://fwee.us/products/pudding-pot",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_7ec77fc5-4b46-4f52-9cfa-c5cb947a638b.png",
+      "skuIds": [
+        99,
+        100,
+        101,
+        102
+      ]
+    },
+    {
+      "spuId": "spu-fwee-jelly-pot",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "typeZh": "水光腮红",
+      "name": "Glowy Jelly Pot",
+      "nameZh": "fwee 玻璃糖果水光果冻膏",
+      "finish": "清透水光果冻",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://fwee.us/products/jelly-pot",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_fa304a05-ea4b-4df3-85ff-f9d05a8d786c.png",
+      "skuIds": [
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "spuId": "spu-fwee-mellow-blush",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "typeZh": "双色腮红",
+      "name": "Mellow Dual Blush",
+      "nameZh": "fwee 柔融双色微醺腮红",
+      "finish": "柔焦透明粉膏",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "office-meeting",
+        "soft-date"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://fwee.us/products/mellow-dual-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US_2503_ef7e1966-d2c3-4923-a698-c7297eaf4844.png",
+      "skuIds": [
+        106,
+        107,
+        108
+      ]
+    },
+    {
+      "spuId": "spu-fwee-3d-tint",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "typeZh": "水光唇釉",
+      "name": "3D Voluming Tint",
+      "nameZh": "fwee 3D 透明玻璃丰盈唇釉",
+      "finish": "水光玻璃薄膜",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://fwee.us/products/3d-voluming-tint",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______02.png",
+      "skuIds": [
+        109,
+        110,
+        111
+      ]
+    },
+    {
+      "spuId": "spu-romand-juicy-tint",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "typeZh": "果汁唇釉",
+      "name": "ROM&ND the Juicy Lasting Tint (1 ea)",
+      "nameZh": "rom&nd 果汁持久镜面唇釉",
+      "finish": "果汁水光成膜",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40646455886075.jpg",
+      "skuIds": [
+        112,
+        113,
+        114
+      ]
+    },
+    {
+      "spuId": "spu-romand-melting-balm",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "typeZh": "镜光润唇膏",
+      "name": "ROM&ND Glasting Melting Balm",
+      "nameZh": "rom&nd 玻璃水光融唇棒",
+      "finish": "融化琉璃水光",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "office-meeting"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm_a4cecea3-f796-49ee-967e-816e0278fcc8.jpg",
+      "skuIds": [
+        115,
+        116,
+        117
+      ]
+    },
+    {
+      "spuId": "spu-romand-colour-gloss",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "typeZh": "镜光唇蜜",
+      "name": "ROM&ND Glasting Colour Gloss",
+      "nameZh": "rom&nd 水光镜面彩色唇蜜",
+      "finish": "高折光镜面蜜泽",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png",
+      "skuIds": [
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "spuId": "spu-romand-roll-cheek",
+      "brand": "rom&nd",
+      "brandKey": "romandSoko",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "typeZh": "水润腮红棒",
+      "name": "Juicy Roll Cheek",
+      "nameZh": "rom&nd 果汁滚珠清透腮红",
+      "finish": "贴肤水光清透",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer"
+      ],
+      "productUrl": "https://sokoglam.com/products/romnd-juicy-roll-cheek",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek.png",
+      "skuIds": [
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "spuId": "spu-canmake-plumpuku",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "eye",
+      "typeZh": "卧蚕眼影",
+      "name": "CANMAKE Plumpuku Coordinate",
+      "nameZh": "CANMAKE 井田泪袋卧蚕四格盘",
+      "finish": "哑光+珠光+阴影",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://canmakeusa.com/products/plumpuku-coordinate",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_01_801628dd-4057-4158-8911-e75e32da7664.jpg",
+      "skuIds": [
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "spuId": "spu-canmake-muchi-puru",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "typeZh": "融光润唇",
+      "name": "CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival]",
+      "nameZh": "CANMAKE 井田水光清凉融唇膏",
+      "finish": "冰透水光润色",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S01.jpg",
+      "skuIds": [
+        127,
+        128,
+        129
+      ]
+    },
+    {
+      "spuId": "spu-dasique-ballet-blush",
+      "brand": "Dasique",
+      "brandKey": "dasique",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "typeZh": "柔雾腮红",
+      "name": "Silky Veil Blush Balletcore Collection",
+      "nameZh": "Dasique 丝绒柔纱芭蕾系列腮红",
+      "finish": "蚕丝微光柔雾",
+      "skinTags": [
+        "dry",
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/74fc38e2458fe496903330211343bce9.jpg",
+      "skuIds": [
+        130,
+        131
+      ]
+    },
+    {
+      "spuId": "spu-tirtir-red-cushion",
+      "brand": "TIRTIR",
+      "brandKey": "tirtir",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "base",
+      "typeZh": "气垫粉底",
+      "name": "[Amazon #1 Best Seller] Mask Fit Red Cushion",
+      "nameZh": "TIRTIR 网红红蛋持妆气垫",
+      "finish": "半雾光高贴合",
+      "skinTags": [
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "office-meeting",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "productUrl": "https://tirtir.us/products/amz-red-cushion",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/260914___Main_01.png",
+      "skuIds": [
+        132
+      ]
+    },
+    {
+      "spuId": "spu-tirtir-glow-cushion",
+      "brand": "TIRTIR",
+      "brandKey": "tirtir",
+      "brandOrigin": "日韩",
+      "domain": "beauty",
+      "categoryId": "base",
+      "typeZh": "水光气垫",
+      "name": "[Natural Glow] Tinted Skin Glow Cushion Foundation",
+      "nameZh": "TIRTIR 清透水光护肤气垫",
+      "finish": "韩系玻璃水光肌",
+      "skinTags": [
+        "dry",
+        "normal",
+        "combination"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "autumn-winter",
+        "spring-summer"
+      ],
+      "productUrl": "https://tirtir.us/products/amz-tinted-skin-glow-cushion",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/1_7b4dca8e-902d-4cdc-815b-5c0b6e385a80.png",
+      "skuIds": [
+        133
       ]
     }
   ],
@@ -11609,6 +12117,3550 @@
         "fetchedAt": "2026-12-13T20:54:15.540Z",
         "verifiedAt": "2026-12-13T20:54:15.540Z"
       }
+    },
+    {
+      "id": 99,
+      "spuId": "spu-fwee-pudding-pot",
+      "skuCode": "FWEE-41-01-ND01OH",
+      "externalVariantId": "45907150307477",
+      "externalSku": "21A09240101USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "唇颊霜",
+      "name": "Blurry Pudding Pot · ND01 Oh! (Cool Pink)",
+      "nameZh": "fwee 唇颊两用布丁膏",
+      "shade": "ND01 Oh! (Cool Pink)",
+      "shadeZh": "ND01 Oh! 清透冷粉",
+      "tone": "冷调婴儿樱花粉 · 柔焦不显毛孔",
+      "finish": "柔雾云朵绒光",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#e79eb3",
+      "colorLab": {
+        "l": 72.69,
+        "a": 30.07,
+        "b": 0.22
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND01.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$15.99",
+      "priceAmount": 15.99,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/pudding-pot?variant=45907150307477",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 115,
+          "priceDisplay": "$15.99 · 约 ¥115",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150307477",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150307477"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15.99,
+          "priceDisplay": "$15.99",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150307477",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150307477"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "pudding-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 100,
+      "spuId": "spu-fwee-pudding-pot",
+      "skuCode": "FWEE-41-02-ND02LI",
+      "externalVariantId": "45907150340245",
+      "externalSku": "21A09240102USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "唇颊霜",
+      "name": "Blurry Pudding Pot · ND02 Like (Light Pink)",
+      "nameZh": "fwee 唇颊两用布丁膏",
+      "shade": "ND02 Like (Light Pink)",
+      "shadeZh": "ND02 Like 膨胀白桃粉",
+      "tone": "韩系面中提亮嫩粉 · 减龄膨胀感",
+      "finish": "柔雾云朵绒光",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#efadc0",
+      "colorLab": {
+        "l": 77.31,
+        "a": 26.86,
+        "b": -0.07
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND02_74dbfeb6-b17c-4d47-92f4-3fa800eda066.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$15.99",
+      "priceAmount": 15.99,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/pudding-pot?variant=45907150340245",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 115,
+          "priceDisplay": "$15.99 · 约 ¥115",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150340245",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150340245"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15.99,
+          "priceDisplay": "$15.99",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150340245",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150340245"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "pudding-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 101,
+      "spuId": "spu-fwee-pudding-pot",
+      "skuCode": "FWEE-41-03-ND03WI",
+      "externalVariantId": "45907150373013",
+      "externalSku": "21A09240103USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "唇颊霜",
+      "name": "Blurry Pudding Pot · ND03 Without (Beige Pink)",
+      "nameZh": "fwee 唇颊两用布丁膏",
+      "shade": "ND03 Without (Beige Pink)",
+      "shadeZh": "ND03 Without 裸雾杏粉",
+      "tone": "中性清冷裸粉 · 伪素颜绝配",
+      "finish": "柔雾云朵绒光",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#dfb2a8",
+      "colorLab": {
+        "l": 76.29,
+        "a": 14.83,
+        "b": 11.32
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND03.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$15.99",
+      "priceAmount": 15.99,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/pudding-pot?variant=45907150373013",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 115,
+          "priceDisplay": "$15.99 · 约 ¥115",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150373013",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150373013"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15.99,
+          "priceDisplay": "$15.99",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150373013",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150373013"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "pudding-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 102,
+      "spuId": "spu-fwee-pudding-pot",
+      "skuCode": "FWEE-41-04-ND04MY",
+      "externalVariantId": "45907150405781",
+      "externalSku": "21A09240104USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "唇颊霜",
+      "name": "Blurry Pudding Pot · ND04 My (Peachy Nude)",
+      "nameZh": "fwee 唇颊两用布丁膏",
+      "shade": "ND04 My (Peachy Nude)",
+      "shadeZh": "ND04 My 柔杏甜茶",
+      "tone": "柔暖蜜桃裸调 · 融肤氛围感",
+      "finish": "柔雾云朵绒光",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e4a995",
+      "colorLab": {
+        "l": 74.22,
+        "a": 19.04,
+        "b": 18.82
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND04.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$15.99",
+      "priceAmount": 15.99,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/pudding-pot?variant=45907150405781",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 115,
+          "priceDisplay": "$15.99 · 约 ¥115",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150405781",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150405781"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15.99,
+          "priceDisplay": "$15.99",
+          "sourcePriceUsd": 15.99,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/pudding-pot?variant=45907150405781",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907150405781"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "pudding-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 103,
+      "spuId": "spu-fwee-jelly-pot",
+      "skuCode": "FWEE-42-01-JC01HO",
+      "externalVariantId": "45907769753749",
+      "externalSku": "21A09240804USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水光腮红",
+      "name": "Glowy Jelly Pot · JC01 Honey Peach (Vivid Coral)",
+      "nameZh": "fwee 玻璃糖果水光果冻膏",
+      "shade": "JC01 Honey Peach (Vivid Coral)",
+      "shadeZh": "JC01 Honey Peach 清蜜桃汁",
+      "tone": "透亮桃杏珊瑚 · 苹果肌玻璃光泽",
+      "finish": "清透水光果冻",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#ec9888",
+      "colorLab": {
+        "l": 70.92,
+        "a": 29.69,
+        "b": 21.54
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/2094db8929efcb5ac342813998feaa63_add1037b-acb2-4d4f-8aa8-219b482ebcec.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$18",
+      "priceAmount": 18,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/jelly-pot?variant=45907769753749",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 130,
+          "priceDisplay": "$18 · 约 ¥130",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769753749",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769753749"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 18,
+          "priceDisplay": "$18",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769753749",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769753749"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "jelly-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 104,
+      "spuId": "spu-fwee-jelly-pot",
+      "skuCode": "FWEE-42-02-JP01SU",
+      "externalVariantId": "45907769852053",
+      "externalSku": "21A09240807USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水光腮红",
+      "name": "Glowy Jelly Pot · JP01 Sugar Coat (Coral Pink)",
+      "nameZh": "fwee 玻璃糖果水光果冻膏",
+      "shade": "JP01 Sugar Coat (Coral Pink)",
+      "shadeZh": "JP01 Sugar Coat 糖霜西柚粉",
+      "tone": "中性桃粉糖衣 · 水灵透亮",
+      "finish": "清透水光果冻",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#ea9aa8",
+      "colorLab": {
+        "l": 71.85,
+        "a": 31.73,
+        "b": 5.12
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/44a9e3f7a5b0de6d57be9b51c5b7cbb0_0d64c967-2be7-4254-8d7a-094af2fa2587.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$18",
+      "priceAmount": 18,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/jelly-pot?variant=45907769852053",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 130,
+          "priceDisplay": "$18 · 约 ¥130",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769852053",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769852053"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 18,
+          "priceDisplay": "$18",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769852053",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769852053"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "jelly-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 105,
+      "spuId": "spu-fwee-jelly-pot",
+      "skuCode": "FWEE-42-03-JP02LO",
+      "externalVariantId": "45907769884821",
+      "externalSku": "21A09240808USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水光腮红",
+      "name": "Glowy Jelly Pot · JP02 Lolly (Candy Pink)",
+      "nameZh": "fwee 玻璃糖果水光果冻膏",
+      "shade": "JP02 Lolly (Candy Pink)",
+      "shadeZh": "JP02 Lolly 冰透樱花糖",
+      "tone": "清冷樱粉果冻 · 黄皮亦可显白",
+      "finish": "清透水光果冻",
+      "undertone": "cool",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e889a8",
+      "colorLab": {
+        "l": 67.93,
+        "a": 39.95,
+        "b": -0.59
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/cff1bbb7c3b020c515d81edc934274b2_c15a27f4-65e5-4e72-8a60-ce1c6995aa28.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$18",
+      "priceAmount": 18,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/jelly-pot?variant=45907769884821",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 130,
+          "priceDisplay": "$18 · 约 ¥130",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769884821",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769884821"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 18,
+          "priceDisplay": "$18",
+          "sourcePriceUsd": 18,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/jelly-pot?variant=45907769884821",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45907769884821"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "jelly-pot",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 106,
+      "spuId": "spu-fwee-mellow-blush",
+      "skuCode": "FWEE-43-01-CR01JU",
+      "externalVariantId": "45909975105685",
+      "externalSku": "21A10240103USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "双色腮红",
+      "name": "Mellow Dual Blush · CR01 Juicy Smile",
+      "nameZh": "fwee 柔融双色微醺腮红",
+      "shade": "CR01 Juicy Smile",
+      "shadeZh": "CR01 果汁微笑蜜桃",
+      "tone": "暖中性甜杏 · 双色叠涂不手重",
+      "finish": "柔焦透明粉膏",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#ea9b90",
+      "colorLab": {
+        "l": 71.52,
+        "a": 28.22,
+        "b": 17.93
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/CR01.png",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "office-meeting",
+        "soft-date"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$20",
+      "priceAmount": 20,
+      "currency": "USD",
+      "priceTier": "mid",
+      "latest": true,
+      "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975105685",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 145,
+          "priceDisplay": "$20 · 约 ¥145",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975105685",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975105685"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 20,
+          "priceDisplay": "$20",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975105685",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975105685"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "mellow-dual-blush",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 107,
+      "spuId": "spu-fwee-mellow-blush",
+      "skuCode": "FWEE-43-02-MV01NO",
+      "externalVariantId": "45909975171221",
+      "externalSku": "21A10240109USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "双色腮红",
+      "name": "Mellow Dual Blush · MV01 No More Cupid",
+      "nameZh": "fwee 柔融双色微醺腮红",
+      "shade": "MV01 No More Cupid",
+      "shadeZh": "MV01 冷灰薰衣草玫瑰",
+      "tone": "冷粉紫消肿色 · 面中清冷提亮",
+      "finish": "柔焦透明粉膏",
+      "undertone": "cool",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#d79cb4",
+      "colorLab": {
+        "l": 70.54,
+        "a": 25.57,
+        "b": -3.69
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/MV01.png",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "office-meeting",
+        "soft-date"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$20",
+      "priceAmount": 20,
+      "currency": "USD",
+      "priceTier": "mid",
+      "latest": true,
+      "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975171221",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 145,
+          "priceDisplay": "$20 · 约 ¥145",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975171221",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975171221"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 20,
+          "priceDisplay": "$20",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975171221",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975171221"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "mellow-dual-blush",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 108,
+      "spuId": "spu-fwee-mellow-blush",
+      "skuCode": "FWEE-43-03-ND01LA",
+      "externalVariantId": "45909975236757",
+      "externalSku": "21A10240101USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "双色腮红",
+      "name": "Mellow Dual Blush · ND01 Lazy Tempo",
+      "nameZh": "fwee 柔融双色微醺腮红",
+      "shade": "ND01 Lazy Tempo",
+      "shadeZh": "ND01 懒调奶茶裸",
+      "tone": "中性低饱和杏仁奶茶 · 通勤万金油",
+      "finish": "柔焦透明粉膏",
+      "undertone": "neutral",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#d9afa4",
+      "colorLab": {
+        "l": 74.88,
+        "a": 13.62,
+        "b": 11.42
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/ND01.png",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "office-meeting",
+        "soft-date"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$20",
+      "priceAmount": 20,
+      "currency": "USD",
+      "priceTier": "mid",
+      "latest": true,
+      "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975236757",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 145,
+          "priceDisplay": "$20 · 约 ¥145",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975236757",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975236757"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 20,
+          "priceDisplay": "$20",
+          "sourcePriceUsd": 20,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/mellow-dual-blush?variant=45909975236757",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "45909975236757"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "mellow-dual-blush",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 109,
+      "spuId": "spu-fwee-3d-tint",
+      "skuCode": "FWEE-44-01-01SWEE",
+      "externalVariantId": "46434065973397",
+      "externalSku": "21A09250704USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "水光唇釉",
+      "name": "3D Voluming Tint · 01 Sweetie Dew",
+      "nameZh": "fwee 3D 透明玻璃丰盈唇釉",
+      "shade": "01 Sweetie Dew",
+      "shadeZh": "01 Sweetie Dew 冰透粉桃",
+      "tone": "冷调清甜白桃 · 饱满玻璃唇膜",
+      "finish": "水光玻璃薄膜",
+      "undertone": "cool",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#df889c",
+      "colorLab": {
+        "l": 66.29,
+        "a": 35.68,
+        "b": 3.64
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-6_e15aeac4-b517-4efc-87a7-cdc58b868882.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$17",
+      "priceAmount": 17,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/3d-voluming-tint?variant=46434065973397",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 125,
+          "priceDisplay": "$17 · 约 ¥125",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434065973397",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434065973397"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 17,
+          "priceDisplay": "$17",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434065973397",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434065973397"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "3d-voluming-tint",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 110,
+      "spuId": "spu-fwee-3d-tint",
+      "skuCode": "FWEE-44-02-02VANI",
+      "externalVariantId": "46434066006165",
+      "externalSku": "21A09250705USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "水光唇釉",
+      "name": "3D Voluming Tint · 02 Vanilla Dew",
+      "nameZh": "fwee 3D 透明玻璃丰盈唇釉",
+      "shade": "02 Vanilla Dew",
+      "shadeZh": "02 Vanilla Dew 奶香乌龙裸",
+      "tone": "中性柔和肉桂奶茶 · 不挑肤色",
+      "finish": "水光玻璃薄膜",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#d79a90",
+      "colorLab": {
+        "l": 69.17,
+        "a": 21.49,
+        "b": 14.33
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-3_dcba8972-f28c-4ffa-8e68-fa404079344c.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$17",
+      "priceAmount": 17,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066006165",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 125,
+          "priceDisplay": "$17 · 约 ¥125",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066006165",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434066006165"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 17,
+          "priceDisplay": "$17",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066006165",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434066006165"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "3d-voluming-tint",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 111,
+      "spuId": "spu-fwee-3d-tint",
+      "skuCode": "FWEE-44-03-04MELB",
+      "externalVariantId": "46434066071701",
+      "externalSku": "21A09250707USA",
+      "brand": "fwee",
+      "brandKey": "fwee",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "水光唇釉",
+      "name": "3D Voluming Tint · 04 Melba Dew",
+      "nameZh": "fwee 3D 透明玻璃丰盈唇釉",
+      "shade": "04 Melba Dew",
+      "shadeZh": "04 Melba Dew 蜜桃冰茶",
+      "tone": "暖透白桃珊瑚 · 淡颜元气感",
+      "finish": "水光玻璃薄膜",
+      "undertone": "warm",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#df8c84",
+      "colorLab": {
+        "l": 66.61,
+        "a": 30.66,
+        "b": 17.59
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0575/6200/5653/files/US______01-2.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$17",
+      "priceAmount": 17,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066071701",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 125,
+          "priceDisplay": "$17 · 约 ¥125",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee 官方海外旗舰 / 跨境参考",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066071701",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434066071701"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 17,
+          "priceDisplay": "$17",
+          "sourcePriceUsd": 17,
+          "retailer": "fwee Official US",
+          "url": "https://fwee.us/products/3d-voluming-tint?variant=46434066071701",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "fwee",
+            "externalVariantId": "46434066071701"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://fwee.us",
+        "handle": "3d-voluming-tint",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 112,
+      "spuId": "spu-romand-juicy-tint",
+      "skuCode": "ROMA-45-01-01POME",
+      "externalVariantId": "47681026195695",
+      "externalSku": "8800258080043",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "果汁唇釉",
+      "name": "ROM&ND the Juicy Lasting Tint (1 ea) · 01 POMELO SKIN",
+      "nameZh": "rom&nd 果汁持久镜面唇釉",
+      "shade": "01 POMELO SKIN",
+      "shadeZh": "01 Pomelo Skin 柚子乌龙裸",
+      "tone": "韩系素颜天花板 · 浅杏肉桂白开水",
+      "finish": "果汁水光成膜",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#d99289",
+      "colorLab": {
+        "l": 67.37,
+        "a": 25.72,
+        "b": 15.74
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40643100705019.webp",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.78",
+      "priceAmount": 11.78,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026195695",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 80,
+          "priceDisplay": "¥80",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026195695",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026195695"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.78,
+          "priceDisplay": "$11.78",
+          "sourcePriceUsd": 11.78,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026195695",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026195695"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-the-juicy-lasting-tint-1-ea",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 113,
+      "spuId": "spu-romand-juicy-tint",
+      "skuCode": "ROMA-45-02-08PINK",
+      "externalVariantId": "47681026425071",
+      "externalSku": "8800258080135",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "果汁唇釉",
+      "name": "ROM&ND the Juicy Lasting Tint (1 ea) · 08 PINK PUMPKIN",
+      "nameZh": "rom&nd 果汁持久镜面唇釉",
+      "shade": "08 PINK PUMPKIN",
+      "shadeZh": "08 Pink Pumpkin 蜜糖粉南瓜",
+      "tone": "中性柔玫瑰豆沙 · 不挑暖黄皮",
+      "finish": "果汁水光成膜",
+      "undertone": "neutral",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#c97474",
+      "colorLab": {
+        "l": 58.2,
+        "a": 33.31,
+        "b": 14.61
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40645497618683.webp",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.78",
+      "priceAmount": 11.78,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026425071",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 80,
+          "priceDisplay": "¥80",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026425071",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026425071"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.78,
+          "priceDisplay": "$11.78",
+          "sourcePriceUsd": 11.78,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026425071",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026425071"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-the-juicy-lasting-tint-1-ea",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 114,
+      "spuId": "spu-romand-juicy-tint",
+      "skuCode": "ROMA-45-03-09MULL",
+      "externalVariantId": "47681026457839",
+      "externalSku": "8800258080142",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "果汁唇釉",
+      "name": "ROM&ND the Juicy Lasting Tint (1 ea) · 09 MULLED PEACH",
+      "nameZh": "rom&nd 果汁持久镜面唇釉",
+      "shade": "09 MULLED PEACH",
+      "shadeZh": "09 Mulled Peach 柔雾蜜桃粉",
+      "tone": "清冷樱桃粉调 · 柔和衬白",
+      "finish": "果汁水光成膜",
+      "undertone": "cool",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#d48283",
+      "colorLab": {
+        "l": 63.01,
+        "a": 31.7,
+        "b": 12.95
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-tint-01-pomelo-skin-rom-nd-the-juicy-lasting-tint-1-ea-40643100934395.webp",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.78",
+      "priceAmount": 11.78,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026457839",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 80,
+          "priceDisplay": "¥80",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026457839",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026457839"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.78,
+          "priceDisplay": "$11.78",
+          "sourcePriceUsd": 11.78,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-the-juicy-lasting-tint-1-ea?variant=47681026457839",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "47681026457839"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-the-juicy-lasting-tint-1-ea",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 115,
+      "spuId": "spu-romand-melting-balm",
+      "skuCode": "ROMA-46-01-01COCO",
+      "externalVariantId": "50149433770223",
+      "externalSku": "8809625246082",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光润唇膏",
+      "name": "ROM&ND Glasting Melting Balm · 01 Coco Nude",
+      "nameZh": "rom&nd 玻璃水光融唇棒",
+      "shade": "01 Coco Nude",
+      "shadeZh": "01 Coco Nude 杏仁可可奶",
+      "tone": "暖浅椰奶杏 · 极简素颜润色",
+      "finish": "融化琉璃水光",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#cfa092",
+      "colorLab": {
+        "l": 69.81,
+        "a": 15.41,
+        "b": 14
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm01.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "office-meeting"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.08",
+      "priceAmount": 11.08,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149433770223",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 75,
+          "priceDisplay": "¥75",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149433770223",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149433770223"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.08,
+          "priceDisplay": "$11.08",
+          "sourcePriceUsd": 11.08,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149433770223",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149433770223"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-melting-balm",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 116,
+      "spuId": "spu-romand-melting-balm",
+      "skuCode": "ROMA-46-02-02LOVE",
+      "externalVariantId": "50149626216687",
+      "externalSku": "8809625246083",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光润唇膏",
+      "name": "ROM&ND Glasting Melting Balm · 02 Lovely Pink",
+      "nameZh": "rom&nd 玻璃水光融唇棒",
+      "shade": "02 Lovely Pink",
+      "shadeZh": "02 Lovely Pink 初恋水嫩粉",
+      "tone": "冷粉调草莓牛奶 · 通透减龄",
+      "finish": "融化琉璃水光",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#e192ab",
+      "colorLab": {
+        "l": 69.12,
+        "a": 33.16,
+        "b": -0.64
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom_ndGlastingMeltingBalm02.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "office-meeting"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.08",
+      "priceAmount": 11.08,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626216687",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 75,
+          "priceDisplay": "¥75",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626216687",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149626216687"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.08,
+          "priceDisplay": "$11.08",
+          "sourcePriceUsd": 11.08,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626216687",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149626216687"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-melting-balm",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 117,
+      "spuId": "spu-romand-melting-balm",
+      "skuCode": "ROMA-46-03-12VEIL",
+      "externalVariantId": "50149626282223",
+      "externalSku": "8809625246085",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光润唇膏",
+      "name": "ROM&ND Glasting Melting Balm · 12 Veiled Rose",
+      "nameZh": "rom&nd 玻璃水光融唇棒",
+      "shade": "12 Veiled Rose",
+      "shadeZh": "12 Veiled Rose 蒙雾玫瑰粉",
+      "tone": "清冷莫兰迪干枯玫瑰 · 知性高级",
+      "finish": "融化琉璃水光",
+      "undertone": "cool",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#c77f94",
+      "colorLab": {
+        "l": 61.19,
+        "a": 30.69,
+        "b": 0.42
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lipstick-01-coco-nude-rom-nd-glasting-melting-balm-41652096729339.webp",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "office-meeting"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$11.08",
+      "priceAmount": 11.08,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626282223",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 75,
+          "priceDisplay": "¥75",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626282223",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149626282223"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 11.08,
+          "priceDisplay": "$11.08",
+          "sourcePriceUsd": 11.08,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-melting-balm?variant=50149626282223",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50149626282223"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-melting-balm",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 118,
+      "spuId": "spu-romand-colour-gloss",
+      "skuCode": "ROMA-47-01-01PEON",
+      "externalVariantId": "50789206851823",
+      "externalSku": "8809625248796",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光唇蜜",
+      "name": "ROM&ND Glasting Colour Gloss · 01 Peony Ballet",
+      "nameZh": "rom&nd 水光镜面彩色唇蜜",
+      "shade": "01 Peony Ballet",
+      "shadeZh": "01 Peony Ballet 牡丹芭蕾粉",
+      "tone": "清透冷粉芭蕾 · 营造韩系玻尿酸嘟嘟唇",
+      "finish": "高折光镜面蜜泽",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#e5a6bb",
+      "colorLab": {
+        "l": 74.52,
+        "a": 26.27,
+        "b": -1.53
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$12.47",
+      "priceAmount": 12.47,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50789206851823",
+      "inStock": false,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 85,
+          "priceDisplay": "¥85",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50789206851823",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": false,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50789206851823"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 12.47,
+          "priceDisplay": "$12.47",
+          "sourcePriceUsd": 12.47,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50789206851823",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": false,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50789206851823"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-colour-gloss",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 119,
+      "spuId": "spu-romand-colour-gloss",
+      "skuCode": "ROMA-47-02-03ROSE",
+      "externalVariantId": "51496167735535",
+      "externalSku": "8809625248814",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光唇蜜",
+      "name": "ROM&ND Glasting Colour Gloss · 03 Rose Finch",
+      "nameZh": "rom&nd 水光镜面彩色唇蜜",
+      "shade": "03 Rose Finch",
+      "shadeZh": "03 Rose Finch 暖玫瑰朱雀",
+      "tone": "中性清甜鲜玫瑰 · 提升黄皮明度",
+      "finish": "高折光镜面蜜泽",
+      "undertone": "neutral",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#cc788d",
+      "colorLab": {
+        "l": 60.07,
+        "a": 35.32,
+        "b": 2.89
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$12.47",
+      "priceAmount": 12.47,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=51496167735535",
+      "inStock": false,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 85,
+          "priceDisplay": "¥85",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=51496167735535",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": false,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "51496167735535"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 12.47,
+          "priceDisplay": "$12.47",
+          "sourcePriceUsd": 12.47,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=51496167735535",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": false,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "51496167735535"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-colour-gloss",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 120,
+      "spuId": "spu-romand-colour-gloss",
+      "skuCode": "ROMA-47-03-04GRAP",
+      "externalVariantId": "50141763600623",
+      "externalSku": "8809625248802",
+      "brand": "rom&nd",
+      "brandKey": "romand",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "镜光唇蜜",
+      "name": "ROM&ND Glasting Colour Gloss · 04 Grapy Way",
+      "nameZh": "rom&nd 水光镜面彩色唇蜜",
+      "shade": "04 Grapy Way",
+      "shadeZh": "04 Grapy Way 冷调冰葡萄",
+      "tone": "清冷冷紫葡萄 · 橄榄皮冷白质感",
+      "finish": "高折光镜面蜜泽",
+      "undertone": "cool",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#b87696",
+      "colorLab": {
+        "l": 57.42,
+        "a": 30.48,
+        "b": -6.49
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/rom-nd-lip-gloss-21-grape-bomb-rom-nd-romand-glasting-colour-gloss-40275024511227_x1920_9d47ef5f-51ce-4972-b3de-d6213b8d3990.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "photo-ready",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$12.47",
+      "priceAmount": 12.47,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50141763600623",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 85,
+          "priceDisplay": "¥85",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50141763600623",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50141763600623"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 12.47,
+          "priceDisplay": "$12.47",
+          "sourcePriceUsd": 12.47,
+          "retailer": "rom&nd Official US",
+          "url": "https://www.kbeauty.us/products/rom-nd-glasting-colour-gloss?variant=50141763600623",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romand",
+            "externalVariantId": "50141763600623"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.kbeauty.us",
+        "handle": "rom-nd-glasting-colour-gloss",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 121,
+      "spuId": "spu-romand-roll-cheek",
+      "skuCode": "ROMA-48-01-03WHIT",
+      "externalVariantId": "43296470597701",
+      "externalSku": "ROD237417",
+      "brand": "rom&nd",
+      "brandKey": "romandSoko",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水润腮红棒",
+      "name": "Juicy Roll Cheek · 03 WHITE PEACH",
+      "nameZh": "rom&nd 果汁滚珠清透腮红",
+      "shade": "03 WHITE PEACH",
+      "shadeZh": "03 White Peach 白桃牛奶",
+      "tone": "浅白桃杏粉 · 眼下面中自然膨起",
+      "finish": "贴肤水光清透",
+      "undertone": "warm",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#f0b9ad",
+      "colorLab": {
+        "l": 79.75,
+        "a": 18.16,
+        "b": 13.75
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05_5cb07ba6-71ae-4684-a16a-81c48b1673e8.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer"
+      ],
+      "price": "$15",
+      "priceAmount": 15,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470597701",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 100,
+          "priceDisplay": "¥100",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470597701",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296470597701"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15,
+          "priceDisplay": "$15",
+          "sourcePriceUsd": 15,
+          "retailer": "rom&nd Official US",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470597701",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296470597701"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://sokoglam.com",
+        "handle": "romnd-juicy-roll-cheek",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 122,
+      "spuId": "spu-romand-roll-cheek",
+      "skuCode": "ROMA-48-02-04APRI",
+      "externalVariantId": "43296555139141",
+      "externalSku": "ROD237424",
+      "brand": "rom&nd",
+      "brandKey": "romandSoko",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水润腮红棒",
+      "name": "Juicy Roll Cheek · 04 APRICOT BEIGE",
+      "nameZh": "rom&nd 果汁滚珠清透腮红",
+      "shade": "04 APRICOT BEIGE",
+      "shadeZh": "04 Apricot Beige 杏奶浅焙",
+      "tone": "中性杏茶裸色 · 日常耐看",
+      "finish": "贴肤水光清透",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e2a996",
+      "colorLab": {
+        "l": 74.03,
+        "a": 18.4,
+        "b": 17.98
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer"
+      ],
+      "price": "$15",
+      "priceAmount": 15,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296555139141",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 100,
+          "priceDisplay": "¥100",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296555139141",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296555139141"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15,
+          "priceDisplay": "$15",
+          "sourcePriceUsd": 15,
+          "retailer": "rom&nd Official US",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296555139141",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296555139141"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://sokoglam.com",
+        "handle": "romnd-juicy-roll-cheek",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 123,
+      "spuId": "spu-romand-roll-cheek",
+      "skuCode": "ROMA-48-03-02DRAG",
+      "externalVariantId": "43296470532165",
+      "externalSku": "ROD237400",
+      "brand": "rom&nd",
+      "brandKey": "romandSoko",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "水润腮红棒",
+      "name": "Juicy Roll Cheek · 02 DRAGON BERRY",
+      "nameZh": "rom&nd 果汁滚珠清透腮红",
+      "shade": "02 DRAGON BERRY",
+      "shadeZh": "02 Dragon Berry 火龙果莓",
+      "tone": "冷艳清甜浆果粉 · 极低饱和清冷感",
+      "finish": "贴肤水光清透",
+      "undertone": "cool",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#d97fa0",
+      "colorLab": {
+        "l": 63.73,
+        "a": 38.83,
+        "b": -2.45
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0249/1218/files/Soko-Glam-PDP-Juicy-Roll-Cheek-05_8610c499-9ef9-4754-9427-1f2135b1454c.png",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer"
+      ],
+      "price": "$15",
+      "priceAmount": 15,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470532165",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 100,
+          "priceDisplay": "¥100",
+          "sourcePriceUsd": null,
+          "retailer": "rom&nd 中国官方旗舰参考",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470532165",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296470532165"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 15,
+          "priceDisplay": "$15",
+          "sourcePriceUsd": 15,
+          "retailer": "rom&nd Official US",
+          "url": "https://sokoglam.com/products/romnd-juicy-roll-cheek?variant=43296470532165",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "romandSoko",
+            "externalVariantId": "43296470532165"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://sokoglam.com",
+        "handle": "romnd-juicy-roll-cheek",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 124,
+      "spuId": "spu-canmake-plumpuku",
+      "skuCode": "CANM-49-01-01APRI",
+      "externalVariantId": "58273318731857",
+      "externalSku": "4901008318837",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "eye",
+      "type": "卧蚕眼影",
+      "name": "CANMAKE Plumpuku Coordinate · 01 Apricot Plumpuku",
+      "nameZh": "CANMAKE 井田泪袋卧蚕四格盘",
+      "shade": "01 Apricot Plumpuku",
+      "shadeZh": "01 暖杏温柔卧蚕",
+      "tone": "暖米杏调 · 极自然放大双眼",
+      "finish": "哑光+珠光+阴影",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e8b8a4",
+      "colorLab": {
+        "l": 78.53,
+        "a": 14.48,
+        "b": 16.76
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_01_801628dd-4057-4158-8911-e75e32da7664.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$13.50",
+      "priceAmount": 13.5,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318731857",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 90,
+          "priceDisplay": "¥90",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318731857",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318731857"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 13.5,
+          "priceDisplay": "$13.50",
+          "sourcePriceUsd": 13.5,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318731857",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318731857"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "plumpuku-coordinate",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 125,
+      "spuId": "spu-canmake-plumpuku",
+      "skuCode": "CANM-49-02-02SAKU",
+      "externalVariantId": "58273318764625",
+      "externalSku": "4901008318844",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "eye",
+      "type": "卧蚕眼影",
+      "name": "CANMAKE Plumpuku Coordinate · 02 Sakura Plumpuku",
+      "nameZh": "CANMAKE 井田泪袋卧蚕四格盘",
+      "shade": "02 Sakura Plumpuku",
+      "shadeZh": "02 樱花柔粉卧蚕",
+      "tone": "冷粉樱花泪袋 · 纯欲微醺感",
+      "finish": "哑光+珠光+阴影",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#ebbac6",
+      "colorLab": {
+        "l": 80.1,
+        "a": 19.44,
+        "b": 0.7
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/pce_02_fdb908ed-abfb-42f9-bf35-358ba6aeaa79.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$13.50",
+      "priceAmount": 13.5,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318764625",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 90,
+          "priceDisplay": "¥90",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318764625",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318764625"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 13.5,
+          "priceDisplay": "$13.50",
+          "sourcePriceUsd": 13.5,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318764625",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318764625"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "plumpuku-coordinate",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 126,
+      "spuId": "spu-canmake-plumpuku",
+      "skuCode": "CANM-49-03-03MILK",
+      "externalVariantId": "58273318797393",
+      "externalSku": "4901008314686",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "eye",
+      "type": "卧蚕眼影",
+      "name": "CANMAKE Plumpuku Coordinate · 03 Milk Tea Plumpuku",
+      "nameZh": "CANMAKE 井田泪袋卧蚕四格盘",
+      "shade": "03 Milk Tea Plumpuku",
+      "shadeZh": "03 奶茶清透卧蚕",
+      "tone": "中性乌龙奶茶 · 全肤色零门槛",
+      "finish": "哑光+珠光+阴影",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#d9baa8",
+      "colorLab": {
+        "l": 77.7,
+        "a": 8.31,
+        "b": 13.23
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/plumpuku_03_2.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮 / 油皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal",
+        "oily"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$13.50",
+      "priceAmount": 13.5,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": true,
+      "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318797393",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 90,
+          "priceDisplay": "¥90",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318797393",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318797393"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 13.5,
+          "priceDisplay": "$13.50",
+          "sourcePriceUsd": 13.5,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/plumpuku-coordinate?variant=58273318797393",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "58273318797393"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "plumpuku-coordinate",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 127,
+      "spuId": "spu-canmake-muchi-puru",
+      "skuCode": "CANM-50-01-S01APR",
+      "externalVariantId": "62923792384081",
+      "externalSku": "4901008314495",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "融光润唇",
+      "name": "CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival] · [S01] Apricot Sorbet",
+      "nameZh": "CANMAKE 井田水光清凉融唇膏",
+      "shade": "[S01] Apricot Sorbet",
+      "shadeZh": "S01 冰杏雪酪",
+      "tone": "清透暖桃杏 · 日杂早八素颜棒",
+      "finish": "冰透水光润色",
+      "undertone": "warm",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e59684",
+      "colorLab": {
+        "l": 69.57,
+        "a": 27.64,
+        "b": 21.76
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S01.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$14",
+      "priceAmount": 14,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792384081",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 95,
+          "priceDisplay": "¥95",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792384081",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792384081"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 14,
+          "priceDisplay": "$14",
+          "sourcePriceUsd": 14,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792384081",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792384081"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "canmake-muchi-puru-tint-sheer-balm-new-arrival",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 128,
+      "spuId": "spu-canmake-muchi-puru",
+      "skuCode": "CANM-50-02-S02STR",
+      "externalVariantId": "62923792416849",
+      "externalSku": "4901008314501",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "融光润唇",
+      "name": "CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival] · [S02] Strawberry Shake",
+      "nameZh": "CANMAKE 井田水光清凉融唇膏",
+      "shade": "[S02] Strawberry Shake",
+      "shadeZh": "S02 冰草莓奶昔",
+      "tone": "清甜嫩樱粉 · 水感不拔干",
+      "finish": "冰透水光润色",
+      "undertone": "cool",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e388a0",
+      "colorLab": {
+        "l": 66.89,
+        "a": 37.64,
+        "b": 2.31
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S02.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$14",
+      "priceAmount": 14,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792416849",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 95,
+          "priceDisplay": "¥95",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792416849",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792416849"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 14,
+          "priceDisplay": "$14",
+          "sourcePriceUsd": 14,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792416849",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792416849"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "canmake-muchi-puru-tint-sheer-balm-new-arrival",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 129,
+      "spuId": "spu-canmake-muchi-puru",
+      "skuCode": "CANM-50-03-S03APP",
+      "externalVariantId": "62923792449617",
+      "externalSku": "4901008314518",
+      "brand": "CANMAKE",
+      "brandKey": "canmake",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "lip",
+      "type": "融光润唇",
+      "name": "CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival] · [S03] Apple Tea",
+      "nameZh": "CANMAKE 井田水光清凉融唇膏",
+      "shade": "[S03] Apple Tea",
+      "shadeZh": "S03 冰红茶苹果",
+      "tone": "中性显白苹果红茶 · 素颜一秒提气",
+      "finish": "冰透水光润色",
+      "undertone": "neutral",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#c86b6c",
+      "colorLab": {
+        "l": 55.97,
+        "a": 36.85,
+        "b": 16.14
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/Muchi_Puru_Tint_Sheer_Balm_S03.jpg",
+      "skin": "干皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$14",
+      "priceAmount": 14,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792449617",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 95,
+          "priceDisplay": "¥95",
+          "sourcePriceUsd": null,
+          "retailer": "CANMAKE 官方旗舰参考",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792449617",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cn-official-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792449617"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 14,
+          "priceDisplay": "$14",
+          "sourcePriceUsd": 14,
+          "retailer": "CANMAKE Official US",
+          "url": "https://canmakeusa.com/products/canmake-muchi-puru-tint-sheer-balm-new-arrival?variant=62923792449617",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "canmake",
+            "externalVariantId": "62923792449617"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://canmakeusa.com",
+        "handle": "canmake-muchi-puru-tint-sheer-balm-new-arrival",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 130,
+      "spuId": "spu-dasique-ballet-blush",
+      "skuCode": "DASI-51-01-01SOFT",
+      "externalVariantId": "51481898254616",
+      "externalSku": "silkyveil01",
+      "brand": "Dasique",
+      "brandKey": "dasique",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "柔雾腮红",
+      "name": "Silky Veil Blush Balletcore Collection · 01 Soft Chiffon",
+      "nameZh": "Dasique 丝绒柔纱芭蕾系列腮红",
+      "shade": "01 Soft Chiffon",
+      "shadeZh": "01 柔纱白粉",
+      "tone": "韩系面中膨胀雪纺粉 · 细粉柔焦",
+      "finish": "蚕丝微光柔雾",
+      "undertone": "cool",
+      "shadeDepth": 1,
+      "metalTone": null,
+      "color": "#f0c4cf",
+      "colorLab": {
+        "l": 83.19,
+        "a": 17.33,
+        "b": 0.42
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/7048232876617b82647ca6a1e1e370ec.jpg",
+      "skin": "干皮 / 油皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$17.90",
+      "priceAmount": 17.9,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898254616",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 130,
+          "priceDisplay": "$17.90 · 约 ¥130",
+          "sourcePriceUsd": 17.9,
+          "retailer": "Dasique 海外官方旗舰参考",
+          "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898254616",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "dasique",
+            "externalVariantId": "51481898254616"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 17.9,
+          "priceDisplay": "$17.90",
+          "sourcePriceUsd": 17.9,
+          "retailer": "Dasique Official US",
+          "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898254616",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "dasique",
+            "externalVariantId": "51481898254616"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.dasique.com",
+        "handle": "silky-veil-blush-balletcore-collection",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 131,
+      "spuId": "spu-dasique-ballet-blush",
+      "skuCode": "DASI-51-02-02SWEE",
+      "externalVariantId": "51481898287384",
+      "externalSku": "silkyveil02",
+      "brand": "Dasique",
+      "brandKey": "dasique",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "blush",
+      "type": "柔雾腮红",
+      "name": "Silky Veil Blush Balletcore Collection · 02 Sweetie Ribbon",
+      "nameZh": "Dasique 丝绒柔纱芭蕾系列腮红",
+      "shade": "02 Sweetie Ribbon",
+      "shadeZh": "02 丝带柔粉杏",
+      "tone": "中性温柔缎带玫瑰 · 轻冷透亮",
+      "finish": "蚕丝微光柔雾",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#eaadc0",
+      "colorLab": {
+        "l": 76.79,
+        "a": 25.08,
+        "b": -0.88
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0824/9262/1080/files/b211e84db850570d4d262b6d5aae3898.jpg",
+      "skin": "干皮 / 油皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "dry",
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "romantic-french"
+      ],
+      "occasions": [
+        "soft-date",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$17.90",
+      "priceAmount": 17.9,
+      "currency": "USD",
+      "priceTier": "budget",
+      "latest": false,
+      "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898287384",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 130,
+          "priceDisplay": "$17.90 · 约 ¥130",
+          "sourcePriceUsd": 17.9,
+          "retailer": "Dasique 海外官方旗舰参考",
+          "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898287384",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "dasique",
+            "externalVariantId": "51481898287384"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 17.9,
+          "priceDisplay": "$17.90",
+          "sourcePriceUsd": 17.9,
+          "retailer": "Dasique Official US",
+          "url": "https://www.dasique.com/products/silky-veil-blush-balletcore-collection?variant=51481898287384",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "dasique",
+            "externalVariantId": "51481898287384"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://www.dasique.com",
+        "handle": "silky-veil-blush-balletcore-collection",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 132,
+      "spuId": "spu-tirtir-red-cushion",
+      "skuCode": "TIRT-52-01-21NIVO",
+      "externalVariantId": "51498588111067",
+      "externalSku": null,
+      "brand": "TIRTIR",
+      "brandKey": "tirtir",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "base",
+      "type": "气垫粉底",
+      "name": "[Amazon #1 Best Seller] Mask Fit Red Cushion · 21N Ivory",
+      "nameZh": "TIRTIR 网红红蛋持妆气垫",
+      "shade": "21N Ivory",
+      "shadeZh": "21N 自然偏白象牙调",
+      "tone": "亚洲最畅销中性偏白 · 持妆遮瑕不暗沉",
+      "finish": "半雾光高贴合",
+      "undertone": "neutral",
+      "shadeDepth": 2,
+      "metalTone": null,
+      "color": "#e9ccb8",
+      "colorLab": {
+        "l": 83.95,
+        "a": 7.08,
+        "b": 13.71
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/260914___Main_01.png",
+      "skin": "油皮 / 混合皮 / 中性皮",
+      "skinTags": [
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "office-meeting",
+        "quick-commute",
+        "photo-ready"
+      ],
+      "seasons": [
+        "spring-summer",
+        "autumn-winter"
+      ],
+      "price": "$20",
+      "priceAmount": 20,
+      "currency": "USD",
+      "priceTier": "mid",
+      "latest": true,
+      "url": "https://tirtir.us/products/amz-red-cushion?variant=51498588111067",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 145,
+          "priceDisplay": "$20 · 约 ¥145",
+          "sourcePriceUsd": 20,
+          "retailer": "TIRTIR 官方海外旗舰参考",
+          "url": "https://tirtir.us/products/amz-red-cushion?variant=51498588111067",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "tirtir",
+            "externalVariantId": "51498588111067"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 20,
+          "priceDisplay": "$20",
+          "sourcePriceUsd": 20,
+          "retailer": "TIRTIR Official US",
+          "url": "https://tirtir.us/products/amz-red-cushion?variant=51498588111067",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "tirtir",
+            "externalVariantId": "51498588111067"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://tirtir.us",
+        "handle": "amz-red-cushion",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
+    },
+    {
+      "id": 133,
+      "spuId": "spu-tirtir-glow-cushion",
+      "skuCode": "TIRT-53-01-23NSAN",
+      "externalVariantId": "51499304616155",
+      "externalSku": null,
+      "brand": "TIRTIR",
+      "brandKey": "tirtir",
+      "brandOrigin": "日韩",
+      "region": "日韩",
+      "domain": "beauty",
+      "categoryId": "base",
+      "type": "水光气垫",
+      "name": "[Natural Glow] Tinted Skin Glow Cushion Foundation · 23N Sand",
+      "nameZh": "TIRTIR 清透水光护肤气垫",
+      "shade": "23N Sand",
+      "shadeZh": "23N 柔润自然肤",
+      "tone": "干皮亲妈水光肌 · 与颈部零色差过渡",
+      "finish": "韩系玻璃水光肌",
+      "undertone": "warm",
+      "shadeDepth": 3,
+      "metalTone": null,
+      "color": "#dcb89e",
+      "colorLab": {
+        "l": 77.26,
+        "a": 9.11,
+        "b": 18.05
+      },
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/1_7b4dca8e-902d-4cdc-815b-5c0b6e385a80.png",
+      "skin": "干皮 / 中性皮 / 混合皮",
+      "skinTags": [
+        "dry",
+        "normal",
+        "combination"
+      ],
+      "styles": [
+        "korean-soft",
+        "editorial-commute"
+      ],
+      "occasions": [
+        "quick-commute",
+        "soft-date",
+        "weekend-travel"
+      ],
+      "seasons": [
+        "autumn-winter",
+        "spring-summer"
+      ],
+      "price": "$20",
+      "priceAmount": 20,
+      "currency": "USD",
+      "priceTier": "mid",
+      "latest": false,
+      "url": "https://tirtir.us/products/amz-tinted-skin-glow-cushion?variant=51499304616155",
+      "inStock": true,
+      "offers": [
+        {
+          "market": "CN",
+          "currency": "CNY",
+          "priceAmount": 145,
+          "priceDisplay": "$20 · 约 ¥145",
+          "sourcePriceUsd": 20,
+          "retailer": "TIRTIR 官方海外旗舰参考",
+          "url": "https://tirtir.us/products/amz-tinted-skin-glow-cushion?variant=51499304616155",
+          "linkKind": "direct",
+          "availability": "cross-border",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "cross-border-seed",
+          "trackingMeta": {
+            "brandKey": "tirtir",
+            "externalVariantId": "51499304616155"
+          }
+        },
+        {
+          "market": "US",
+          "currency": "USD",
+          "priceAmount": 20,
+          "priceDisplay": "$20",
+          "sourcePriceUsd": 20,
+          "retailer": "TIRTIR Official US",
+          "url": "https://tirtir.us/products/amz-tinted-skin-glow-cushion?variant=51499304616155",
+          "linkKind": "direct",
+          "availability": "local-official",
+          "inStock": true,
+          "verifiedAt": "2026-12-14T02:21:52.489Z",
+          "affiliateNetwork": "direct-seed",
+          "trackingMeta": {
+            "brandKey": "tirtir",
+            "externalVariantId": "51499304616155"
+          }
+        }
+      ],
+      "source": {
+        "provider": "shopify-official-json",
+        "storeUrl": "https://tirtir.us",
+        "handle": "amz-tinted-skin-glow-cushion",
+        "fetchedAt": "2026-12-14T02:21:52.489Z",
+        "verifiedAt": "2026-12-14T02:21:52.489Z"
+      }
     }
   ],
   "tutorials": [
@@ -11962,6 +16014,66 @@
       "categoryIds": [
         "jewelry",
         "bag",
+        "lip"
+      ],
+      "skinTags": [
+        "dry",
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "productIds": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "tutorial-aegyo-sal",
+      "platform": "小红书",
+      "creator": "Veylumi 精选",
+      "title": "日系清透卧蚕与眼下膨膨腮红画法",
+      "titleEn": "Subtle Aegyo-Sal & Dewy Under-Eye Blush Blending",
+      "tags": "日韩 · 卧蚕 · 膨胀色腮红",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%B8%85%E9%80%8F%E5%8D%A7%E8%9A%95%E7%9C%BC%E4%B8%8B%E8%85%AE%E7%BA%A2",
+      "stepIds": [
+        "eye",
+        "finish"
+      ],
+      "categoryIds": [
+        "eye",
+        "blush"
+      ],
+      "skinTags": [
+        "dry",
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "productIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "tutorial-dewy-glass-lip",
+      "platform": "YouTube",
+      "creator": "Minsco 민스코",
+      "title": "韩系水光镜面唇釉叠涂与唇周晕染技巧",
+      "titleEn": "Korean Dewy Glass Lip Layering & Soft Edge Blurring",
+      "tags": "韩系 · 水光唇 · 唇周晕染",
+      "url": "https://www.youtube.com/results?search_query=korean+dewy+lip+tint+application+tutorial",
+      "stepIds": [
+        "finish"
+      ],
+      "categoryIds": [
         "lip"
       ],
       "skinTags": [

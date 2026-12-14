@@ -30,10 +30,10 @@ export function SiteFooter() {
                 <a href={appHref("/how-it-works")}>{t("nav.howItWorks")}</a>
               </li>
               <li>
-                <a href={appHref("/looks/editorial-commute")}>{t("style.editorialCommute")}</a>
+                <a href={appHref("/looks/korean-soft")}>{t("style.koreanSoft")}</a>
               </li>
               <li>
-                <a href={appHref("/looks/korean-soft")}>{t("style.koreanSoft")}</a>
+                <a href={appHref("/looks/editorial-commute")}>{t("style.editorialCommute")}</a>
               </li>
             </ul>
           </div>
@@ -63,12 +63,14 @@ export function SiteFooter() {
                 <a href={appHref("/privacy")}>{t("nav.privacy")}</a>
               </li>
               <li>
-                <a href={appHref("/catalog/spu-rare-soft-pinch-blush")}>
-                  Rare Beauty · Hope
+                <a href={appHref("/catalog/spu-fwee-pudding-pot")}>
+                  fwee · Pudding Pot
                 </a>
               </li>
               <li>
-                <a href={appHref("/looks/modern-chinese")}>{t("style.modernChinese")}</a>
+                <a href={appHref("/catalog/spu-rare-soft-pinch-blush")}>
+                  Rare Beauty · Hope
+                </a>
               </li>
             </ul>
           </div>

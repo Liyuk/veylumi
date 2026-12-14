@@ -43,7 +43,7 @@ export function SiteHeader({
     { key: "how-it-works", href: appHref("/how-it-works"), label: t("nav.howItWorks") },
     { key: "catalog", href: appHref("/catalog"), label: t("nav.catalogPublic") },
     { key: "shade-lab", href: appHref("/shade-lab"), label: t("nav.shadeLab") },
-    { key: "looks", href: appHref("/looks/editorial-commute"), label: t("nav.looks") },
+    { key: "looks", href: appHref("/looks/korean-soft"), label: t("nav.looks") },
     { key: "privacy", href: appHref("/privacy"), label: t("nav.privacy") },
   ];
 

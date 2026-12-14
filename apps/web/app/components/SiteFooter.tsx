@@ -25,6 +25,9 @@ export function SiteFooter() {
                 <a href={appHref("/")}>{t("nav.home")}</a>
               </li>
               <li>
+                <a href={appHref("/tutorials")}>{t("nav.tutorials")}</a>
+              </li>
+              <li>
                 <a href={appHref("/how-it-works")}>{t("nav.howItWorks")}</a>
               </li>
               <li>

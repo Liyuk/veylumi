@@ -1,5 +1,7 @@
 import {
+  DEFAULT_FEATURE_PROFILE,
   generateCompleteLook,
+  normalizeFeatureProfile,
   type BeautyObservation,
   type CapsuleTrip,
   type CatalogSku,
@@ -122,6 +124,7 @@ export const DEFAULT_STYLE_DNA: StyleDNA = {
   preferredOrigin: "全部品牌",
   defaultTopColor: "soft-pink",
   anchorProductIds: [1],
+  featureProfile: { ...DEFAULT_FEATURE_PROFILE },
 };
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -210,6 +213,7 @@ export function normalizeLocalDb(raw: Partial<LocalDb> | null | undefined): Loca
     anchorProductIds: Array.isArray(base.styleDNA?.anchorProductIds)
       ? base.styleDNA.anchorProductIds.filter((id) => Number.isInteger(id))
       : defaults.styleDNA.anchorProductIds,
+    featureProfile: normalizeFeatureProfile(base.styleDNA?.featureProfile),
   };
   const { market, region } = syncMarketFields(mergedSettings, mergedDna);
   const language: LocaleCode =
@@ -436,7 +440,14 @@ export function applyLocalOperation(db: LocalDb, command: StateOperation): Local
   }
 
   if (command.operation === "updateStyleDNA") {
-    const nextDna: StyleDNA = { ...db.styleDNA, ...command.styleDNA };
+    const nextDna: StyleDNA = {
+      ...db.styleDNA,
+      ...command.styleDNA,
+      featureProfile: normalizeFeatureProfile({
+        ...db.styleDNA.featureProfile,
+        ...command.styleDNA.featureProfile,
+      }),
+    };
     const { market, region } = syncMarketFields(undefined, nextDna);
     const nextVanity = { ...db.vanityItems };
     const nextOwned = new Set(db.ownedProductIds);

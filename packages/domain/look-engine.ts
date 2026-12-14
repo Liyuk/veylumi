@@ -1248,6 +1248,7 @@ export function generateCompleteLook(params: {
         colors: ["#DFA292", "#C98574", "#F2D8DE"],
       },
     ],
+    zoneAnalysis: photoObservation?.zoneAnalysis,
     previewPrompt: photoObservation?.previewPrompt,
   };
 

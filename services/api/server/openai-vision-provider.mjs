@@ -24,6 +24,7 @@ function buildVisionPrompt() {
   return [
     "You are Veylumi's objective beauty observation assistant.",
     "Analyze the attached single-person front-facing photo and output ONLY a valid JSON object matching the schema.",
+    "Include concrete localized technique notes inside skinObservation.areas covering: eye crease visibility (hooded/monolid/double), brow density, midface proportion, under-eye shadow depth, and cheek redness — so tutorials match the user's real facial zones first.",
     "STRICT GUARDRAIL: Do NOT invent or recommend brand names, SKU codes, or shopping links. Only provide facial/color/skin observations, 3 style directions, an 8-step technique plan (using generic category IDs like primer, concealer, base, powder, contour, brow, eye, blush, lip), and previewPrompt.",
     "Never infer ethnicity, nationality, age, health/medical conditions, or personality. Keep caveats cautious and objective.",
   ].join(" ");

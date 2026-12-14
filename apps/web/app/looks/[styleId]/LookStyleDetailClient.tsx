@@ -12,7 +12,7 @@ import {
   type StyleAnchor,
   type TopNecklineColorId,
 } from "../../../../../packages/domain";
-import { products, skuById } from "../../catalog-data";
+import { creatorRoster, creatorVideos, products, skuById } from "../../catalog-data";
 import { I18nProvider } from "../../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../../lib/assets";
 import { buildStyleLookSeoBundle } from "../../lib/seo";
@@ -162,6 +162,147 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
                 <p>{look.faceFraming.makeupAdjustment}</p>
               </div>
             </section>
+
+            {/* Look Feel & Creator Walkthroughs Before Product Picks */}
+            {(() => {
+              const feelMeta: Record<
+                StyleAnchor,
+                {
+                  contrastZh: string;
+                  contrastEn: string;
+                  focusZh: string;
+                  focusEn: string;
+                  fitZh: string;
+                  fitEn: string;
+                  zone: string;
+                }
+              > = {
+                "korean-soft": {
+                  contrastZh: "中低对比 · 清透伪素颜呼吸感",
+                  contrastEn: "Soft-Low Contrast · Airy Skin-First Glow",
+                  focusZh: "眼颊留白 + 膨胀色提亮面中",
+                  focusEn: "Diffused lids + inner-cheek lift",
+                  fitZh: "适合淡颜、窄内双、中庭偏长想减龄修饰的人",
+                  fitEn: "Flatters low-contrast, hooded lids, and longer midfaces",
+                  zone: "eye",
+                },
+                "editorial-commute": {
+                  contrastZh: "低对比柔和骨相 · 耐看知性通勤感",
+                  contrastEn: "Muted Neutral Structure · Calm Editorial",
+                  focusZh: "野生雾眉 + 面中灰棕微轮廓",
+                  focusEn: "Feathered brow structure + subtle neutral contour",
+                  fitZh: "适合圆短脸、全天盯屏不易花妆的职场日常",
+                  fitEn: "Great for structured balance and 8-hour workday longevity",
+                  zone: "brow",
+                },
+                "modern-chinese": {
+                  contrastZh: "中对比净透雾面 · 眉眼有神不艳俗",
+                  contrastEn: "Refined Contrast · Velvet Canvas & Crisp Brows",
+                  focusZh: "眉尾轮廓 + 低饱和豆沙木质唇",
+                  focusEn: "Extended brow tail + velvet rosewood focal lip",
+                  fitZh: "适合下颌清晰、喜欢东方留白质感与显白唇色的人",
+                  fitEn: "Complements structured jawlines and refined matte contrast",
+                  zone: "base",
+                },
+                "romantic-french": {
+                  contrastZh: "明暗对比明显 · 弱化眼妆、唇瓣做主角",
+                  contrastEn: "Lip-Led Contrast · Minimal Lids, Rich Lip Blur",
+                  focusZh: "一根干净内眼线 + 糊边玫瑰莓果唇",
+                  focusEn: "Tight-lined lashes + blurred berry-rose focal lip",
+                  fitZh: "适合高对比浓颜、没时间画复杂眼影的松弛派",
+                  fitEn: "Suits high-contrast features or minimal-eye speed routines",
+                  zone: "lip",
+                },
+                "minimalist-western": {
+                  contrastZh: "光泽雕塑感 · 野生眉配膏状水光颊",
+                  contrastEn: "Radiant Sculpted Minimalism · Balm Glow",
+                  focusZh: "向上定型野生眉 + 高颧位水润腮红",
+                  focusEn: "Lifted soap brows + high-cheekbone balm flush",
+                  fitZh: "适合偏好少粉感、保留原生皮肤质感与阳光立体感的人",
+                  fitEn: "Built for low-powder bare skin glow and natural sun bounce",
+                  zone: "cheek",
+                },
+              };
+              const info = feelMeta[validAnchor];
+              const lookVideos = creatorVideos
+                .filter((v) => v.zone === info.zone || v.zone === "base")
+                .slice(0, 3);
+              const creatorMap = new Map(creatorRoster.map((c) => [c.id, c]));
+
+              return (
+                <section className="m2-section m2-look-feel-card" data-look-feel-compare>
+                  <div className="m2-section-head">
+                    <div>
+                      <h2>{t("looks.feelTitle")}</h2>
+                      <p>{t("looks.feelSubtitle")}</p>
+                    </div>
+                    <a href={appHref("/tutorials")} className="v2-btn-ghost">
+                      <span>{t("guide.openTutorialsBtn")}</span>
+                      <ArrowRightIcon />
+                    </a>
+                  </div>
+
+                  <div className="m2-feel-metrics-grid">
+                    <div className="m2-feel-metric">
+                      <small>{pick("光感与对比度", "Contrast & Finish")}</small>
+                      <strong>{pick(info.contrastZh, info.contrastEn)}</strong>
+                    </div>
+                    <div className="m2-feel-metric">
+                      <small>{pick("全脸核心发力点", "Focal Weight")}</small>
+                      <strong>{pick(info.focusZh, info.focusEn)}</strong>
+                    </div>
+                    <div className="m2-feel-metric">
+                      <small>{pick("适配局部特征", "Best Suited Features")}</small>
+                      <strong>{pick(info.fitZh, info.fitEn)}</strong>
+                    </div>
+                  </div>
+
+                  <div className="m2-feel-videos-block">
+                    <h3>{t("looks.feelCreatorsTitle")}</h3>
+                    <div className="m2-creator-videos-grid">
+                      {lookVideos.map((vid) => {
+                        const cr = creatorMap.get(vid.creatorId);
+                        return (
+                          <article key={vid.id} className="m2-creator-video-card">
+                            <div className="m2-creator-video-head">
+                              <span className="v2-tag-chip">
+                                {locale === "en-US" && vid.platform === "B站"
+                                  ? "Bilibili"
+                                  : locale === "en-US" && vid.platform === "小红书"
+                                    ? "Xiaohongshu"
+                                    : vid.platform}
+                              </span>
+                              <span className="v2-num m2-creator-time">{vid.focusTimestamp}</span>
+                            </div>
+                            <strong className="m2-creator-byline">
+                              {cr ? pick(cr.nameZh, cr.nameEn) : vid.creatorName}
+                            </strong>
+                            <h4>{pick(vid.titleZh, vid.titleEn)}</h4>
+                            <p className="m2-creator-takeaway">{pick(vid.takeawayZh, vid.takeawayEn)}</p>
+                            <div className="m2-creator-video-actions">
+                              <a
+                                href={vid.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="v2-btn-ghost"
+                              >
+                                <span>{pick("看博主演示", "Watch Demo")}</span>
+                                <ArrowTopRightIcon />
+                              </a>
+                              {vid.lessonId ? (
+                                <a href={appHref(`/tutorials/${vid.lessonId}`)} className="m2-inline-lesson-link">
+                                  {t("tutorials.lessonStartBtn")}
+                                </a>
+                              ) : null}
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+              );
+            })()}
 
             <section className="m2-section">
               <div className="m2-section-head">

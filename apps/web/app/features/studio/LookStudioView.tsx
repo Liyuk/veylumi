@@ -16,22 +16,33 @@ import {
   UploadIcon,
 } from "@radix-ui/react-icons";
 import {
+  FEATURE_LABELS,
   formatMarketPrice,
+  getPracticeTroubleshooting,
+  matchLocalTechniques,
+  normalizeFeatureProfile,
   resolveEffectiveSkuId,
   STYLE_ANCHOR_META,
   TOP_NECKLINE_COLORS,
+  type BrowDensity,
   type CatalogSku,
+  type ContrastLevel,
+  type EyeType,
+  type FaceProportion,
   type FeedbackKind,
+  type LipProfile,
+  type LocalFeatureProfile,
   type LookbookRecord,
   type OccasionId,
   type PracticeCheckIn,
   type PriceTier,
   type SeasonId,
   type StyleAnchor,
+  type StyleDNA,
   type TopNecklineColorId,
 } from "../../../../../packages/domain";
-import { skuById, tutorials } from "../../catalog-data";
-import { SAMPLE_PERSONAS, publicAssetUrl, type SamplePersona } from "../../lib/assets";
+import { creatorRoster, curriculumLessons, skuById, tutorials } from "../../catalog-data";
+import { appHref, SAMPLE_PERSONAS, publicAssetUrl, type SamplePersona } from "../../lib/assets";
 import { directionSvgDataUrl, exportLookCardPng, formatLookMarkdown } from "../../lib/look-preview-svg";
 import { getPhotoThumbnail } from "../../lib/photo-storage";
 import type { LocalDb } from "../../local-db";
@@ -75,6 +86,7 @@ export function LookStudioView({
   onGenerateNoPhoto,
   onRunPhotoLook,
   onUpdateLook,
+  onUpdateStyleDNA,
   onAddFeedback,
   onSelectSku,
   onNotify,
@@ -112,6 +124,7 @@ export function LookStudioView({
     onStatus?: (s: "queued" | "running" | "completed") => void;
   }) => Promise<void>;
   onUpdateLook: (lookId: string, patch: Partial<LookbookRecord>) => void;
+  onUpdateStyleDNA?: (patch: Partial<StyleDNA>) => void;
   onAddFeedback: (kind: FeedbackKind, analysisId: string) => void;
   onSelectSku: (sku: CatalogSku) => void;
   onNotify: (msg: string) => void;
@@ -119,6 +132,13 @@ export function LookStudioView({
   const { t, locale, pick } = useI18n();
   const market = db.settings.market;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const featureProfile = normalizeFeatureProfile(db.styleDNA.featureProfile);
+  const creatorById = useMemo(() => new Map(creatorRoster.map((c) => [c.id, c])), []);
+
+  const updateFeatureField = (patch: Partial<LocalFeatureProfile>) => {
+    const next = normalizeFeatureProfile({ ...featureProfile, ...patch });
+    onUpdateStyleDNA?.({ featureProfile: next });
+  };
 
   const [inputMode, setInputMode] = useState<InputMode>(initialMode);
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>(SAMPLE_PERSONAS[0].id);
@@ -589,6 +609,83 @@ export function LookStudioView({
               ))}
             </div>
           </div>
+          <div className="v2-studio-feature-bar" data-studio-feature-bar>
+            <label className="v2-field-label">{t("studio.featureBarTitle")}</label>
+            <div className="m2-feature-groups">
+              <div className="m2-feature-group" data-studio-feature="eyeType">
+                <span>{t("features.eyeLabel")}</span>
+                <div className="m2-pill-row">
+                  {(Object.keys(FEATURE_LABELS.eyeType) as EyeType[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      data-studio-eye={key}
+                      aria-pressed={featureProfile.eyeType === key}
+                      className={`v2-pill-btn ${featureProfile.eyeType === key ? "is-active" : ""}`}
+                      onClick={() => updateFeatureField({ eyeType: key })}
+                    >
+                      {pick(FEATURE_LABELS.eyeType[key].zh, FEATURE_LABELS.eyeType[key].en)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="m2-feature-group" data-studio-feature="faceProportion">
+                <span>{t("features.faceLabel")}</span>
+                <div className="m2-pill-row">
+                  {(Object.keys(FEATURE_LABELS.faceProportion) as FaceProportion[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      data-studio-face={key}
+                      aria-pressed={featureProfile.faceProportion === key}
+                      className={`v2-pill-btn ${featureProfile.faceProportion === key ? "is-active" : ""}`}
+                      onClick={() => updateFeatureField({ faceProportion: key })}
+                    >
+                      {pick(FEATURE_LABELS.faceProportion[key].zh, FEATURE_LABELS.faceProportion[key].en)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="m2-feature-group" data-studio-feature="browLipContrast">
+                <span>{t("features.browLabel")} / {t("features.contrastLabel")}</span>
+                <div className="m2-pill-row">
+                  {(Object.keys(FEATURE_LABELS.browDensity) as BrowDensity[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={featureProfile.browDensity === key}
+                      className={`v2-pill-btn ${featureProfile.browDensity === key ? "is-active" : ""}`}
+                      onClick={() => updateFeatureField({ browDensity: key })}
+                    >
+                      {pick(FEATURE_LABELS.browDensity[key].zh, FEATURE_LABELS.browDensity[key].en)}
+                    </button>
+                  ))}
+                  {(Object.keys(FEATURE_LABELS.lipProfile) as LipProfile[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={featureProfile.lipProfile === key}
+                      className={`v2-pill-btn ${featureProfile.lipProfile === key ? "is-active" : ""}`}
+                      onClick={() => updateFeatureField({ lipProfile: key })}
+                    >
+                      {pick(FEATURE_LABELS.lipProfile[key].zh, FEATURE_LABELS.lipProfile[key].en)}
+                    </button>
+                  ))}
+                  {(Object.keys(FEATURE_LABELS.contrastLevel) as ContrastLevel[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={featureProfile.contrastLevel === key}
+                      className={`v2-pill-btn ${featureProfile.contrastLevel === key ? "is-active" : ""}`}
+                      onClick={() => updateFeatureField({ contrastLevel: key })}
+                    >
+                      {pick(FEATURE_LABELS.contrastLevel[key].zh, FEATURE_LABELS.contrastLevel[key].en)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="v2-studio-generate-bar">
@@ -645,6 +742,7 @@ export function LookStudioView({
       ) : (
         <div className="v2-look-result-stack" data-active-look={activeLook.id}>
           <section className="v2-moodboard-card">
+            <span className="v2-studio-stage-label">{t("studio.stageOneTitle")}</span>
             <div className="v2-moodboard-head">
               <div>
                 <div className="v2-moodboard-tags">
@@ -684,6 +782,43 @@ export function LookStudioView({
               </div>
             </div>
 
+            <div className="v2-zone-analysis-card" data-zone-analysis-card>
+              <div>
+                <h3>{t("studio.zoneAnalysisTitle")}</h3>
+                <p className="v2-hint-text">{t("studio.zoneAnalysisSub")}</p>
+              </div>
+              {activeLook.observation.zoneAnalysis ? (
+                <>
+                  <div className="v2-zone-samples-grid">
+                    {activeLook.observation.zoneAnalysis.zones.map((z) => (
+                      <div key={z.zone} className="v2-zone-chip">
+                        <div className="v2-zone-chip-head">
+                          <span className="v2-swatch-mini" style={{ backgroundColor: z.hex }} />
+                          <span>{pick(z.labelZh, z.labelEn)}</span>
+                        </div>
+                        <code className="v2-num">{z.hex} · L*={Math.round(z.labL)}</code>
+                      </div>
+                    ))}
+                  </div>
+                  <ul className="v2-zone-findings-list">
+                    {(locale === "zh-CN"
+                      ? activeLook.observation.zoneAnalysis.zoneFindingsZh
+                      : activeLook.observation.zoneAnalysis.zoneFindingsEn
+                    ).map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="v2-hint-text">
+                  {pick(
+                    `当前使用档案读数（${FEATURE_LABELS.eyeType[featureProfile.eyeType].zh} · ${FEATURE_LABELS.faceProportion[featureProfile.faceProportion].zh} · ${FEATURE_LABELS.contrastLevel[featureProfile.contrastLevel].zh}）。上传正面自然光照即可展开 5 区精确采样。`,
+                    `Profile mode active (${FEATURE_LABELS.eyeType[featureProfile.eyeType].en} · ${FEATURE_LABELS.faceProportion[featureProfile.faceProportion].en} · ${FEATURE_LABELS.contrastLevel[featureProfile.contrastLevel].en}). Upload a natural-light selfie for full 5-zone Canvas readings.`,
+                  )}
+                </p>
+              )}
+            </div>
+
             <div className="v2-side-by-side-panel">
               {sideReferenceImage ? (
                 <div className="v2-side-panel-box">
@@ -703,7 +838,59 @@ export function LookStudioView({
             </div>
           </section>
 
+          {/* Stage 02: Localized Feature Teaching & Curated Creator Playlists */}
+          {(() => {
+            const matchedLessons = matchLocalTechniques({
+              styleDNA: { ...db.styleDNA, featureProfile },
+              lessons: curriculumLessons,
+              styleAnchor: activeLook.styleAnchor,
+              lastCheckInIssue: activeLook.practiceCheckIn,
+              limit: 3,
+            });
+            return (
+              <section className="v2-studio-teaching-card" data-studio-teaching-plan>
+                <span className="v2-studio-stage-label">{t("studio.stageTwoTitle")}</span>
+                <div>
+                  <h3>{t("studio.teachingPlanTitle")}</h3>
+                  <p className="v2-hint-text">{t("studio.teachingPlanSub")}</p>
+                </div>
+                <div className="v2-studio-teaching-grid">
+                  {matchedLessons.map((rec) => {
+                    const topVideo = rec.rankedVideos[0];
+                    const topCreator = topVideo ? creatorById.get(topVideo.creatorId) : undefined;
+                    return (
+                      <article key={rec.lesson.id} className="v2-studio-teach-tile">
+                        <h4>{pick(rec.lesson.titleZh, rec.lesson.titleEn)}</h4>
+                        <p className="v2-studio-teach-reason">
+                          {pick(rec.featureMatchReasonsZh[0], rec.featureMatchReasonsEn[0])}
+                        </p>
+                        {topVideo ? (
+                          <a
+                            href={topVideo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="m2-inline-lesson-link"
+                          >
+                            {topCreator ? pick(topCreator.nameZh, topCreator.nameEn) : topVideo.creatorName} ·{" "}
+                            {pick(topVideo.titleZh, topVideo.titleEn)} ({topVideo.focusTimestamp})
+                          </a>
+                        ) : null}
+                        <a
+                          href={appHref(`/tutorials/${rec.lesson.id}`)}
+                          className="v2-btn-secondary"
+                        >
+                          {t("tutorials.lessonStartBtn")}
+                        </a>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })()}
+
           <section className="v2-routine-section">
+            <span className="v2-studio-stage-label">{t("studio.stageThreeTitle")}</span>
             <div className="v2-routine-header">
               <div>
                 <h3>
@@ -967,6 +1154,7 @@ export function LookStudioView({
                     <button
                       key={item.value}
                       type="button"
+                      data-checkin-issue={item.value}
                       className={`v2-pill-btn ${active ? "is-active" : ""}`}
                       onClick={() =>
                         onUpdateLook(activeLook.id, {
@@ -979,6 +1167,56 @@ export function LookStudioView({
                   );
                 })}
               </div>
+
+              {activeLook.practiceCheckIn
+                ? (() => {
+                    const rescue = getPracticeTroubleshooting({
+                      issue: activeLook.practiceCheckIn,
+                      styleDNA: { ...db.styleDNA, featureProfile },
+                      lessons: curriculumLessons,
+                    });
+                    const rv = rescue.rescueVideo;
+                    const rc = rv ? creatorById.get(rv.creatorId) : undefined;
+                    return (
+                      <div className="v2-checkin-rescue-card" data-checkin-rescue={rescue.issue}>
+                        <div>
+                          <span className="v2-studio-stage-label">{t("studio.rescueTitle")}</span>
+                          <h4>{pick(rescue.zoneTitleZh, rescue.zoneTitleEn)}</h4>
+                          <p className="v2-hint-text">{pick(rescue.rootCauseZh, rescue.rootCauseEn)}</p>
+                        </div>
+                        <ul className="v2-zone-findings-list">
+                          {(locale === "zh-CN" ? rescue.stepsZh : rescue.stepsEn).map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                        </ul>
+                        {rv ? (
+                          <div className="v2-checkin-rescue-video">
+                            <span>
+                              <strong>{rc ? pick(rc.nameZh, rc.nameEn) : rv.creatorName}</strong> ·{" "}
+                              {pick(rv.titleZh, rv.titleEn)} ({rv.focusTimestamp})
+                            </span>
+                            <div className="m2-pill-row">
+                              <a
+                                href={rv.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="m2-inline-lesson-link"
+                              >
+                                {pick("看救场演示", "Watch Rescue")}
+                              </a>
+                              <a
+                                href={appHref(`/tutorials/${rescue.lessonId}`)}
+                                className="v2-btn-secondary"
+                              >
+                                {t("studio.rescueOpenLesson")}
+                              </a>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })()
+                : null}
             </div>
 
             <div className="v2-feedback-block">

@@ -5,3 +5,4 @@ export * from "./look-engine";
 export * from "./analysis";
 export * from "./catalog";
 export * from "./user-settings";
+export * from "./teaching-engine";

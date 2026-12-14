@@ -1,6 +1,6 @@
 {
   "name": "veylumi",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -17,6 +17,9 @@
     "catalog:fetch": "node scripts/catalog/fetch.mjs",
     "catalog:build": "node scripts/catalog/build.mjs",
     "catalog:verify": "node scripts/catalog/verify.mjs",
+    "tutorials:fetch": "node scripts/tutorials/fetch-metadata.mjs",
+    "tutorials:build": "node scripts/tutorials/build.mjs",
+    "tutorials:verify": "node scripts/tutorials/verify.mjs",
     "tokens:generate": "npm --prefix packages/design-tokens run generate",
     "client-contract:generate": "npm --prefix packages/client-contract run generate",
     "recommendation-contract:generate": "npm --prefix packages/recommendation-contract run generate",

@@ -9,6 +9,7 @@ import { VeylumiLogo } from "./BrandLogo";
 
 export type PublicRouteKey =
   | "home"
+  | "tutorials"
   | "how-it-works"
   | "catalog"
   | "shade-lab"
@@ -42,11 +43,12 @@ export function SiteHeader({
 
   const navLinks: Array<{ key: PublicRouteKey; href: string; label: string }> = [
     { key: "home", href: appHref("/"), label: t("nav.home") },
+    { key: "tutorials", href: appHref("/tutorials"), label: t("nav.tutorials") },
+    { key: "looks", href: appHref("/looks/korean-soft"), label: t("nav.looks") },
     { key: "how-it-works", href: appHref("/how-it-works"), label: t("nav.howItWorks") },
     { key: "catalog", href: appHref("/catalog"), label: t("nav.catalogPublic") },
     { key: "shade-lab", href: appHref("/shade-lab"), label: t("nav.shadeLab") },
     { key: "dupes", href: appHref("/dupes"), label: t("nav.dupes") },
-    { key: "looks", href: appHref("/looks/korean-soft"), label: t("nav.looks") },
     { key: "privacy", href: appHref("/privacy"), label: t("nav.privacy") },
   ];
 

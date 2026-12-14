@@ -1,5 +1,6 @@
 import {
   generateCompleteLook,
+  normalizeFeatureProfile,
   type CatalogSku,
   type CatalogSpu,
   type LocaleCode,
@@ -304,6 +305,10 @@ export async function startPhotoAnalysis(params: {
     styleAnchor: params.styleAnchor,
     defaultTopColor: params.topColorId,
     budgetTier: params.budgetTier,
+    featureProfile: normalizeFeatureProfile({
+      ...current.styleDNA.featureProfile,
+      contrastLevel: canvasSample?.contrastLevel ?? current.styleDNA.featureProfile?.contrastLevel,
+    }),
   };
 
   const now = new Date();
@@ -334,6 +339,34 @@ export async function startPhotoAnalysis(params: {
   };
 
   const anchorSku = params.anchorSkuId ? products.find((s) => s.id === params.anchorSkuId) ?? null : null;
+  const mergedObservation =
+    aiObs || canvasSample
+      ? {
+          ...(aiObs ?? {}),
+          zoneAnalysis: canvasSample ?? aiObs?.zoneAnalysis,
+          skinObservation: aiObs?.skinObservation
+            ? {
+                ...aiObs.skinObservation,
+                areas: [
+                  ...(locale === "zh-CN"
+                    ? canvasSample?.zoneFindingsZh ?? []
+                    : canvasSample?.zoneFindingsEn ?? []),
+                  ...(aiObs.skinObservation.areas ?? []),
+                ],
+              }
+            : canvasSample
+              ? {
+                  summary: canvasSample.note,
+                  areas: locale === "zh-CN" ? canvasSample.zoneFindingsZh : canvasSample.zoneFindingsEn,
+                  caveat:
+                    locale === "zh-CN"
+                      ? "纯浏览器本地光线与肤色采样估算，无云端留存，非医疗皮肤诊断。"
+                      : "Browser-local optical estimation only; no server upload and not a medical skin diagnosis.",
+                }
+              : undefined,
+        }
+      : null;
+
   const lookbook = generateCompleteLook({
     id: `look_${Date.now()}`,
     userId: current.user.id,
@@ -354,7 +387,7 @@ export async function startPhotoAnalysis(params: {
     provider: finalJob.result?.provider ?? "local-ai",
     previewImageUrl: finalJob.result?.previewImageUrl ?? null,
     imageProvider: finalJob.result?.imageProvider ?? null,
-    photoObservation: aiObs ?? null,
+    photoObservation: mergedObservation,
     locale,
   });
 

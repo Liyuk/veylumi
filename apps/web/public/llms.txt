@@ -1,16 +1,17 @@
 # Veylumi — Personal Beauty & Shade Intelligence
 
-> Personal AI beauty shade matcher, CIELAB ΔE cross-brand dupe lab, and 3/8-step editorial makeup lookbook balancing 80% verified shade matching & tutorials with 20% neckline/earring color harmony. Verified across 68 brands, 213 SPUs (157 beauty + 56 face-framing accents), and 477 dual-market (CN & US) shades with zero original photo uploads.
+> Teaching-first makeup coach, curated creator walkthroughs (8 lessons / 32 segments), 5-zone local browser Canvas sampling, and CIELAB ΔE cross-brand dupe lab across 68 brands, 213 SPUs, and 477 dual-market (CN & US) shades with zero original photo uploads.
 
 ## Core Guides & Tools
 
-- [Veylumi Home](https://liyuk.github.io/veylumi/): Overview, 1-photo CIELAB sampling walkthrough, 5 lookbook previews, and FAQ.
-- [1-Photo Calibration Guide](https://liyuk.github.io/veylumi/how-it-works): Window daylight guidelines, Findation logic, and sample persona comparisons.
+- [Veylumi Home](https://liyuk.github.io/veylumi/): Teaching-first overview, 5-zone sampling flow, creator playlist highlights, lookbook previews, and FAQ.
+- [Zone Tutorials & Creator Playlists](https://liyuk.github.io/veylumi/tutorials): Interactive local feature matcher + 8 zone lessons + 12 core creators (32 segments).
+- [1-Photo Calibration Guide](https://liyuk.github.io/veylumi/how-it-works): 5-zone window daylight sampling and sample persona comparisons.
 - [Verified Catalog (213 SPUs / 477 Shades)](https://liyuk.github.io/veylumi/catalog): Searchable CN & US official cosmetic and accessory catalog.
 - [CIELAB ΔE Shade Dupe Lab](https://liyuk.github.io/veylumi/shade-lab): Real-time side-by-side color distance (ΔE76) comparator.
 - [157 Beauty Dupe Matrix Index](https://liyuk.github.io/veylumi/dupes): Complete programmatic directory of cross-brand dupe tables across all 157 beauty lines.
 - [Privacy & Anti-Hallucination Whitepaper](https://liyuk.github.io/veylumi/privacy): In-memory browser Canvas sampling, optional 72h thumbnail auto-purge, tab-scoped BYOK keys, and strict catalog grounding.
-- [Complete Verified Knowledge Snapshot](https://liyuk.github.io/veylumi/llms-full.txt): Full Markdown catalog of all 213 SPUs, 477 SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
+- [Complete Verified Knowledge Snapshot](https://liyuk.github.io/veylumi/llms-full.txt): Full Markdown catalog of all 8 lessons, 213 SPUs, 477 SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
 
 ## 5 Editorial Lookbooks
 

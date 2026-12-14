@@ -4,13 +4,17 @@ import { useMemo, useState } from "react";
 import { ArrowRightIcon, CameraIcon, CheckCircledIcon, LockClosedIcon, MagicWandIcon } from "@radix-ui/react-icons";
 import {
   evaluateSkuSuitability,
+  FEATURE_LABELS,
+  matchLocalTechniques,
+  normalizeFeatureProfile,
   STYLE_ANCHOR_META,
   type AccentCategoryId,
   type BeautyCategoryId,
   type CatalogSku,
+  type EyeType,
   type StyleAnchor,
 } from "../../../../../packages/domain";
-import { healthReport, products } from "../../catalog-data";
+import { creatorRoster, curriculumLessons, curriculumStats, healthReport, products } from "../../catalog-data";
 import { useI18n } from "../../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../../lib/assets";
 import type { LocalDb } from "../../local-db";
@@ -55,7 +59,26 @@ export function LandingHomeView({
   const dna = db.styleDNA;
 
   const [activeGuideStep, setActiveGuideStep] = useState<1 | 2 | 3>(1);
+  const [heroEyeType, setHeroEyeType] = useState<EyeType>(
+    normalizeFeatureProfile(dna.featureProfile).eyeType,
+  );
   const [showcaseCat, setShowcaseCat] = useState<BeautyCategoryId | AccentCategoryId>("blush");
+
+  const homeMatchedLessons = useMemo(
+    () =>
+      matchLocalTechniques({
+        styleDNA: {
+          ...dna,
+          featureProfile: {
+            ...normalizeFeatureProfile(dna.featureProfile),
+            eyeType: heroEyeType,
+          },
+        },
+        lessons: curriculumLessons,
+        limit: 4,
+      }),
+    [dna, heroEyeType],
+  );
 
   const featuredSpus = useMemo(() => {
     const pool = products
@@ -97,7 +120,7 @@ export function LandingHomeView({
               <CameraIcon />
               <span>{t("landing.ctaUpload")}</span>
             </a>
-            <a href={appHref("/how-it-works")} className="v2-btn-secondary">
+            <a href={appHref("/tutorials")} className="v2-btn-secondary">
               <span>{t("landing.ctaGuide")}</span>
               <ArrowRightIcon />
             </a>
@@ -187,6 +210,74 @@ export function LandingHomeView({
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Section 2.5: Teaching-First Tutorials & Creator Collections Highlight */}
+      <section className="m2-section m2-home-tutorials-card" data-home-tutorials>
+        <div className="m2-section-head">
+          <div>
+            <span className="v2-eyebrow">{t("tutorials.eyebrow")}</span>
+            <h2>{t("tutorials.title")}</h2>
+            <p>
+              {pick(
+                `先把手法练稳，再去对比产品：覆盖 ${curriculumStats.totalLessons} 节分区课、${curriculumStats.totalCreators} 位创作者（毛戈平、程十安、Jung Saem Mool 等）${curriculumStats.totalVideos} 条视频精华。`,
+                `Practice technique before shopping: ${curriculumStats.totalLessons} structured lessons paired with ${curriculumStats.totalVideos} video breakdowns across ${curriculumStats.totalCreators} core creators.`,
+              )}
+            </p>
+          </div>
+          <a href={appHref("/tutorials")} className="v2-btn-primary">
+            <span>{t("guide.openTutorialsBtn")}</span>
+            <ArrowRightIcon />
+          </a>
+        </div>
+
+        <div className="m2-pill-row" role="group" aria-label={t("features.eyeLabel")} style={{ marginBottom: 16 }}>
+          <strong style={{ fontSize: 13 }}>{t("features.eyeLabel")}:</strong>
+          {(Object.keys(FEATURE_LABELS.eyeType) as EyeType[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              data-home-eye={key}
+              className={`v2-filter-pill ${heroEyeType === key ? "is-active" : ""}`}
+              onClick={() => setHeroEyeType(key)}
+            >
+              {pick(FEATURE_LABELS.eyeType[key].zh, FEATURE_LABELS.eyeType[key].en)}
+            </button>
+          ))}
+        </div>
+
+        <div className="m2-tutorials-grid">
+          {homeMatchedLessons.map((rec) => {
+            const topVid = rec.rankedVideos[0];
+            const cr = creatorRoster.find((c) => c.id === topVid?.creatorId);
+            return (
+              <article key={rec.lesson.id} className="m2-tut-lesson-card">
+                <div className="m2-tut-lesson-top">
+                  <span className="m2-tut-order v2-num">
+                    LESSON 0{rec.lesson.order} · {rec.lesson.zone.toUpperCase()}
+                  </span>
+                  <span className="v2-tag-chip v2-num">
+                    {t("tutorials.lessonMinutes", { minutes: rec.lesson.durationMinutes })}
+                  </span>
+                </div>
+                <h3>
+                  <a href={appHref(`/tutorials/${rec.lesson.id}`)}>
+                    {pick(rec.lesson.titleZh, rec.lesson.titleEn)}
+                  </a>
+                </h3>
+                <div className="m2-tut-match-reason">
+                  {pick(rec.featureMatchReasonsZh[0], rec.featureMatchReasonsEn[0])}
+                </div>
+                {topVid ? (
+                  <p className="m2-tut-summary">
+                    <strong>{cr ? pick(cr.nameZh, cr.nameEn) : topVid.creatorName}:</strong>{" "}
+                    {pick(topVid.titleZh, topVid.titleEn)} ({topVid.focusTimestamp})
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
         </div>
       </section>
 

@@ -28,8 +28,9 @@ async function renderRouteHtml(routePath) {
 }
 
 test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", async () => {
-  const [catalogRaw, robotsTxt, sitemapXml, llmsTxt, llmsFullTxt] = await Promise.all([
+  const [catalogRaw, curriculumRaw, robotsTxt, sitemapXml, llmsTxt, llmsFullTxt] = await Promise.all([
     readFile(path.resolve("packages/catalog/catalog.json"), "utf8"),
+    readFile(path.resolve("packages/catalog/tutorials-curriculum.json"), "utf8"),
     readFile(path.resolve("apps/web/public/robots.txt"), "utf8"),
     readFile(path.resolve("apps/web/public/sitemap.xml"), "utf8"),
     readFile(path.resolve("apps/web/public/llms.txt"), "utf8"),
@@ -37,6 +38,7 @@ test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", as
   ]);
 
   const catalog = JSON.parse(catalogRaw);
+  const curriculum = JSON.parse(curriculumRaw);
   const beautySpus = catalog.spus.filter((spu) => spu.domain === "beauty");
 
   // robots.txt checks
@@ -49,11 +51,14 @@ test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", as
   assert.match(robotsTxt, /User-agent:\s*PerplexityBot/i);
   assert.match(robotsTxt, /Sitemap:\s*https:\/\/liyuk\.github\.io\/veylumi\/sitemap\.xml/);
 
-  // sitemap.xml checks (dynamic public URL count: 6 static + 5 looks + all SPUs + beauty dupes, zero private URLs)
+  // sitemap.xml checks (dynamic public URL count: 7 static + 5 looks + 8 tutorials + all SPUs + beauty dupes, zero private URLs)
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  const expectedSitemapCount = 6 + 5 + catalog.spus.length + beautySpus.length;
+  const expectedSitemapCount =
+    7 + 5 + curriculum.lessons.length + catalog.spus.length + beautySpus.length;
   assert.equal(locs.length, expectedSitemapCount, `Expected ${expectedSitemapCount} public URLs in sitemap.xml, got ${locs.length}`);
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/"));
+  assert.ok(locs.includes("https://liyuk.github.io/veylumi/tutorials"));
+  assert.ok(locs.includes("https://liyuk.github.io/veylumi/tutorials/eye-shaping"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot"));
@@ -65,7 +70,9 @@ test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", as
 
   // llms.txt & llms-full.txt checks
   assert.match(llmsTxt, /llms-full\.txt/);
+  assert.match(llmsTxt, /https:\/\/liyuk\.github\.io\/veylumi\/tutorials/);
   assert.match(llmsTxt, /https:\/\/liyuk\.github\.io\/veylumi\/dupes/);
+  assert.ok(llmsFullTxt.includes("/tutorials/eye-shaping"), "llms-full.txt missing tutorial URL");
   for (const spu of beautySpus) {
     assert.ok(llmsFullTxt.includes(`/dupes/${spu.spuId}`), `llms-full.txt missing dupe URL for ${spu.spuId}`);
   }
@@ -91,7 +98,7 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   }
 
   // 2. Public L2 routes have distinct canonical & titles + schemas
-  for (const route of ["/how-it-works", "/catalog", "/shade-lab", "/dupes", "/privacy"]) {
+  for (const route of ["/tutorials", "/how-it-works", "/catalog", "/shade-lab", "/dupes", "/privacy"]) {
     const html = await renderRouteHtml(route);
     assert.match(
       html,
@@ -131,6 +138,22 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   const lookSchemas = parseJsonLdScripts(lookHtml);
   assert.ok(lookSchemas.some((s) => s["@type"] === "HowTo"), "Missing HowTo schema");
   assert.ok(lookSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on look page");
+
+  // 4b. L2/L3 Teaching Curriculum /tutorials & /tutorials/eye-shaping
+  const tutHubHtml = await renderRouteHtml("/tutorials");
+  assert.match(tutHubHtml, /data-tutorials-hub/);
+  assert.match(tutHubHtml, /data-aeo-faq/);
+  const tutHubSchemas = parseJsonLdScripts(tutHubHtml);
+  assert.ok(tutHubSchemas.some((s) => s["@type"] === "ItemList"), "Missing ItemList schema on /tutorials");
+  assert.ok(tutHubSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on /tutorials");
+
+  const lessonHtml = await renderRouteHtml("/tutorials/eye-shaping");
+  assert.match(lessonHtml, /data-tutorial-lesson="eye-shaping"/);
+  assert.match(lessonHtml, /data-aeo-faq/);
+  const lessonSchemas = parseJsonLdScripts(lessonHtml);
+  assert.ok(lessonSchemas.some((s) => s["@type"] === "HowTo"), "Missing HowTo schema on lesson page");
+  assert.ok(lessonSchemas.some((s) => s["@type"] === "BreadcrumbList"), "Missing BreadcrumbList on lesson page");
+  assert.ok(lessonSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on lesson page");
 
   // 5. Programmatic Dupe Detail Pages (existing & newly added v2.3.0 / v2.4.0 SPUs)
   const dupeHtml = await renderRouteHtml("/dupes/spu-fwee-pudding-pot");

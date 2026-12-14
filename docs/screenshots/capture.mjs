@@ -134,6 +134,17 @@ try {
   await page.goto(`${BASE}looks/korean-soft`, { waitUntil: "networkidle" });
   await snap("v2-06-look-korean.png");
 
+  // 6b. L2 Tutorials Hub & Feature Matcher
+  await page.goto(`${BASE}tutorials`, { waitUntil: "networkidle" });
+  await page.locator("[data-feature-matcher]").waitFor({ state: "visible" });
+  await page.locator('[data-feature-opt="eye:hooded"]').click();
+  await snap("v2-12-tutorials-hub.png");
+
+  // 6c. L3 Tutorial Lesson Breakdown
+  await page.goto(`${BASE}tutorials/eye-shaping`, { waitUntil: "networkidle" });
+  await page.locator('[data-tutorial-lesson="eye-shaping"]').waitFor({ state: "visible" });
+  await snap("v2-13-tutorial-lesson.png");
+
   // 11. Programmatic Dupe Detail Page (AEO Summary + Table)
   await page.goto(`${BASE}dupes/spu-fwee-pudding-pot`, { waitUntil: "networkidle" });
   await page.locator("[data-aeo-summary]").waitFor({ state: "visible" });
@@ -148,10 +159,17 @@ try {
   await page.locator("[data-drape-strip]").waitFor({ state: "visible" });
   await snap("v2-07-workspace.png");
 
-  // 8. Look Studio with generated 8-step plan
+  // 8. Look Studio with 5-Zone Photo Upload, Teaching Plan & Vanity-First Products
   await page.locator('[data-nav-tab="studio"]').click();
+  await page.getByRole("tab", { name: /上传正面自然光照/ }).click();
+  await page.locator('input[type="file"]').setInputFiles(
+    path.resolve("apps/web/public/demo/face-warm.jpeg"),
+  );
   await page.locator("[data-studio-generate]").click();
   await page.locator("[data-active-look]").waitFor({ state: "visible" });
+  await page.locator("[data-zone-analysis-card]").waitFor({ state: "visible" });
+  await page.locator("[data-zone-analysis-card]").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2700);
   await snap("v2-08-studio.png");
 
   // 9. Mobile L1 Homepage (390x844)

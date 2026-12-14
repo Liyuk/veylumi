@@ -1,6 +1,7 @@
 import {
   evaluateSkuSuitability,
   generateCompleteLook,
+  normalizeFeatureProfile,
   type CatalogSku,
   type LocaleCode,
   type LookbookRecord,
@@ -216,6 +217,10 @@ export async function startStaticPhotoAnalysis(params: {
     styleAnchor: params.styleAnchor,
     defaultTopColor: params.topColorId,
     budgetTier: params.budgetTier,
+    featureProfile: normalizeFeatureProfile({
+      ...current.styleDNA.featureProfile,
+      contrastLevel: estimate?.contrastLevel ?? current.styleDNA.featureProfile?.contrastLevel,
+    }),
   };
 
   const now = new Date();
@@ -257,15 +262,22 @@ export async function startStaticPhotoAnalysis(params: {
         faceShape: detectedFaceShape,
         confidence: estimate.lightingQuality === "good" ? 89 : 79,
         caveats: [estimate.note],
+        zoneAnalysis: estimate,
         skinObservation: {
           summary:
             locale === "zh-CN"
-              ? `本地浏览器 CIELAB 采样均值 ${estimate.sampledHex}，判断底调偏向 ${detectedUndertone}（深度 ${detectedDepth}/6）。`
-              : `Browser CIELAB central cheek sample ${estimate.sampledHex} indicates ${detectedUndertone} undertone (depth ${detectedDepth}/6).`,
+              ? `本地浏览器 5 区 CIELAB 采样均值 ${estimate.sampledHex}，判断底调偏向 ${detectedUndertone}（深度 ${detectedDepth}/6）。`
+              : `Browser 5-zone CIELAB sample ${estimate.sampledHex} indicates ${detectedUndertone} undertone (depth ${detectedDepth}/6).`,
           areas:
             locale === "zh-CN"
-              ? ["原始图片仅在浏览器内存 Canvas 采样", "分析完成后原文件流已被丢弃"]
-              : ["Sampled strictly inside local browser memory canvas", "Original image stream discarded immediately after sampling"],
+              ? [
+                  ...estimate.zoneFindingsZh,
+                  "原始图片仅在浏览器内存 Canvas 采样后立即丢弃",
+                ]
+              : [
+                  ...estimate.zoneFindingsEn,
+                  "Original image stream discarded immediately after local browser sampling",
+                ],
           caveat:
             locale === "zh-CN"
               ? "纯浏览器本地光线与肤色采样估算，无云端留存，非医疗皮肤诊断。"

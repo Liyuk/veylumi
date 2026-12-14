@@ -6,6 +6,7 @@ import {
   STYLE_ANCHOR_META,
   type CatalogSku,
   type CatalogSpu,
+  type CurriculumLesson,
   type LocaleCode,
   type LookbookRecord,
   type MarketCode,
@@ -14,7 +15,17 @@ import {
   type StyleDNA,
   type TopNecklineColorId,
 } from "../../../../packages/domain";
-import { healthReport, products, skusBySpuId, spuById, spus } from "../catalog-data";
+import {
+  creatorRoster,
+  creatorVideos,
+  curriculumLessons,
+  healthReport,
+  lessonById,
+  products,
+  skusBySpuId,
+  spuById,
+  spus,
+} from "../catalog-data";
 import { BRAND_VISUALS } from "./assets";
 
 export const SITE_URL = (process.env.VEYLUMI_SITE_URL ?? "https://liyuk.github.io/veylumi").replace(/\/+$/, "");
@@ -858,3 +869,137 @@ export function buildDupePageBundle(
     ],
   };
 }
+
+export function buildTutorialsHubSeoBundle() {
+  const url = canonicalUrl("/tutorials");
+  const title = "分区化妆教程与核心博主视频合辑（8 节结构课 × 12 位创作者）";
+  const description = `覆盖底妆、遮瑕、眉型、眼部消肿、腮红修容与唇妆的 ${curriculumLessons.length} 节结构化化妆课，聚合毛戈平、程十安、Jung Saem Mool、PONY 等 ${creatorRoster.length} 位核心博主 ${creatorVideos.length} 条精华视频，按眼型与脸型先学手法再选化妆品。`;
+
+  const faqs: FaqItem[] = [
+    {
+      questionZh: "为什么要把化妆教程与局部特征匹配放在商品推荐前面？",
+      answerZh:
+        "新手画脏、卡粉或显黄，80% 来自落笔位置与取粉量，而非单一产品不够贵。先按你的眼型（内双/肿眼泡/单眼皮）、中庭比例与浓淡颜排序课程和博主演示，练会动作后再复用化妆包已有单品，能避免大量盲买试错。",
+      questionEn: "Why does Veylumi place technique lessons and local feature matching ahead of shopping?",
+      answerEn:
+        "Most cakey bases or muddy eyeshadow come from placement and amount rather than missing another palette. Veylumi ranks lessons and creator clips for your lid shape, facial proportions, and contrast level first, then lets your existing Vanity cover the tools.",
+    },
+    {
+      questionZh: "视频合辑覆盖哪些平台和博主类型？",
+      answerZh: `当前收录 B站、小红书与 YouTube 共 ${creatorRoster.length} 位专注干货教学的美妆大师与化妆师（含毛戈平、程十安、唐毅、春楠、Jung Saem Mool、PONY、Dear Peachie 等），拆解到关键分钟数和救场结论。`,
+      questionEn: "Which creators and platforms are organized in the video collection?",
+      answerEn: `The library organizes ${creatorVideos.length} practical segments across ${creatorRoster.length} technique-first educators on Bilibili, Xiaohongshu, and YouTube—including Mao Geping, Cheng Shi'an, Jung Saem Mool, PONY, and Dear Peachie—with direct timestamps and rescue takeaways.`,
+    },
+  ];
+
+  const listSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#lesson-list`,
+    name: "Veylumi 8-Lesson Zone Makeup Curriculum",
+    numberOfItems: curriculumLessons.length,
+    itemListElement: curriculumLessons.map((lesson, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: `${lesson.titleZh} (${lesson.titleEn})`,
+      url: canonicalUrl(`/tutorials/${lesson.id}`),
+    })),
+  };
+
+  return {
+    title,
+    description,
+    keywords: [
+      "新手化妆教程",
+      "内双肿眼泡眼妆教学",
+      "底妆卡粉救场",
+      "毛戈平化妆教程合辑",
+      "程十安新手化妆",
+      "Jung Saem Mool",
+      "Veylumi Tutorials",
+    ],
+    image: BRAND_VISUALS.guideOnePhoto,
+    faqs,
+    schemas: [
+      ...buildCollectionPageJsonLd({
+        path: "/tutorials",
+        name: title,
+        description,
+        breadcrumbs: [
+          { name: "首页", path: "/" },
+          { name: "化妆教程", path: "/tutorials" },
+        ],
+      }),
+      listSchema,
+      buildFaqJsonLd(faqs, "zh-CN"),
+    ],
+  };
+}
+
+export function buildTutorialLessonSeoBundle(lessonId: string): {
+  lesson: CurriculumLesson;
+  title: string;
+  description: string;
+  keywords: string[];
+  image: string;
+  faqs: FaqItem[];
+  schemas: Array<Record<string, unknown>>;
+} | null {
+  const lesson = lessonById.get(lessonId);
+  if (!lesson) return null;
+
+  const url = canonicalUrl(`/tutorials/${lesson.id}`);
+  const title = `${lesson.titleZh} · 动作拆解与局部适配教程`;
+  const description = `${lesson.summaryZh} 收录 ${lesson.steps.length} 步手法用量、${lesson.commonMistakes.length} 条翻车救场与 ${lesson.creatorVideos.length} 位核心博主实战视频。`;
+
+  const faqs: FaqItem[] = lesson.commonMistakes.map((mistake) => ({
+    questionZh: `出现「${mistake.symptomZh}」怎么办？`,
+    answerZh: `${mistake.whyZh} 救场方法：${mistake.rescueFixZh}`,
+    questionEn: `How to fix: ${mistake.symptomEn}?`,
+    answerEn: `${mistake.whyEn} Rescue move: ${mistake.rescueFixEn}`,
+  }));
+
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: `${lesson.titleZh} (${lesson.titleEn})`,
+    description: lesson.summaryEn,
+    totalTime: `PT${lesson.durationMinutes}M`,
+    tool: lesson.toolsEn.map((name) => ({
+      "@type": "HowToTool",
+      name,
+    })),
+    step: lesson.steps.map((step, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: `${step.titleZh} (${step.titleEn})`,
+      text: `${step.techniqueEn} Amount: ${step.amountEn}`,
+      url: `${url}#step-${idx + 1}`,
+    })),
+  };
+
+  return {
+    lesson,
+    title,
+    description,
+    keywords: [
+      lesson.titleZh,
+      lesson.titleEn,
+      `${lesson.zone} makeup tutorial`,
+      ...lesson.creatorVideos.map((v) => v.creatorName),
+    ],
+    image: BRAND_VISUALS.guideOnePhoto,
+    faqs,
+    schemas: [
+      howToSchema,
+      buildBreadcrumbJsonLd([
+        { name: "首页", path: "/" },
+        { name: "化妆教程", path: "/tutorials" },
+        { name: lesson.titleZh, path: `/tutorials/${lesson.id}` },
+      ]),
+      buildFaqJsonLd(faqs, "zh-CN"),
+    ],
+  };
+}
+

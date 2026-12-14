@@ -1,6 +1,15 @@
 import catalog from "../../../packages/catalog/catalog.json";
 import healthReportJson from "../../../packages/catalog/health-report.json";
-import type { CatalogSku, CatalogSpu, TutorialLink } from "../../../packages/domain";
+import tutorialsCurriculumJson from "../../../packages/catalog/tutorials-curriculum.json";
+import type {
+  CatalogSku,
+  CatalogSpu,
+  CurriculumCreator,
+  CurriculumLesson,
+  CurriculumStats,
+  CurriculumVideo,
+  TutorialLink,
+} from "../../../packages/domain";
 
 export type CatalogHealthReport = typeof healthReportJson;
 
@@ -19,6 +28,21 @@ export const spus = catalog.spus as CatalogSpu[];
 export const products = catalog.products as CatalogSku[];
 export const tutorials = catalog.tutorials as TutorialLink[];
 export const healthReport = healthReportJson as CatalogHealthReport;
+export const tutorialsCurriculum = tutorialsCurriculumJson as {
+  schemaVersion: number;
+  updatedAt: string;
+  stats: CurriculumStats;
+  creators: CurriculumCreator[];
+  lessons: CurriculumLesson[];
+  videos: CurriculumVideo[];
+};
+export const curriculumLessons = tutorialsCurriculum.lessons;
+export const creatorRoster = tutorialsCurriculum.creators;
+export const creatorVideos = tutorialsCurriculum.videos;
+export const curriculumStats = tutorialsCurriculum.stats;
+export const lessonById = new Map<string, CurriculumLesson>(
+  curriculumLessons.map((lesson) => [lesson.id, lesson]),
+);
 
 export const skuById = new Map<number, CatalogSku>(products.map((sku) => [sku.id, sku]));
 export const spuById = new Map<string, CatalogSpu>(spus.map((spu) => [spu.spuId, spu]));

@@ -40,6 +40,15 @@ export function buildDirectionPreviewSvg(look: LookbookRecord, locale: LocaleCod
     )
     .join("");
 
+  const contrastLabel = escapeXml(
+    locale === "zh-CN"
+      ? `脸部轮廓：${look.observation.faceShape} · 局部落笔与留白区示意图`
+      : `Zones: ${look.observation.faceShape} · Eye / Cheek / Lip Placement`,
+  );
+  const eyeCallout = locale === "zh-CN" ? "眼部消肿落点" : "Eye Taper";
+  const cheekCallout = locale === "zh-CN" ? "面中腮红区" : "Cheek Flush";
+  const lipCallout = locale === "zh-CN" ? "唇心晕染" : "Lip Blend";
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="${title}">
   <defs>
     <linearGradient id="bgLook" x1="0" y1="0" x2="1" y2="1">
@@ -60,10 +69,17 @@ export function buildDirectionPreviewSvg(look: LookbookRecord, locale: LocaleCod
   <path d="M140 186c11 8 22 8 33 0M195 186c11 8 22 8 33 0" fill="none" stroke="${escapeXml(palette[1] ?? "#8c5749")}" stroke-width="4" stroke-linecap="round"/>
   <path d="M152 246c15 11 33 11 48 0" fill="none" stroke="${escapeXml(palette[1] ?? "#a85f5e")}" stroke-width="6.5" stroke-linecap="round"/>
   <path d="M110 356c16-32 38-46 66-46s50 14 66 46H110Z" fill="${escapeXml(topHex)}" opacity=".88"/>
+  <line x1="234" y1="184" x2="294" y2="168" stroke="#b7654d" stroke-dasharray="3,3" stroke-width="1.2"/>
+  <text x="296" y="164" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="#7d4739">${eyeCallout}</text>
+  <line x1="226" y1="212" x2="294" y2="212" stroke="#b7654d" stroke-dasharray="3,3" stroke-width="1.2"/>
+  <text x="296" y="208" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="#7d4739">${cheekCallout}</text>
+  <line x1="202" y1="248" x2="294" y2="248" stroke="#b7654d" stroke-dasharray="3,3" stroke-width="1.2"/>
+  <text x="296" y="244" font-family="Arial,sans-serif" font-size="10" font-weight="600" fill="#7d4739">${lipCallout}</text>
   <text x="336" y="76" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#b7654d">LOOK DIRECTION GUIDE</text>
   <text x="336" y="114" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#24211f">${title.slice(0, 26)}</text>
   <text x="336" y="148" font-family="Arial,sans-serif" font-size="14" fill="#746d68">${season.slice(0, 32)}</text>
   <text x="336" y="182" font-family="Arial,sans-serif" font-size="13" fill="#806f67">${subtitle.slice(0, 34)}</text>
+  <text x="336" y="206" font-family="Arial,sans-serif" font-size="11" fill="#5e6576">${contrastLabel.slice(0, 44)}</text>
   <line x1="336" y1="220" x2="584" y2="220" stroke="#e7e0da"/>
   <text x="336" y="256" font-family="Arial,sans-serif" font-size="11" font-weight="600" fill="#806f67">${locale === "zh-CN" ? "妆容与领口和谐色板" : "HARMONY PALETTE"}</text>
   ${dots}

@@ -184,11 +184,12 @@ function buildRobotsTxt() {
   ].join("\n");
 }
 
-function buildSitemapXml({ spus, lastmod }) {
+function buildSitemapXml({ spus, lessons, lastmod }) {
   const beautySpus = spus.filter((spu) => spu.domain === "beauty");
 
   const entries = [
     { path: "/", priority: "1.0", changefreq: "weekly" },
+    { path: "/tutorials", priority: "0.95", changefreq: "weekly" },
     { path: "/how-it-works", priority: "0.9", changefreq: "monthly" },
     { path: "/catalog", priority: "0.9", changefreq: "weekly" },
     { path: "/shade-lab", priority: "0.9", changefreq: "weekly" },
@@ -196,6 +197,11 @@ function buildSitemapXml({ spus, lastmod }) {
     { path: "/privacy", priority: "0.7", changefreq: "monthly" },
     ...STYLE_LOOKS.map((look) => ({
       path: `/looks/${look.id}`,
+      priority: "0.85",
+      changefreq: "monthly",
+    })),
+    ...lessons.map((lesson) => ({
+      path: `/tutorials/${lesson.id}`,
       priority: "0.85",
       changefreq: "monthly",
     })),
@@ -229,7 +235,7 @@ ${urlNodes}
 `;
 }
 
-function buildLlmsTxt({ catalog, healthReport }) {
+function buildLlmsTxt({ catalog, curriculum, healthReport }) {
   const beautySpus = catalog.spus.filter((spu) => spu.domain === "beauty");
   const featuredIds = [
     "spu-fwee-pudding-pot",
@@ -249,17 +255,18 @@ function buildLlmsTxt({ catalog, healthReport }) {
 
   return `# Veylumi — Personal Beauty & Shade Intelligence
 
-> Personal AI beauty shade matcher, CIELAB ΔE cross-brand dupe lab, and 3/8-step editorial makeup lookbook balancing 80% verified shade matching & tutorials with 20% neckline/earring color harmony. Verified across ${healthReport.totalBrands} brands, ${healthReport.totalSpus} SPUs (${beautySpus.length} beauty + ${healthReport.totalSpus - beautySpus.length} face-framing accents), and ${healthReport.totalSkus} dual-market (CN & US) shades with zero original photo uploads.
+> Teaching-first makeup coach, curated creator walkthroughs (${curriculum.lessons.length} lessons / ${curriculum.videos.length} segments), 5-zone local browser Canvas sampling, and CIELAB ΔE cross-brand dupe lab across ${healthReport.totalBrands} brands, ${healthReport.totalSpus} SPUs, and ${healthReport.totalSkus} dual-market (CN & US) shades with zero original photo uploads.
 
 ## Core Guides & Tools
 
-- [Veylumi Home](${canonicalUrl("/")}): Overview, 1-photo CIELAB sampling walkthrough, 5 lookbook previews, and FAQ.
-- [1-Photo Calibration Guide](${canonicalUrl("/how-it-works")}): Window daylight guidelines, Findation logic, and sample persona comparisons.
+- [Veylumi Home](${canonicalUrl("/")}): Teaching-first overview, 5-zone sampling flow, creator playlist highlights, lookbook previews, and FAQ.
+- [Zone Tutorials & Creator Playlists](${canonicalUrl("/tutorials")}): Interactive local feature matcher + ${curriculum.lessons.length} zone lessons + ${curriculum.creators.length} core creators (${curriculum.videos.length} segments).
+- [1-Photo Calibration Guide](${canonicalUrl("/how-it-works")}): 5-zone window daylight sampling and sample persona comparisons.
 - [Verified Catalog (${healthReport.totalSpus} SPUs / ${healthReport.totalSkus} Shades)](${canonicalUrl("/catalog")}): Searchable CN & US official cosmetic and accessory catalog.
 - [CIELAB ΔE Shade Dupe Lab](${canonicalUrl("/shade-lab")}): Real-time side-by-side color distance (ΔE76) comparator.
 - [${beautySpus.length} Beauty Dupe Matrix Index](${canonicalUrl("/dupes")}): Complete programmatic directory of cross-brand dupe tables across all ${beautySpus.length} beauty lines.
 - [Privacy & Anti-Hallucination Whitepaper](${canonicalUrl("/privacy")}): In-memory browser Canvas sampling, optional 72h thumbnail auto-purge, tab-scoped BYOK keys, and strict catalog grounding.
-- [Complete Verified Knowledge Snapshot](${canonicalUrl("/llms-full.txt")}): Full Markdown catalog of all ${healthReport.totalSpus} SPUs, ${healthReport.totalSkus} SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
+- [Complete Verified Knowledge Snapshot](${canonicalUrl("/llms-full.txt")}): Full Markdown catalog of all ${curriculum.lessons.length} lessons, ${healthReport.totalSpus} SPUs, ${healthReport.totalSkus} SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
 
 ## 5 Editorial Lookbooks
 
@@ -276,7 +283,7 @@ ${featuredSpus
 `;
 }
 
-function buildLlmsFullTxt({ catalog, healthReport }) {
+function buildLlmsFullTxt({ catalog, curriculum, healthReport }) {
   const beautySpus = catalog.spus.filter((spu) => spu.domain === "beauty");
   const skusBySpu = new Map();
   for (const sku of catalog.products) {
@@ -286,21 +293,28 @@ function buildLlmsFullTxt({ catalog, healthReport }) {
   }
 
   const lines = [
-    "# Veylumi — Complete Verified Product & Shade Dupe Knowledge Base",
+    "# Veylumi — Complete Verified Teaching, Technique & Shade Knowledge Base",
     "",
     `- Canonical Site URL: ${canonicalUrl("/")}`,
     `- Catalog Schema Version: ${catalog.schemaVersion}`,
     `- Catalog Snapshot Verified At: ${healthReport.generatedAt}`,
+    `- Curriculum: ${curriculum.lessons.length} structured zone lessons | ${curriculum.creators.length} core creators | ${curriculum.videos.length} curated video segments`,
     `- Totals: ${healthReport.totalBrands} brands | ${healthReport.totalSpus} SPUs (${beautySpus.length} beauty + ${healthReport.totalSpus - beautySpus.length} accent) | ${healthReport.totalSkus} SKUs | ${healthReport.totalTutorials} tutorials`,
     `- CN Official Stock Coverage: ${healthReport.coverage.cnLocalOfficial}/${healthReport.totalSkus} local-official SKUs`,
     `- US Official Stock Coverage: ${healthReport.coverage.usLocalOfficial}/${healthReport.totalSkus} local-official SKUs`,
     "",
     "## Methodology & Privacy Architecture",
     "",
-    "1. **80% Beauty + 20% Face-Framing**: Makeup slots (primer, concealer, base, powder, contour, brow, eye, blush, lip) follow undertone and skin-finish compatibility, paired cleanly with metal tone and collar neckline suggestions.",
-    "2. **Zero-Storage 1-Photo Sampling**: Original photos stay inside browser Canvas memory and are discarded after extracting lightness and L* a* b* tone cues.",
-    "3. **CIELAB ΔE76 Dupe Math**: Every beauty SKU encodes (L*, a*, b*). ΔE76 < 5 indicates a close perceptual dupe on skin; ΔE76 5-10 indicates a wearable tonal alternative.",
+    "1. **Teaching-First Flow**: Structured zone lessons (8 modules across base, concealer, brow, eye, cheek, lip) + 12 core beauty creators come before product recommendations.",
+    "2. **5-Zone Local Sampling + Feature Matching**: Browser Canvas samples forehead, cheeks, under-eye, jawline, and lip zones without storing originals, pairing L*/a* insights with eye shape, facial proportion, and contrast level.",
+    "3. **CIELAB ΔE76 Dupe Math & Vanity Reuse**: Every beauty SKU encodes (L*, a*, b*). ΔE76 < 5 indicates a close perceptual dupe on skin; owned Vanity SKUs always sort ahead of new purchases.",
     "4. **Strict Anti-Hallucination Grounding**: Zero invented SKUs or unverified prices.",
+    "",
+    `## ${curriculum.lessons.length} Zone Tutorials & Creator Playlists`,
+    "",
+    ...curriculum.lessons.map(
+      (lesson) => `- **${lesson.titleZh} (${lesson.titleEn})** — ${canonicalUrl(`/tutorials/${lesson.id}`)}: ${lesson.summaryEn} (${lesson.steps.length} steps, ${lesson.creatorVideos.length} creator clips)`,
+    ),
     "",
     "## 5 Lookbooks",
     "",
@@ -350,23 +364,30 @@ function buildLlmsFullTxt({ catalog, healthReport }) {
 async function main() {
   const catalogPath = path.resolve("packages/catalog/catalog.json");
   const reportPath = path.resolve("packages/catalog/health-report.json");
+  const curriculumPath = path.resolve("packages/catalog/tutorials-curriculum.json");
   const publicDir = path.resolve("apps/web/public");
 
-  const [catalogRaw, reportRaw] = await Promise.all([
+  const [catalogRaw, reportRaw, curriculumRaw] = await Promise.all([
     readFile(catalogPath, "utf8"),
     readFile(reportPath, "utf8"),
+    readFile(curriculumPath, "utf8"),
   ]);
 
   const catalog = JSON.parse(catalogRaw);
   const healthReport = JSON.parse(reportRaw);
+  const curriculum = JSON.parse(curriculumRaw);
   const lastmod = String(healthReport.generatedAt ?? new Date().toISOString()).slice(0, 10);
 
   await mkdir(publicDir, { recursive: true });
 
   const robotsTxt = buildRobotsTxt();
-  const sitemapXml = buildSitemapXml({ spus: catalog.spus, lastmod });
-  const llmsTxt = buildLlmsTxt({ catalog, healthReport });
-  const llmsFullTxt = buildLlmsFullTxt({ catalog, healthReport });
+  const sitemapXml = buildSitemapXml({
+    spus: catalog.spus,
+    lessons: curriculum.lessons ?? [],
+    lastmod,
+  });
+  const llmsTxt = buildLlmsTxt({ catalog, curriculum, healthReport });
+  const llmsFullTxt = buildLlmsFullTxt({ catalog, curriculum, healthReport });
 
   await Promise.all([
     writeFile(path.join(publicDir, "robots.txt"), robotsTxt, "utf8"),
@@ -377,7 +398,7 @@ async function main() {
 
   const urlCount = (sitemapXml.match(/<url>/g) ?? []).length;
   console.log(
-    `[seo:generate] wrote robots.txt, sitemap.xml (${urlCount} URLs, lastmod ${lastmod}), llms.txt, llms-full.txt (${catalog.products.length} SKUs)`,
+    `[seo:generate] wrote robots.txt, sitemap.xml (${urlCount} URLs, lastmod ${lastmod}), llms.txt, llms-full.txt (${catalog.products.length} SKUs, ${curriculum.lessons?.length ?? 0} lessons)`,
   );
 }
 

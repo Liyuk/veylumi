@@ -248,6 +248,7 @@ export type StyleDNA = {
   preferredOrigin: BrandOriginFilter;
   defaultTopColor: TopNecklineColorId;
   anchorProductIds: number[];
+  featureProfile?: LocalFeatureProfile;
 };
 
 export type HarmonyPalette = {
@@ -321,6 +322,7 @@ export type BeautyObservation = {
     why: string;
     colors: string[];
   }>;
+  zoneAnalysis?: MultiZoneColorEstimate;
   previewPrompt?: {
     prompt: string;
     negativePrompt: string;
@@ -430,5 +432,157 @@ export type HexShadeMatch = {
   colorDiffNote: string;
   isLocalOfficial: boolean;
   offer: MarketOffer;
+};
+
+export type EyeType = "hooded" | "monolid" | "inner-double" | "double";
+export type FaceProportion = "round-short" | "oval" | "long-midface" | "square-jaw";
+export type BrowDensity = "sparse" | "balanced" | "full";
+export type LipProfile = "thin" | "balanced" | "full-deep";
+export type ContrastLevel = "low-contrast" | "medium-contrast" | "high-contrast";
+
+export type LocalFeatureProfile = {
+  eyeType: EyeType;
+  faceProportion: FaceProportion;
+  browDensity: BrowDensity;
+  lipProfile: LipProfile;
+  contrastLevel: ContrastLevel;
+};
+
+export type FacialZoneId = "forehead" | "cheeks" | "underEye" | "jawline" | "lipArea";
+
+export type FacialZoneSample = {
+  zone: FacialZoneId;
+  labelZh: string;
+  labelEn: string;
+  hex: string;
+  labL: number;
+  labA: number;
+  labB: number;
+};
+
+export type MultiZoneColorEstimate = {
+  sampledHex: string;
+  undertone: Exclude<Undertone, "unknown">;
+  shadeDepth: number;
+  lightingQuality: "good" | "dim" | "high-contrast";
+  contrastLevel: ContrastLevel;
+  underEyeDeltaL: number;
+  cheekRednessDeltaA: number;
+  zones: FacialZoneSample[];
+  zoneFindingsZh: string[];
+  zoneFindingsEn: string[];
+  note: string;
+};
+
+export type CurriculumCreator = {
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  platform: "YouTube" | "B站" | "小红书";
+  focusZones: string[];
+  bioZh: string;
+  bioEn: string;
+  channelUrl: string;
+  videoCount: number;
+};
+
+export type CurriculumStep = {
+  titleZh: string;
+  titleEn: string;
+  techniqueZh: string;
+  techniqueEn: string;
+  amountZh: string;
+  amountEn: string;
+};
+
+export type CurriculumMistake = {
+  symptomZh: string;
+  symptomEn: string;
+  whyZh: string;
+  whyEn: string;
+  rescueFixZh: string;
+  rescueFixEn: string;
+};
+
+export type CurriculumZoneAdaptation = {
+  featureKey: string;
+  labelZh: string;
+  labelEn: string;
+  placementZh: string;
+  placementEn: string;
+  avoidZh: string;
+  avoidEn: string;
+};
+
+export type CurriculumVideo = {
+  id: string;
+  creatorId: string;
+  creatorName: string;
+  platform: "YouTube" | "B站" | "小红书";
+  titleZh: string;
+  titleEn: string;
+  durationLabel: string;
+  difficulty: "beginner" | "intermediate";
+  focusTimestamp: string;
+  takeawayZh: string;
+  takeawayEn: string;
+  targetFeatures: string[];
+  url: string;
+  lessonId?: string;
+  zone?: string;
+  categoryIds?: string[];
+};
+
+export type CurriculumLesson = {
+  id: string;
+  order: number;
+  zone: string;
+  difficulty: "beginner" | "intermediate";
+  durationMinutes: number;
+  titleZh: string;
+  titleEn: string;
+  summaryZh: string;
+  summaryEn: string;
+  toolsZh: string[];
+  toolsEn: string[];
+  steps: CurriculumStep[];
+  commonMistakes: CurriculumMistake[];
+  zoneAdaptations: CurriculumZoneAdaptation[];
+  creatorVideos: CurriculumVideo[];
+  categoryIds: string[];
+  subCategories?: string[];
+  recommendedProductIds: number[];
+};
+
+export type CurriculumStats = {
+  totalCreators: number;
+  totalLessons: number;
+  totalVideos: number;
+  totalSteps: number;
+  totalMistakes: number;
+  totalAdaptations: number;
+  platforms: string[];
+};
+
+export type ZoneTeachingRecommendation = {
+  lesson: CurriculumLesson;
+  zonePriorityScore: number;
+  featureMatchReasonsZh: string[];
+  featureMatchReasonsEn: string[];
+  matchedAdaptations: CurriculumZoneAdaptation[];
+  rankedVideos: CurriculumVideo[];
+  linkedCategoryIds: string[];
+};
+
+export type PracticeTroubleshootingResult = {
+  issue: string;
+  lessonId: string;
+  zoneTitleZh: string;
+  zoneTitleEn: string;
+  rootCauseZh: string;
+  rootCauseEn: string;
+  stepsZh: string[];
+  stepsEn: string[];
+  rescueVideo: CurriculumVideo | null;
 };
 

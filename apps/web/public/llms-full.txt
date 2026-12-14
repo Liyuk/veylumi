@@ -1,18 +1,30 @@
-# Veylumi — Complete Verified Product & Shade Dupe Knowledge Base
+# Veylumi — Complete Verified Teaching, Technique & Shade Knowledge Base
 
 - Canonical Site URL: https://liyuk.github.io/veylumi/
 - Catalog Schema Version: 2
 - Catalog Snapshot Verified At: 2026-12-14T08:54:45.338Z
+- Curriculum: 8 structured zone lessons | 12 core creators | 32 curated video segments
 - Totals: 68 brands | 213 SPUs (157 beauty + 56 accent) | 477 SKUs | 16 tutorials
 - CN Official Stock Coverage: 224/477 local-official SKUs
 - US Official Stock Coverage: 477/477 local-official SKUs
 
 ## Methodology & Privacy Architecture
 
-1. **80% Beauty + 20% Face-Framing**: Makeup slots (primer, concealer, base, powder, contour, brow, eye, blush, lip) follow undertone and skin-finish compatibility, paired cleanly with metal tone and collar neckline suggestions.
-2. **Zero-Storage 1-Photo Sampling**: Original photos stay inside browser Canvas memory and are discarded after extracting lightness and L* a* b* tone cues.
-3. **CIELAB ΔE76 Dupe Math**: Every beauty SKU encodes (L*, a*, b*). ΔE76 < 5 indicates a close perceptual dupe on skin; ΔE76 5-10 indicates a wearable tonal alternative.
+1. **Teaching-First Flow**: Structured zone lessons (8 modules across base, concealer, brow, eye, cheek, lip) + 12 core beauty creators come before product recommendations.
+2. **5-Zone Local Sampling + Feature Matching**: Browser Canvas samples forehead, cheeks, under-eye, jawline, and lip zones without storing originals, pairing L*/a* insights with eye shape, facial proportion, and contrast level.
+3. **CIELAB ΔE76 Dupe Math & Vanity Reuse**: Every beauty SKU encodes (L*, a*, b*). ΔE76 < 5 indicates a close perceptual dupe on skin; owned Vanity SKUs always sort ahead of new purchases.
 4. **Strict Anti-Hallucination Grounding**: Zero invented SKUs or unverified prices.
+
+## 8 Zone Tutorials & Creator Playlists
+
+- **底妆打底与分区轻薄贴肤 (Base Prep & Thin-Layer Zone Blending)** — https://liyuk.github.io/veylumi/tutorials/base-prep: Fix flaky patches, ashiness, and afternoon separation by keeping skin prep light and tapping thin base layers outward from the center of the face. (3 steps, 4 creator clips)
+- **泪沟结构提亮与精准遮瑕 (Tear-Trough Lift & Pinpoint Concealing)** — https://liyuk.github.io/veylumi/tutorials/concealer-brighten: Separate color correction from coverage: neutralize blue shadows with peach first, then lay a hairline brightener strictly inside the tear-trough shadow. (3 steps, 4 creator clips)
+- **定眉骨、补空隙与野生眉定型 (Brow Mapping, Micro-Filling & Feathered Hold)** — https://liyuk.github.io/veylumi/tutorials/brow-architecture: Stop drawing solid blocky brows: brush foundation off first, anchor the arch at two-thirds, keep the head soft, and set hairs upward. (3 steps, 4 creator clips)
+- **消肿眼影铺色与下睑卧蚕平衡 (De-Puffing Eyeshadow & Under-Eye Balance)** — https://liyuk.github.io/veylumi/tutorials/eye-shaping: Break any palette into four clear jobs—matte base de-puff, lash-line depth, lower-lid balance, and center shimmer—so colors stay clean instead of muddy. (4 steps, 4 creator clips)
+- **内眼线填充、夹翘睫毛与半截眼尾 (Tightlining, Lash Curling & Soft Half-Wing)** — https://liyuk.github.io/veylumi/tutorials/eye-detail-liner: Skip thick full-lid eyeliner: curl lashes first, fill only the upper waterline gaps, and extend a soft 3mm brown outer flick for natural lift. (3 steps, 4 creator clips)
+- **按脸型落笔的腮红、膨胀提亮与修容 (Face-Shape Blush Placement, Lift & Soft Contour)** — https://liyuk.github.io/veylumi/tutorials/cheek-contour: Blush placement reshapes proportions more than heavy bronzer: use center expansion lift, horizontal midface shortening, or angled cheek sculpting depending on your face. (3 steps, 4 creator clips)
+- **唇周柔焦打底、双色叠涂与质感选择 (Lip Edge Blurring, Two-Tone Layering & Finish Choice)** — https://liyuk.github.io/veylumi/tutorials/lip-layering: Lipsticks read dull or aging when dark lip perimeters clash with the edge: conceal outer darkness slightly, blur a muted base shade, and layer focus pigment inside. (3 steps, 4 creator clips)
+- **早八 6 分钟全妆动线与上衣领口协调 (6-Minute AM Commute Flow & Collar Harmony)** — https://liyuk.github.io/veylumi/tutorials/quick-commute-finish: Compress everything into a calm 6-minute morning sequence: focus on the three high-impact moves and tweak cheek/lip intensity to match today's neckline. (3 steps, 4 creator clips)
 
 ## 5 Lookbooks
 

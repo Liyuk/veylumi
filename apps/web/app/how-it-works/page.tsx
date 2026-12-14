@@ -238,13 +238,26 @@ export default function HowItWorksPage() {
               </div>
             </section>
 
+            <section className="m2-section">
+              <div className="m2-section-head">
+                <div>
+                  <h2>{t("guide.fiveZoneTitle")}</h2>
+                  <p>{t("guide.fiveZoneSubtitle")}</p>
+                </div>
+                <a href={appHref("/tutorials")} className="v2-btn-primary">
+                  <span>{t("guide.openTutorialsBtn")}</span>
+                  <ArrowRightIcon />
+                </a>
+              </div>
+            </section>
+
             <section className="m2-cta-banner">
               <div>
                 <h2>{t("guide.balanceTitle")}</h2>
                 <p>
                   {pick(
-                    "80% 专注底妆贴肤、遮瑕修容和 ΔE 跨品牌找平替；20% 用上衣领口颜色与耳饰/包袋形成面周视觉整体，彻底摆脱繁琐全身尺码表。",
-                    "80% practical complexion & shade math, 20% facial light & collar harmony — light, cheerful, zero bloated questionnaires.",
+                    "先完成 5 区光照读数和眼脸局部手法匹配，再用 80% 真实在售彩妆 + 20% 领口耳饰协调把预算花在刀刃上。",
+                    "Start with 5-zone light diagnosis and localized technique lessons, then finish with 80% verified shades + 20% collar harmony.",
                   )}
                 </p>
               </div>

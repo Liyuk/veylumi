@@ -43,6 +43,8 @@ const beautySpuCount = catalog.spus.filter((spu) => spu.domain === "beauty").len
 
 test("server-renders L2 and L3 static routes cleanly with zero /admin nav leaks", async () => {
   const routeChecks = [
+    ["/tutorials", /data-tutorials-hub[\s\S]*data-feature-matcher[\s\S]*data-creator-collection/],
+    ["/tutorials/eye-shaping", /data-tutorial-lesson="eye-shaping"[\s\S]*data-zone-adaptations/],
     ["/how-it-works", /1-PHOTO WORKFLOW GUIDE|guide-one-photo\.jpg/],
     ["/catalog", /VERIFIED DUAL-MARKET SPUS|data-catalog-tab="beauty"/],
     ["/shade-lab", /CIELAB ΔE COLOR SCIENCE[\s\S]*data-split-compare[\s\S]*data-swatch-lab-card|data-swatch-lab-card[\s\S]*data-split-compare/],

@@ -350,6 +350,9 @@ export function WorkbenchClient({
               onUpdateLook={(lookId, patch) =>
                 void dispatchOp({ operation: "updateLookbook", id: lookId, patch })
               }
+              onUpdateStyleDNA={(patch) =>
+                void dispatchOp({ operation: "updateStyleDNA", styleDNA: patch })
+              }
               onAddFeedback={(kind: FeedbackKind, analysisId: string) => {
                 void dispatchOp({
                   operation: "addFeedback",

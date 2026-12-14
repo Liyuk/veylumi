@@ -1,9 +1,32 @@
 # Changelog · Veylumi 更新日志（V1 → V2 博客对比版）
 
 > **线上体验**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) → [`v2.3.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.3.0) → [`v2.4.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.4.0)
+> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) → [`v2.3.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.3.0) → [`v2.4.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.4.0) → `v2.5.0`
 
-本文档记录 Veylumi 从 V1 到 V2、`v2.1.0`、`v2.2.0`、`v2.3.0` 及 `v2.4.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+本文档记录 Veylumi 从 V1 到 `v2.5.0` 的演进与改动摘要，供仓库协作与个人博客参考。
+
+---
+
+## v2.5.0（2026-12-14 · 回归初心：化妆教程（AI 分区分析 + 博主合辑）→ 局部匹配 → 商品推荐）
+
+针对 `v2.0`–`v2.4` 期间逐步偏向商品库与平替评测的跑偏问题，`v2.5.0`（对应 [Issue #2](https://github.com/Liyuk/veylumi/issues/2)）将全站信息架构与真实用户动线回归到 **「先教会怎么画、看清局部特征与妆容体感，最后再用化妆包已有彩妆或克制平替落地到商品」**：
+
+### 1. `/tutorials` 教程中心 & 12 位核心美妆博主分类视频合辑（[scripts/tutorials/](scripts/tutorials/)）
+- **双语结构化课程库（`packages/catalog/tutorials-curriculum.json`）**：覆盖 **8 节分区结构课**（底妆打底、遮瑕提亮、眉部结构、眼部消肿、眼线细节、腮红修容、唇妆氛围、早八 5 分钟通勤），累计 **25 个动作与用量拆解步骤**、**16 条翻车即救方案**、**24 条眼脸局部适配法则**。
+- **12 位核心博主 32 条切片合辑（`creators.mjs` / `curriculum.mjs`）**：围绕毛戈平、程十安、唐毅、春楠、深夜徐老师、PONY、Jung Saem Mool、Risabae、Dear Peachie、Haley Kim、Lisa Eldridge、Ali Andreea 等 B站 / 小红书 / YouTube 实操教学，逐条标定关键分钟点、适用眼脸特征、核心结论与核验直链（`npm run tutorials:fetch -- --dry-run` 44/44 链路可达）。
+- **独立 L2 / L3 教程页面**：上线 [`/tutorials`](apps/web/app/tutorials/page.tsx) 与 8 个静态预渲染 [`/tutorials/[lessonId]`](apps/web/app/tutorials/[lessonId]/page.tsx) 详情页（含交互局部适配 SVG 图、博主演示与课后 Vanity-First 关联单品，注入 `HowTo`、`ItemList`、`FAQPage` 与 `BreadcrumbList` Schema）。
+
+### 2. 纯领域局部特征教学引擎与 5 区浏览器 Canvas 诊断
+- **5 区分区 CIELAB 采样（[`canvas-color.ts`](apps/web/app/lib/canvas-color.ts)）**：将 `estimateSkinToneFromImage` 从单点面颊采样升级为 **额头 T 区 / 两颊苹果肌 / 眼下三角区 / 下颌边缘线 / 唇周** 5 区采样，计算 `contrastLevel`（低/中/高对比淡浓颜）、眼下明度差 `underEyeDeltaL`、两颊红度 `cheekRednessDeltaA` 与可执行减法结论，同时保持零上传、即采即弃及 `sampleCanvasPatchHex` 试色兼容。
+- **局部特征匹配引擎（[`packages/domain/teaching-engine.ts`](packages/domain/teaching-engine.ts)）**：引入 `LocalFeatureProfile`（眼型 `hooded / monolid / inner-double / double`、脸型比例 `round-short / oval / long-midface / square-jaw`、眉量、唇形、对比度），提供 `matchLocalTechniques` 动态重排课程和博主视频，并将 `getPracticeTroubleshooting` 接入 1 秒练后复盘：勾选 `eye-tricky`、`base-cakey`、`shade-off` 不再只微调评分，而是直接输出根因、3 条救场手法和对应博主急救视频。
+- **BYOK Vision 观察增强（[`openai-vision-provider.mjs`](services/api/server/openai-vision-provider.mjs)）**：提示词同步输出眼窝折痕、眉量、中庭与泛红观察要点，仍严格禁止幻觉生成虚构 SKU。
+
+### 3. 全站导航与 Look Studio 动线重构
+- **顶栏导航重排（[`SiteHeader.tsx`](apps/web/app/components/SiteHeader.tsx)）**：调整为 **首页 → 化妆教程 → 妆风灵感 → 一图上手 → 产品库 → 平替实验室 → 平替全库 → 隐私白皮书**；官网首页新增交互 `[data-home-tutorials]` 模块；`/looks/[styleId]` 新增 `[data-look-feel-compare]` 妆风对比度与博主演示模块。
+- **Look Studio 三段式动线（[`LookStudioView.tsx`](apps/web/app/features/studio/LookStudioView.tsx)）**：在配置区提供 `[data-studio-feature-bar]` 局部特征微调，出卡结果明确拆为 **01 · 5 区本地分析 & 妆容风格体感（`[data-zone-analysis-card]`）→ 02 · 你的局部特征教学与博主实战合辑（`[data-studio-teaching-plan]`）→ 03 · 化妆包优先复用与单品清单 + 练后救场处方（`[data-checkin-rescue]`）**。
+
+### 4. 工程、SEO 与端到端验证
+- 双语语义词条增至 **527 条**，公开 `sitemap.xml` 扩充至 **390 URLs**，静态预渲染路由达 **394 页**；新增 `tutorials-curriculum.test.mjs` 与 `teaching-engine.test.mjs`，全仓 **78 项** `node --test` 单元/SSR/API 测试与 `tests/e2e/app.spec.ts`（桌面 `1440×900` + 手机 `390×844` 真机静态流全链路回归）全部通过。
 
 ---
 

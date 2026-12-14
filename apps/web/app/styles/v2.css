@@ -432,13 +432,13 @@ a {
 }
 
 .v2-btn-plum-ghost {
-  background: rgba(255, 253, 252, 0.14);
-  border-color: rgba(255, 253, 252, 0.3);
-  color: #fffdfc;
+  background: #fffdfc;
+  border-color: #dec9be;
+  color: var(--v2-ink);
 }
 
 .v2-btn-plum-ghost:hover {
-  background: rgba(255, 253, 252, 0.22);
+  background: var(--v2-surface-soft);
 }
 
 .v2-btn-danger {
@@ -567,8 +567,9 @@ a {
   gap: 24px;
   padding: 26px;
   border-radius: 22px;
-  background: linear-gradient(135deg, var(--v2-plum) 0%, #523544 100%);
-  color: #fffdfc;
+  background: linear-gradient(135deg, #fffaf6 0%, #fbf0ea 100%);
+  color: var(--v2-ink);
+  border: 1px solid #f0e2da;
   box-shadow: var(--v2-shadow-md);
 }
 
@@ -578,7 +579,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f3c1b0;
+  color: var(--v2-accent);
   margin-bottom: 8px;
 }
 
@@ -587,11 +588,12 @@ a {
   font-size: 28px;
   line-height: 1.25;
   font-family: Georgia, serif;
+  color: #2b2421;
 }
 
 .v2-hero-sub {
   margin: 0 0 16px;
-  color: #e8dad4;
+  color: #6b5f59;
   font-size: 14px;
 }
 
@@ -613,39 +615,41 @@ a {
   width: 20px;
   height: 20px;
   border-radius: 99px;
-  border: 2px solid rgba(255, 253, 252, 0.7);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(43, 36, 33, 0.14);
 }
 
 .v2-harmony-dot.is-top-ring {
-  outline: 2px solid #f3c1b0;
+  outline: 2px solid var(--v2-accent);
   outline-offset: 1px;
 }
 
 .v2-hero-season {
   font-size: 13px;
-  color: #f4eae6;
+  color: #6b5f59;
 }
 
 .v2-metal-badge {
   font-size: 12px;
   padding: 3px 10px;
   border-radius: 99px;
-  background: rgba(255, 253, 252, 0.14);
-  border: 1px solid rgba(255, 253, 252, 0.25);
+  background: #ffffff;
+  border: 1px solid #e7d8d0;
+  color: #2b2421;
 }
 
 .v2-collar-callout {
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 253, 252, 0.09);
-  border: 1px solid rgba(255, 253, 252, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #eeded6;
   margin-bottom: 18px;
 }
 
 .v2-collar-callout strong {
   display: block;
   font-size: 12px;
-  color: #f3c1b0;
+  color: var(--v2-accent);
   margin-bottom: 4px;
 }
 
@@ -653,7 +657,7 @@ a {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #fffdfc;
+  color: #4f443f;
 }
 
 .v2-hero-actions {

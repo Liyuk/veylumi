@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   ArchiveIcon,
+  ArrowLeftIcon,
   BackpackIcon,
   CameraIcon,
   GearIcon,
@@ -12,6 +13,7 @@ import {
 } from "@radix-ui/react-icons";
 import type { LocaleCode, MarketCode, PhotoAsset } from "../../../../packages/domain";
 import { useI18n } from "../i18n";
+import { appHref } from "../lib/assets";
 
 export type AppSectionId = "atelier" | "studio" | "catalog" | "me";
 
@@ -25,6 +27,9 @@ export function Shell({
   photos,
   vanityCount,
   displayName,
+  authenticated,
+  onOpenAuth,
+  onSignOut,
   onOpenSettings,
   children,
 }: {
@@ -37,6 +42,9 @@ export function Shell({
   photos: PhotoAsset[];
   vanityCount: number;
   displayName: string;
+  authenticated?: boolean;
+  onOpenAuth?: () => void;
+  onSignOut?: () => void;
   onOpenSettings: () => void;
   children: ReactNode;
 }) {
@@ -53,15 +61,15 @@ export function Shell({
   return (
     <div className="v2-app-shell">
       <aside className="v2-sidebar" aria-label={pick("主导航", "Primary Navigation")}>
-        <div className="v2-brand-lockup">
+        <a href={appHref("/")} className="v2-brand-lockup" style={{ textDecoration: "none" }}>
           <div className="v2-brand-mark" aria-hidden="true">
             V
           </div>
           <div>
             <strong>{t("app.name")}</strong>
-            <span>{pick("肤色与妆造工作台", "Shade & Look Studio")}</span>
+            <span>{pick("← 返回官网首页", "← Brand Homepage")}</span>
           </div>
-        </div>
+        </a>
 
         <nav className="v2-side-nav">
           {navItems.map((item) => (
@@ -90,10 +98,18 @@ export function Shell({
             </div>
           </div>
 
+          {authenticated === false && onOpenAuth ? (
+            <button type="button" className="v2-btn-primary" onClick={onOpenAuth}>
+              <span>{t("nav.signIn")}</span>
+            </button>
+          ) : null}
+
           <button type="button" className="v2-profile-btn" onClick={onOpenSettings}>
             <BackpackIcon />
             <div>
-              <strong>{displayName}</strong>
+              <strong>
+                {displayName} · {authenticated ? t("auth.memberBadge") : t("auth.guestBadge")}
+              </strong>
               <span>{t("nav.settings")}</span>
             </div>
             <GearIcon />
@@ -104,7 +120,10 @@ export function Shell({
       <div className="v2-main-frame">
         <header className="v2-topbar">
           <div className="v2-topbar-left">
-            <span className="v2-mobile-brand">{t("app.name")}</span>
+            <a href={appHref("/")} className="v2-back-home-chip">
+              <ArrowLeftIcon />
+              <span>{t("nav.home")}</span>
+            </a>
             <button
               type="button"
               className={`v2-privacy-pill ${activeThumbs > 0 ? "is-retained" : ""}`}
@@ -154,6 +173,18 @@ export function Shell({
                 EN
               </button>
             </div>
+
+            {authenticated ? (
+              onSignOut ? (
+                <button type="button" className="m2-signout-link" onClick={onSignOut}>
+                  {t("nav.signOut")}
+                </button>
+              ) : null
+            ) : onOpenAuth ? (
+              <button type="button" className="v2-mini-btn is-owned" onClick={onOpenAuth}>
+                {t("nav.signIn")}
+              </button>
+            ) : null}
 
             <button
               type="button"

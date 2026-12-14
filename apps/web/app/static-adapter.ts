@@ -50,13 +50,15 @@ function purgeExpiredPhotoRecords(db: LocalDb): { next: LocalDb; changed: boolea
 
 export function loadStaticDb(): LocalDb {
   if (typeof window === "undefined") {
-    return seedColdStartData({ ...createDefaultDb(), onboardingCompleted: true }, products, "zh-CN");
+    return seedColdStartData({ ...createDefaultDb(), authenticated: false, onboardingCompleted: false }, products, "zh-CN");
   }
   purgeExpiredThumbnails();
   try {
     const raw = window.localStorage.getItem(LOCAL_DB_STORAGE_KEY);
     if (!raw) {
-      return saveStaticDb(createDefaultDb());
+      return saveStaticDb(
+        seedColdStartData({ ...createDefaultDb(), authenticated: false, onboardingCompleted: false }, products, "zh-CN"),
+      );
     }
     const parsed = normalizeLocalDb(JSON.parse(raw) as Partial<LocalDb>);
     const { next, changed } = purgeExpiredPhotoRecords(parsed);
@@ -65,7 +67,9 @@ export function loadStaticDb(): LocalDb {
     }
     return next;
   } catch {
-    return saveStaticDb(createDefaultDb());
+    return saveStaticDb(
+      seedColdStartData({ ...createDefaultDb(), authenticated: false, onboardingCompleted: false }, products, "zh-CN"),
+    );
   }
 }
 

@@ -13,16 +13,40 @@ async function render(path = "/") {
   );
 }
 
-test("server-renders the V2 Veylumi Atelier shell without skeleton placeholders or /admin nav links", async () => {
+test("server-renders the L1 Veylumi editorial landing page without skeleton placeholders or /admin links", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<title>Veylumi — Personal Beauty (&amp;|&) Shade Intelligence<\/title>/i);
+  assert.match(html, /data-landing-hero/);
+  assert.match(html, /hero-portrait\.jpg/);
+  assert.match(html, /data-open-auth/);
   assert.match(html, /CN ¥/);
   assert.match(html, /中文/);
   assert.doesNotMatch(html, /href="\/admin"/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|sites-skeleton/);
+});
+
+test("server-renders L2 and L3 static routes cleanly with zero /admin nav leaks", async () => {
+  const routeChecks = [
+    ["/how-it-works", /1-PHOTO WORKFLOW GUIDE|guide-one-photo\.jpg/],
+    ["/catalog", /VERIFIED DUAL-MARKET SPUS|data-catalog-tab="beauty"/],
+    ["/shade-lab", /CIELAB ΔE COLOR SCIENCE|data-split-compare/],
+    ["/privacy", /TRUST (&amp;|&) ANTI-HALLUCINATION|data-clear-all-btn/],
+    ["/workspace", /data-drape-strip|v2-sidebar/],
+    ["/studio", /data-studio-generate|v2-sidebar/],
+    ["/catalog/spu-rare-soft-pinch-blush", /data-pdp-spu="spu-rare-soft-pinch-blush"|Soft Pinch/],
+    ["/looks/korean-soft", /韩系温柔清冷|Korean Soft/],
+  ];
+
+  for (const [routePath, expectedPattern] of routeChecks) {
+    const response = await render(routePath);
+    assert.equal(response.status, 200, `Expected 200 for ${routePath}, got ${response.status}`);
+    const html = await response.text();
+    assert.match(html, expectedPattern, `Missing expected content on ${routePath}`);
+    assert.doesNotMatch(html, /href="\/admin"/, `Leaked /admin link on ${routePath}`);
+  }
 });
 
 test("isolated /admin route renders catalog health inspector cleanly", async () => {
@@ -32,19 +56,27 @@ test("isolated /admin route renders catalog health inspector cleanly", async () 
   assert.match(html, /Veylumi 内部数据巡检台|Total Real SKUs/);
 });
 
-test("keeps V2 component and feature boundaries clean", async () => {
-  const [page, shell, ui, data] = await Promise.all([
+test("keeps V2 L1/L2/L3 component and feature boundaries clean", async () => {
+  const [page, workbench, shell, ui, data] = await Promise.all([
     readFile(new URL("../apps/web/app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/WorkbenchClient.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/Shell.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ui.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/catalog-data.ts", import.meta.url), "utf8"),
   ]);
-  assert.match(page, /from "\.\/components\/Shell"/);
-  assert.match(page, /from "\.\/features\/atelier\/AtelierView"/);
-  assert.match(page, /from "\.\/features\/studio\/LookStudioView"/);
-  assert.match(page, /from "\.\/features\/catalog\/CatalogView"/);
-  assert.match(page, /from "\.\/features\/my-space\/MySpaceView"/);
+  assert.match(page, /from "\.\/components\/SiteHeader"/);
+  assert.match(page, /from "\.\/components\/SiteFooter"/);
+  assert.match(page, /from "\.\/components\/AuthModal"/);
+  assert.match(page, /from "\.\/components\/ProductDetailDrawer"/);
+  assert.match(page, /from "\.\/features\/landing\/LandingHomeView"/);
   assert.doesNotMatch(page, /<Theme[^>]*>[\s\S]*<Theme/);
+
+  assert.match(workbench, /from "\.\/Shell"/);
+  assert.match(workbench, /from "\.\.\/features\/atelier\/AtelierView"/);
+  assert.match(workbench, /from "\.\.\/features\/studio\/LookStudioView"/);
+  assert.match(workbench, /from "\.\.\/features\/catalog\/CatalogView"/);
+  assert.match(workbench, /from "\.\.\/features\/my-space\/MySpaceView"/);
+
   assert.match(shell, /v2-privacy-pill/);
   assert.match(ui, /export function ProductLikeButton/);
   assert.match(ui, /export function SuitabilityBadge/);

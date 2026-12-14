@@ -5,7 +5,7 @@ import { Theme } from "@radix-ui/themes";
 import { ArrowLeftIcon, CheckCircledIcon } from "@radix-ui/react-icons";
 import { healthReport, type CatalogHealthReport } from "../catalog-data";
 import { I18nProvider, createTranslator } from "../i18n";
-import { baseAssetPrefix } from "../lib/assets";
+import { appHref } from "../lib/assets";
 import { fetchAdminLogs, fetchAdminMetrics } from "../server-api";
 
 export default function AdminPage() {
@@ -14,7 +14,7 @@ export default function AdminPage() {
   const [report, setReport] = useState<CatalogHealthReport>(healthReport);
   const [metrics, setMetrics] = useState<Record<string, unknown>>({});
   const [logs, setLogs] = useState<Array<Record<string, unknown>>>([]);
-  const homeHref = baseAssetPrefix() ? `${baseAssetPrefix()}/` : "/";
+  const homeHref = appHref("/");
 
   useEffect(() => {
     let active = true;

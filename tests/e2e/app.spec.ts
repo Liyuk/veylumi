@@ -3,9 +3,9 @@ import path from "node:path";
 
 const WEB_URL = process.env.VEYLUMI_WEB_URL ?? "http://127.0.0.1:4173/veylumi/";
 
-test("Veylumi V2 Web E2E flow across desktop and mobile", async ({ page }) => {
-  const consoleErrors = [];
-  const pageErrors = [];
+test("Veylumi V2 Web E2E flow across L1/L2/L3 pages, Auth Workbench, and mobile", async ({ page }) => {
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") consoleErrors.push(msg.text());
   });
@@ -14,32 +14,54 @@ test("Veylumi V2 Web E2E flow across desktop and mobile", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(WEB_URL, { waitUntil: "networkidle" });
 
-  // 1. 3-step onboarding completes cleanly
-  await expect(page.locator(".v2-onboarding-dialog")).toBeVisible();
-  await page.getByRole("button", { name: /Next|下一步/ }).click();
-  await page.getByRole("button", { name: /Next|下一步/ }).click();
-  await page.locator("[data-onboarding-finish]").click();
-  await expect(page.locator(".v2-onboarding-dialog")).toBeHidden();
+  // 1. L1 Brand Homepage & visual assets + bilingual/market persistence
+  await expect(page.locator("[data-landing-hero]")).toBeVisible();
+  const brokenHeroImgs = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('img[src*="/brand/"]')).filter(
+      (img) => !(img instanceof HTMLImageElement) || !img.complete || img.naturalWidth === 0,
+    ).length,
+  );
+  expect(brokenHeroImgs).toBe(0);
 
-  // 2. Language & Market switchers stay visible and persist without snapping back
   await page.locator('[data-lang-btn="en-US"]').click();
-  await expect(page.locator("h2", { hasText: "Top Calibrated Beauty Picks" })).toBeVisible();
-  await page.waitForTimeout(300);
-  await expect(page.locator("h2", { hasText: "Top Calibrated Beauty Picks" })).toBeVisible();
-
+  await expect(page.locator("[data-landing-hero] h1")).toContainText(/effortless look/i);
   await page.locator('[data-market-btn="US"]').click();
   await expect(page.locator('[data-market-btn="US"]')).toHaveClass(/is-active/);
-
-  // Switch back to CN and Chinese cleanly
   await page.locator('[data-market-btn="CN"]').click();
   await page.locator('[data-lang-btn="zh-CN"]').click();
-  await expect(page.locator("h2", { hasText: "高匹配彩妆单品" })).toBeVisible();
+  await expect(page.locator("[data-landing-hero] h1")).toContainText(/轻盈妆面/);
 
-  // 3. Atelier 7-color neckline strip live update
+  // 2. Navigate L2 guides & L3 detail pages cleanly
+  await page.goto(`${WEB_URL}how-it-works`, { waitUntil: "networkidle" });
+  await expect(page.locator("h1")).toContainText(/一图上手/);
+
+  await page.goto(`${WEB_URL}catalog`, { waitUntil: "networkidle" });
+  await expect(page.locator("[data-sku-card]").first()).toBeVisible();
+
+  await page.goto(`${WEB_URL}catalog/spu-rare-soft-pinch-blush`, { waitUntil: "networkidle" });
+  await expect(page.locator('[data-pdp-spu="spu-rare-soft-pinch-blush"]')).toBeVisible();
+
+  await page.goto(`${WEB_URL}shade-lab`, { waitUntil: "networkidle" });
+  await expect(page.locator("[data-split-compare]")).toBeVisible();
+
+  await page.goto(`${WEB_URL}looks/korean-soft`, { waitUntil: "networkidle" });
+  await expect(page.locator("h1")).toContainText(/韩系温柔清冷|Korean Soft/);
+
+  await page.goto(`${WEB_URL}privacy`, { waitUntil: "networkidle" });
+  await expect(page.locator("[data-clear-all-btn]")).toBeVisible();
+
+  // 3. Explicit Guest -> Member sign-in -> Workspace
+  await page.goto(WEB_URL, { waitUntil: "networkidle" });
+  await page.locator("[data-open-auth]").click();
+  await page.locator("[data-auth-submit]").click();
+  await page.locator("[data-enter-workspace]").click();
+  await page.waitForURL(/\/workspace/);
+
+  // 4. Atelier 7-color neckline strip live update
   await page.locator('[data-top-color="navy"]').click();
   await expect(page.locator(".v2-drape-head span")).toContainText(/藏青/);
 
-  // 4. Studio: No-photo generation, Quick/Full toggle, Swap live budget, Photo upload
+  // 5. Studio: No-photo generation, Quick/Full toggle, Swap live budget, Photo upload
   await page.locator('[data-nav-tab="studio"]').click();
   await page.locator("[data-studio-generate]").click();
   await expect(page.locator("[data-active-look]")).toBeVisible();
@@ -63,7 +85,7 @@ test("Veylumi V2 Web E2E flow across desktop and mobile", async ({ page }) => {
   await page.locator("[data-studio-generate]").click();
   await expect(page.locator("[data-active-look]")).toBeVisible();
 
-  // 5. Catalog SPU swatches, Detail Drawer & Shade Lab Split Compare
+  // 6. Catalog SPU swatches, Detail Drawer & Shade Lab Split Compare
   await page.locator('[data-nav-tab="catalog"]').click();
   const firstCard = page.locator("[data-sku-card]").first();
   await expect(firstCard).toBeVisible();
@@ -74,20 +96,28 @@ test("Veylumi V2 Web E2E flow across desktop and mobile", async ({ page }) => {
   await page.locator('[data-catalog-tab="shade-lab"]').click();
   await expect(page.locator("[data-split-compare]")).toBeVisible();
 
-  // 6. My Space Vanity & Privacy Audit
+  // 7. My Space Vanity & Privacy Audit
   await page.locator('[data-nav-tab="me"]').click();
   await page.locator("[data-quick-vanity]").first().click();
   await page.locator('[data-myspace-tab="privacy"]').click();
   await expect(page.locator("[data-privacy-audit]")).toBeVisible();
 
-  // 7. Mobile viewport check & bottom-sheet drawer
+  // 8. Mobile viewport check & bottom-sheet drawer + L1 mobile overflow check
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('[data-mobile-tab="catalog"]').click();
   await page.locator('[data-catalog-tab="beauty"]').click();
   await page.locator("[data-sku-card]").first().click();
   await expect(page.locator("[data-detail-drawer]")).toBeVisible();
-  const overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  expect(overflowX).toBe(false);
+  const overflowWorkbench = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  );
+  expect(overflowWorkbench).toBe(false);
+
+  await page.goto(WEB_URL, { waitUntil: "networkidle" });
+  const overflowHome = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth + 1,
+  );
+  expect(overflowHome).toBe(false);
 
   // Verify no /admin links leaked into user nav
   const adminLinks = await page.locator('a[href*="/admin"]').count();

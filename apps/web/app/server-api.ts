@@ -35,23 +35,23 @@ import {
   startStaticPhotoAnalysis,
 } from "./static-adapter";
 
-const metaEnv = (import.meta as { env?: Record<string, string | boolean | undefined> }).env ?? {};
+const viteBase = (import.meta as { env?: { BASE_URL?: string; VITE_STATIC_DEMO?: string; NEXT_PUBLIC_STATIC_DEMO?: string; VITE_API_BASE_URL?: string } }).env;
 const isNonRootBase =
-  typeof metaEnv.BASE_URL === "string" && metaEnv.BASE_URL !== "/" && metaEnv.BASE_URL.length > 1;
+  typeof viteBase?.BASE_URL === "string" && viteBase.BASE_URL !== "/" && viteBase.BASE_URL.length > 1;
 const isSubpathStaticHost =
   typeof window !== "undefined" &&
   (window.location.pathname.startsWith("/veylumi") ||
     window.location.hostname.endsWith("github.io"));
 
 export const STATIC_DEMO_MODE =
-  Boolean(metaEnv.VITE_STATIC_DEMO === "1" || metaEnv.NEXT_PUBLIC_STATIC_DEMO === "1") ||
+  Boolean(viteBase?.VITE_STATIC_DEMO === "1" || viteBase?.NEXT_PUBLIC_STATIC_DEMO === "1") ||
   isNonRootBase ||
   isSubpathStaticHost ||
   (typeof process !== "undefined" &&
     (process.env.VEYLUMI_STATIC === "1" || process.env.NEXT_PUBLIC_STATIC_DEMO === "1"));
 
 export const API_BASE =
-  (typeof metaEnv.VITE_API_BASE_URL === "string" ? metaEnv.VITE_API_BASE_URL : undefined) ??
+  (typeof viteBase?.VITE_API_BASE_URL === "string" ? viteBase.VITE_API_BASE_URL : undefined) ??
   (typeof process !== "undefined" ? process.env.NEXT_PUBLIC_API_BASE_URL : undefined) ??
   "http://127.0.0.1:4000";
 

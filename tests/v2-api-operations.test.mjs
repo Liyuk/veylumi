@@ -88,6 +88,33 @@ test("local API executes V2 state operations atomically with optimistic revision
       }).then((r) => r.json())
     ).data;
     assert.equal(state.lookbooks[0].practiceCheckIn, "nailed-it");
+
+    // 4. Explicit guest / member auth toggle via setAuthenticated
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "setAuthenticated",
+          authenticated: false,
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.authenticated, false);
+
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "setAuthenticated",
+          authenticated: true,
+          displayName: "Sora",
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.authenticated, true);
+    assert.equal(state.user.displayName, "Sora");
   } finally {
     app.server.close();
   }

@@ -100,6 +100,7 @@ export type StateOperation =
   | { operation: "updateLookbook"; id: string; patch: Partial<LookbookRecord> }
   | { operation: "deleteLookbook"; id: string }
   | { operation: "setPhotoRetention"; photoId: string; retention: "immediate" | "3d" }
+  | { operation: "setAuthenticated"; authenticated: boolean; displayName?: string }
   | { operation: "clearAllData" }
   | { operation: "resetDemoData" };
 
@@ -133,7 +134,7 @@ export function createDefaultDb(): LocalDb {
   return {
     version: 1,
     revision: 0,
-    authenticated: true,
+    authenticated: false,
     onboardingCompleted: false,
     user: {
       id: "mock-user-yuki",
@@ -224,7 +225,7 @@ export function normalizeLocalDb(raw: Partial<LocalDb> | null | undefined): Loca
     ...defaults,
     ...base,
     revision: Number.isFinite(Number(base.revision)) ? Number(base.revision) : 0,
-    authenticated: base.authenticated !== false,
+    authenticated: typeof base.authenticated === "boolean" ? base.authenticated : defaults.authenticated,
     onboardingCompleted: Boolean(base.onboardingCompleted),
     user: { ...defaults.user, ...(base.user ?? {}) },
     styleDNA: { ...mergedDna, market },
@@ -413,10 +414,24 @@ export function applyLocalOperation(db: LocalDb, command: StateOperation): Local
         : next.lookbooks;
     return normalizeLocalDb({
       ...next,
+      authenticated: true,
       onboardingCompleted: true,
       vanityItems: mergedVanity,
       savedProductIds: mergedSaved,
       lookbooks: mergedLooks,
+    });
+  }
+
+  if (command.operation === "setAuthenticated") {
+    const nextName =
+      typeof command.displayName === "string" && command.displayName.trim()
+        ? command.displayName.trim()
+        : db.user.displayName;
+    return normalizeLocalDb({
+      ...db,
+      authenticated: command.authenticated,
+      user: { ...db.user, displayName: nextName },
+      settings: { ...db.settings, displayName: nextName },
     });
   }
 

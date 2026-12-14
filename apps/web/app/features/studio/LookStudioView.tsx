@@ -69,6 +69,8 @@ export function LookStudioView({
   db,
   activeLook,
   anchorSku,
+  initialMode = "no-photo",
+  initialStyleAnchor,
   onClearAnchorSku,
   onGenerateNoPhoto,
   onRunPhotoLook,
@@ -80,6 +82,8 @@ export function LookStudioView({
   db: LocalDb;
   activeLook: LookbookRecord | null;
   anchorSku: CatalogSku | null;
+  initialMode?: InputMode;
+  initialStyleAnchor?: StyleAnchor;
   onClearAnchorSku: () => void;
   onGenerateNoPhoto: (config: {
     occasion: OccasionId;
@@ -114,7 +118,7 @@ export function LookStudioView({
   const market = db.settings.market;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [inputMode, setInputMode] = useState<InputMode>("no-photo");
+  const [inputMode, setInputMode] = useState<InputMode>(initialMode);
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>(SAMPLE_PERSONAS[0].id);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [uploadedPreviewUrl, setUploadedPreviewUrl] = useState<string | null>(null);
@@ -141,6 +145,7 @@ export function LookStudioView({
     "spring-summer";
   const styleAnchor =
     (configDraft.forLookKey === currentLookKey ? configDraft.styleAnchor : undefined) ??
+    initialStyleAnchor ??
     activeLook?.styleAnchor ??
     db.styleDNA.styleAnchor;
   const topColorId =

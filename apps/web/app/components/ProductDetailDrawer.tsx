@@ -23,6 +23,7 @@ import {
 } from "../../../../packages/domain";
 import { products, skusBySpuId } from "../catalog-data";
 import { useI18n } from "../i18n";
+import { appHref } from "../lib/assets";
 import { MarketPriceTag, ProductImage, SuitabilityBadge } from "./ui";
 
 const VANITY_STATUSES: Array<{ value: VanityItemStatus; labelKey: string }> = [
@@ -283,6 +284,15 @@ export function ProductDetailDrawer({
               <span>{t("drawer.compareShadeBtn")}</span>
             </button>
           ) : null}
+
+          <a
+            href={appHref(`/catalog/${activeSku.spuId}`)}
+            className="v2-btn-secondary"
+            onClick={onClose}
+          >
+            <span>{t("pdp.openFullPage")}</span>
+            <ArrowTopRightIcon />
+          </a>
 
           <button
             type="button"

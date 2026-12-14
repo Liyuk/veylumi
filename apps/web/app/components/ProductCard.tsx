@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  ArrowTopRightIcon,
   BackpackIcon,
   ExclamationTriangleIcon,
   LayersIcon,
@@ -18,6 +19,7 @@ import {
 } from "../../../../packages/domain";
 import { products, skuById, skusBySpuId } from "../catalog-data";
 import { useI18n } from "../i18n";
+import { appHref } from "../lib/assets";
 import { MarketPriceTag, ProductImage, ProductLikeButton, SuitabilityBadge } from "./ui";
 
 export function ProductCard({
@@ -173,6 +175,15 @@ export function ProductCard({
                 <span>{t("market.localDupeBtn")}</span>
               </button>
             ) : null}
+
+            <a
+              href={appHref(`/catalog/${activeSku.spuId}`)}
+              className="v2-mini-btn v2-card-pdp-link"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span>{t("pdp.openFullPage")}</span>
+              <ArrowTopRightIcon />
+            </a>
           </div>
         </div>
       </div>

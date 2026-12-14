@@ -22,11 +22,22 @@ test("all V2 Web components call translations with existing semantic keys", asyn
   const source = await Promise.all([
     readFile(new URL("../apps/web/app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/admin/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/how-it-works/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/catalog/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/shade-lab/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/privacy/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/catalog/[spuId]/SpuDetailClient.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/looks/[styleId]/LookStyleDetailClient.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ui.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/Shell.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/SiteHeader.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/SiteFooter.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/AuthModal.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/WorkbenchClient.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/OnboardingModal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ProductCard.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ProductDetailDrawer.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/features/landing/LandingHomeView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/atelier/AtelierView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/studio/LookStudioView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/catalog/CatalogView.tsx", import.meta.url), "utf8"),
@@ -66,14 +77,18 @@ test("Web design tokens and generated contracts are consistent", async () => {
   assert.match(apiTypes, /export type StateSnapshot/);
 });
 
-test("V2 Web navigation exposes 4 user destinations with isolated /admin", async () => {
-  const [shell, page] = await Promise.all([
+test("V2 Web navigation isolates /admin across Shell and public site chrome", async () => {
+  const [shell, header, footer, landing, page] = await Promise.all([
     readFile(new URL("../apps/web/app/components/Shell.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/SiteHeader.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/SiteFooter.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/features/landing/LandingHomeView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/page.tsx", import.meta.url), "utf8"),
   ]);
   for (const navId of ["atelier", "studio", "catalog", "me"]) {
     assert.match(shell, new RegExp(`id:\\s*"${navId}"`));
   }
-  assert.doesNotMatch(shell, /\/admin/);
-  assert.doesNotMatch(page, /\/admin/);
+  for (const fileText of [shell, header, footer, landing, page]) {
+    assert.doesNotMatch(fileText, /\/admin/);
+  }
 });

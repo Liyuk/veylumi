@@ -258,7 +258,21 @@ export function createApp({
       const afterSettings = command.settings
         ? applyOperation(afterDna, { operation: "updateSettings", settings: command.settings })
         : afterDna;
-      return { ...afterSettings, onboardingCompleted: true };
+      return { ...afterSettings, onboardingCompleted: true, authenticated: true };
+    }
+
+    if (command.operation === "setAuthenticated" && typeof command.authenticated === "boolean") {
+      return {
+        ...state,
+        authenticated: command.authenticated,
+        user: {
+          ...state.user,
+          displayName:
+            typeof command.displayName === "string" && command.displayName.trim()
+              ? command.displayName.trim()
+              : state.user.displayName,
+        },
+      };
     }
 
     if (command.operation === "addFeedback" && typeof command.feedback === "object") {

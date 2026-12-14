@@ -2,7 +2,12 @@ import type { LocaleCode, SkinProfile, StyleAnchor, TopNecklineColorId } from ".
 
 export function baseAssetPrefix(): string {
   try {
-    const raw = ((import.meta as { env?: Record<string, string> }).env?.BASE_URL ?? "/") || "/";
+    const raw =
+      ((import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ??
+        (typeof window !== "undefined" && window.location.pathname.startsWith("/veylumi")
+          ? "/veylumi/"
+          : "/")) ||
+      "/";
     return raw.endsWith("/") ? raw.slice(0, -1) : raw;
   } catch {
     return "";
@@ -14,6 +19,21 @@ export function publicAssetUrl(relativePath: string): string {
   const prefix = baseAssetPrefix();
   return prefix ? `${prefix}/${clean}` : `/${clean}`;
 }
+
+/** Build internal Next/Vinext navigation href respecting static GitHub Pages subpath (`/veylumi`). */
+export function appHref(routePath: string): string {
+  const clean = routePath === "/" ? "" : `/${routePath.replace(/^\/+/, "")}`;
+  const prefix = baseAssetPrefix();
+  if (!clean) return prefix ? `${prefix}/` : "/";
+  return prefix ? `${prefix}${clean}` : clean;
+}
+
+export const BRAND_VISUALS = {
+  heroPortrait: "brand/hero-portrait.jpg",
+  heroStillLife: "brand/hero-still-life.jpg",
+  heroSwatches: "brand/hero-swatches.jpg",
+  guideOnePhoto: "brand/guide-one-photo.jpg",
+} as const;
 
 export type SamplePersona = {
   id: string;

@@ -2772,3 +2772,451 @@ a {
   max-width: 100%;
 }
 
+/* ==================== V2.3 Sub-Categories, Vanity PAO & Swatch Eyedropper ==================== */
+
+.v2-subcategory-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--v2-border);
+}
+
+.v2-vanity-health-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.v2-vanity-health-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v2-vanity-stat {
+  min-width: 96px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--v2-surface-soft);
+  border: 1px solid var(--v2-border);
+}
+
+.v2-vanity-stat small {
+  display: block;
+  font-size: 11px;
+  color: var(--v2-muted);
+}
+
+.v2-vanity-stat strong {
+  font-size: 18px;
+  color: var(--v2-ink);
+}
+
+.v2-vanity-stat.is-good {
+  background: var(--v2-good-bg);
+  border-color: rgba(43, 107, 87, 0.22);
+}
+
+.v2-vanity-stat.is-warn {
+  background: var(--v2-warn-bg);
+  border-color: rgba(153, 109, 39, 0.24);
+}
+
+.v2-vanity-health-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.v2-vanity-row-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 260px;
+}
+
+.v2-vanity-pao-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.v2-pao-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--v2-border);
+  background: var(--v2-surface-soft);
+  color: var(--v2-plum);
+}
+
+.v2-pao-pill.is-good {
+  background: var(--v2-good-bg);
+  color: var(--v2-good);
+  border-color: rgba(43, 107, 87, 0.26);
+}
+
+.v2-pao-pill.is-warn {
+  background: var(--v2-warn-bg);
+  color: var(--v2-warn);
+  border-color: rgba(153, 109, 39, 0.3);
+}
+
+.v2-pao-pill.is-risk {
+  background: var(--v2-risk-bg);
+  color: var(--v2-risk);
+  border-color: rgba(163, 54, 80, 0.3);
+}
+
+.v2-vanity-month-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--v2-muted);
+}
+
+.v2-vanity-month-input input[type="month"] {
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 8px;
+  padding: 3px 7px;
+  font-size: 12px;
+  background: #ffffff;
+  color: var(--v2-ink);
+}
+
+.v2-custom-swatch-frame {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--v2-border-strong);
+}
+
+.v2-custom-matched-link {
+  margin-top: 3px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--v2-accent-strong);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.v2-swatch-eyedropper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v2-swatch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.v2-swatch-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.v2-swatch-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v2-muted);
+}
+
+.v2-swatch-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.v2-swatch-canvas-col,
+.v2-swatch-results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.v2-swatch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v2-swatch-canvas-stage {
+  position: relative;
+  border-radius: 14px;
+  border: 1px dashed var(--v2-border-strong);
+  background: var(--v2-surface-soft);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.v2-swatch-canvas-stage.has-photo {
+  border-style: solid;
+  background: #ffffff;
+}
+
+.v2-swatch-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+
+.v2-swatch-empty-drop {
+  width: 100%;
+  min-height: 150px;
+  border: none;
+  background: transparent;
+  color: var(--v2-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.v2-swatch-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.v2-swatch-pin.is-active {
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow: 0 0 0 2px var(--v2-accent-strong), 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.v2-swatch-picks-tray small {
+  display: block;
+  font-size: 12px;
+  color: var(--v2-muted);
+  margin-bottom: 6px;
+}
+
+.v2-swatch-manual-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.v2-swatch-manual-row label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-muted);
+  margin-bottom: 4px;
+}
+
+.v2-swatch-manual-row select,
+.v2-swatch-color-inputs input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.v2-swatch-color-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v2-swatch-color-inputs input[type="color"] {
+  width: 38px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.v2-swatch-neutral-banner {
+  background: #ffffff;
+  border: 1px solid var(--v2-border);
+}
+
+.v2-swatch-results-col h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.v2-swatch-matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.v2-swatch-match-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--v2-border);
+}
+
+.v2-swatch-seam-pair {
+  display: flex;
+  width: 56px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--v2-border-strong);
+  flex-shrink: 0;
+}
+
+.v2-swatch-seam-pair span {
+  flex: 1;
+}
+
+.v2-swatch-match-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.v2-swatch-match-info small,
+.v2-swatch-match-info strong,
+.v2-swatch-match-info span,
+.v2-swatch-match-info em {
+  display: block;
+}
+
+.v2-swatch-match-info small {
+  font-size: 11px;
+  color: var(--v2-muted);
+}
+
+.v2-swatch-match-info strong {
+  font-size: 13px;
+}
+
+.v2-swatch-match-info span {
+  font-size: 12px;
+  color: var(--v2-plum-soft);
+}
+
+.v2-swatch-match-info em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-accent-strong);
+}
+
+.v2-swatch-match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.v2-swatch-custom-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--v2-surface-soft);
+  border: 1px solid var(--v2-border);
+}
+
+.v2-swatch-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.v2-swatch-form-grid input {
+  width: 100%;
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+.v2-swatch-form-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v2-swatch-pao-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.v2-swatch-pao-inputs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--v2-muted);
+}
+
+.v2-swatch-pao-inputs input {
+  border: 1px solid var(--v2-border-strong);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: #ffffff;
+  max-width: 135px;
+}
+
+@media (max-width: 860px) {
+  .v2-swatch-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v2-vanity-row-controls {
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .v2-vanity-pao-row {
+    justify-content: flex-start;
+  }
+  .v2-swatch-manual-row,
+  .v2-swatch-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+

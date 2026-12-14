@@ -1,9 +1,38 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { hexToLab } from "./color-science.mjs";
-import { BRAND_MANIFEST, SPU_SEEDS } from "./sources.mjs";
+import { BRAND_MANIFEST, CURATED_SPU_SEEDS, SPU_SEEDS } from "./sources.mjs";
 
 const USD_TO_CNY = 7.25;
+
+function inferSubCategory(seed) {
+  if (seed.subCategory) return seed.subCategory;
+  const hay = `${seed.typeZh ?? ""} ${seed.nameZh ?? ""} ${seed.name ?? ""} ${seed.finish ?? ""}`;
+  switch (seed.categoryId) {
+    case "primer":
+      return "primer-serum";
+    case "concealer":
+      return "liquid-concealer";
+    case "base":
+      return /气垫|cushion/i.test(hay) ? "cushion-foundation" : "liquid-foundation";
+    case "powder":
+      return "pressed-powder";
+    case "contour":
+      return /高光|highlighter/i.test(hay) ? "highlighter" : "bronzer-contour";
+    case "brow":
+      return /眉笔|pencil|brow pop/i.test(hay) ? "brow-pencil" : /眉粉/i.test(hay) ? "brow-powder" : "brow-gel";
+    case "eye":
+      return /睫毛膏|mascara/i.test(hay) ? "mascara" : "eyeshadow-palette";
+    case "blush":
+      return /液体|水光|水润|腮红膏|腮红棒|唇颊|cream|liquid|balm|gel/i.test(hay)
+        ? "liquid-blush"
+        : "powder-blush";
+    case "lip":
+      return /唇釉|唇蜜|果汁|镜光|水光唇釉|gloss|tint/i.test(hay) ? "lip-gloss" : "lip-stick";
+    default:
+      return seed.categoryId;
+  }
+}
 
 const CURATED_TUTORIALS = [
   {
@@ -245,6 +274,7 @@ async function main() {
 
     const fetchedVariants = new Map(fetched.variants.map((v) => [v.match, v]));
     const spuSkuIds = [];
+    const subCategory = inferSubCategory(seed);
 
     seed.variants.forEach((vSeed, variantIdx) => {
       const fVariant = fetchedVariants.get(vSeed.match);
@@ -312,6 +342,7 @@ async function main() {
         region: brand.brandOrigin,
         domain: seed.domain,
         categoryId: seed.categoryId,
+        subCategory,
         type: seed.typeZh,
         name: `${fetched.titleEn}${shadeName && vSeed.match !== "Default Title" ? ` · ${shadeName}` : ""}`,
         nameZh: seed.nameZh,
@@ -324,7 +355,7 @@ async function main() {
         metalTone: vSeed.metalTone ?? null,
         color: vSeed.color,
         colorLab,
-        imageUrl: fVariant.imageUrl ?? fetched.imageUrl ?? null,
+        imageUrl: fVariant.imageUrl ?? fetched.imageUrl ?? vSeed.imageUrl ?? seed.imageUrl ?? null,
         skin: skinLabelZh(seed.skinTags),
         skinTags: seed.skinTags,
         styles: seed.styles,
@@ -340,7 +371,7 @@ async function main() {
         offers: [cnOffer, usOffer],
         source: {
           provider: "shopify-official-json",
-          storeUrl: brand.storeUrl,
+          storeUrl: seed.storeUrl ?? brand.storeUrl,
           handle: seed.handle,
           fetchedAt: fetched.fetchedAt,
           verifiedAt: fetched.fetchedAt,
@@ -355,6 +386,7 @@ async function main() {
       brandOrigin: brand.brandOrigin,
       domain: seed.domain,
       categoryId: seed.categoryId,
+      subCategory,
       typeZh: seed.typeZh,
       name: fetched.titleEn,
       nameZh: seed.nameZh,
@@ -364,7 +396,135 @@ async function main() {
       occasions: seed.occasions,
       seasons: seed.seasons,
       productUrl: fetched.productUrl,
-      imageUrl: fetched.imageUrl,
+      imageUrl: fetched.imageUrl ?? seed.imageUrl ?? null,
+      skuIds: spuSkuIds,
+    });
+  });
+
+  // Track 2: Curated official verified flagship SPUs (strictly appended after SPU_SEEDS to preserve existing SKU IDs)
+  CURATED_SPU_SEEDS.forEach((seed, curatedIdx) => {
+    const spuIdx = SPU_SEEDS.length + curatedIdx;
+    const brand = BRAND_MANIFEST[seed.brandKey];
+    const subCategory = inferSubCategory(seed);
+    const verifiedAt = rawSnapshot.fetchedAt;
+    const spuSkuIds = [];
+
+    seed.variants.forEach((vSeed, variantIdx) => {
+      const id = nextDynamicId++;
+      spuSkuIds.push(id);
+
+      const usdPrice = roundPrice(vSeed.priceUsd ?? seed.priceUsd);
+      const isCnLocal = brand.cnAvailability === "local-official";
+      const cnyPrice = estimateCnyPrice(usdPrice, isCnLocal);
+      const shadeName = vSeed.shadeEn;
+      const skuCode = makeSkuCode(seed.brandKey, spuIdx, variantIdx, shadeName);
+      const externalVariantId = `${seed.spuId}-${variantIdx + 1}`;
+      const cnUrl = brand.cnSearchBase
+        ? `${brand.cnSearchBase}${encodeURIComponent(seed.name)}`
+        : seed.productUrl;
+
+      const colorLab = hexToLab(vSeed.color);
+      const priceTier = computePriceTier(seed.domain, usdPrice);
+
+      const usOffer = {
+        market: "US",
+        currency: "USD",
+        priceAmount: usdPrice,
+        priceDisplay: formatUsd(usdPrice),
+        sourcePriceUsd: usdPrice,
+        retailer: `${brand.brand} Official US`,
+        url: seed.productUrl,
+        linkKind: "direct",
+        availability: "local-official",
+        inStock: true,
+        verifiedAt,
+        affiliateNetwork: "curated-official",
+        trackingMeta: { brandKey: seed.brandKey, externalVariantId },
+      };
+
+      const cnOffer = {
+        market: "CN",
+        currency: "CNY",
+        priceAmount: cnyPrice,
+        priceDisplay: isCnLocal ? `¥${cnyPrice}` : `${formatUsd(usdPrice)} · 约 ¥${cnyPrice}`,
+        sourcePriceUsd: isCnLocal ? null : usdPrice,
+        retailer: brand.cnRetailer,
+        url: cnUrl,
+        linkKind: brand.cnLinkKind,
+        availability: brand.cnAvailability,
+        inStock: true,
+        verifiedAt,
+        affiliateNetwork: isCnLocal ? "cn-official-seed" : "cross-border-seed",
+        trackingMeta: { brandKey: seed.brandKey, externalVariantId },
+      };
+
+      rawProducts.push({
+        id,
+        spuId: seed.spuId,
+        skuCode,
+        externalVariantId,
+        externalSku: null,
+        brand: brand.brand,
+        brandKey: seed.brandKey,
+        brandOrigin: brand.brandOrigin,
+        region: brand.brandOrigin,
+        domain: seed.domain,
+        categoryId: seed.categoryId,
+        subCategory,
+        type: seed.typeZh,
+        name: `${seed.name} · ${shadeName}`,
+        nameZh: seed.nameZh,
+        shade: shadeName,
+        shadeZh: vSeed.shadeZh,
+        tone: vSeed.tone,
+        finish: seed.finish,
+        undertone: vSeed.undertone,
+        shadeDepth: vSeed.shadeDepth ?? null,
+        metalTone: vSeed.metalTone ?? null,
+        color: vSeed.color,
+        colorLab,
+        imageUrl: vSeed.imageUrl ?? seed.imageUrl ?? null,
+        skin: skinLabelZh(seed.skinTags),
+        skinTags: seed.skinTags,
+        styles: seed.styles,
+        occasions: seed.occasions,
+        seasons: seed.seasons,
+        price: formatUsd(usdPrice),
+        priceAmount: usdPrice,
+        currency: "USD",
+        priceTier,
+        latest: true,
+        url: seed.productUrl,
+        inStock: true,
+        offers: [cnOffer, usOffer],
+        source: {
+          provider: "curated-official-verified",
+          storeUrl: brand.storeUrl,
+          handle: seed.handle,
+          fetchedAt: verifiedAt,
+          verifiedAt,
+        },
+      });
+    });
+
+    spus.push({
+      spuId: seed.spuId,
+      brand: brand.brand,
+      brandKey: seed.brandKey,
+      brandOrigin: brand.brandOrigin,
+      domain: seed.domain,
+      categoryId: seed.categoryId,
+      subCategory,
+      typeZh: seed.typeZh,
+      name: seed.name,
+      nameZh: seed.nameZh,
+      finish: seed.finish,
+      skinTags: seed.skinTags,
+      styles: seed.styles,
+      occasions: seed.occasions,
+      seasons: seed.seasons,
+      productUrl: seed.productUrl,
+      imageUrl: seed.imageUrl,
       skuIds: spuSkuIds,
     });
   });
@@ -403,6 +563,8 @@ async function main() {
   };
 
   const byCategory = {};
+  const bySubCategory = {};
+  const byProvider = {};
   const byDomain = { beauty: 0, accent: 0 };
   const byOrigin = {};
   let cnLocalCount = 0;
@@ -412,6 +574,8 @@ async function main() {
 
   for (const sku of products) {
     byCategory[sku.categoryId] = (byCategory[sku.categoryId] ?? 0) + 1;
+    bySubCategory[sku.subCategory] = (bySubCategory[sku.subCategory] ?? 0) + 1;
+    byProvider[sku.source.provider] = (byProvider[sku.source.provider] ?? 0) + 1;
     byDomain[sku.domain] = (byDomain[sku.domain] ?? 0) + 1;
     byOrigin[sku.brandOrigin] = (byOrigin[sku.brandOrigin] ?? 0) + 1;
     if (sku.inStock) inStockCount += 1;
@@ -432,6 +596,8 @@ async function main() {
     totalTutorials: tutorials.length,
     byDomain,
     byCategory,
+    bySubCategory,
+    byProvider,
     byOrigin,
     coverage: {
       cnOffers: products.filter((p) => p.offers.some((o) => o.market === "CN")).length,

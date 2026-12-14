@@ -40,6 +40,7 @@ test("all V2 Web components call translations with existing semantic keys", asyn
     readFile(new URL("../apps/web/app/components/OnboardingModal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ProductCard.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/components/ProductDetailDrawer.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/app/components/SwatchEyedropper.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/landing/LandingHomeView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/atelier/AtelierView.tsx", import.meta.url), "utf8"),
     readFile(new URL("../apps/web/app/features/studio/LookStudioView.tsx", import.meta.url), "utf8"),

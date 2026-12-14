@@ -43,6 +43,8 @@ export function structuralDefaults() {
     savedProductIds: [],
     ownedProductIds: [],
     vanityItems: {},
+    vanityMeta: {},
+    customVanityItems: [],
     analyses: [],
     lookbooks: [],
     capsules: [],
@@ -73,6 +75,14 @@ export function normalizeState(value = {}) {
     mergedSettings.language === "English" || mergedSettings.language === "en-US" ? "en-US" : "zh-CN";
 
   const rawVanity = state.vanityItems && typeof state.vanityItems === "object" ? state.vanityItems : {};
+  const rawVanityMeta = state.vanityMeta && typeof state.vanityMeta === "object" ? state.vanityMeta : {};
+  const cleanVanityMeta = {};
+  for (const [id, meta] of Object.entries(rawVanityMeta)) {
+    const numId = Number(id);
+    if (Number.isInteger(numId) && meta && typeof meta === "object") {
+      cleanVanityMeta[numId] = meta;
+    }
+  }
   const ownedSet = new Set(Array.isArray(state.ownedProductIds) ? state.ownedProductIds : []);
   for (const [id, status] of Object.entries(rawVanity)) {
     const numId = Number(id);
@@ -88,9 +98,11 @@ export function normalizeState(value = {}) {
     onboardingCompleted: Boolean(state.onboardingCompleted),
     user: { ...defaults.user, ...(state.user ?? {}) },
     styleDNA: { ...mergedDna, market },
-    savedProductIds: Array.isArray(state.savedProductIds) ? state.savedProductIds : [],
+    savedProductIds: Array.isArray(state.savedProductIds) ? [...new Set(state.savedProductIds)] : [],
     ownedProductIds: [...ownedSet],
     vanityItems: rawVanity,
+    vanityMeta: cleanVanityMeta,
+    customVanityItems: Array.isArray(state.customVanityItems) ? state.customVanityItems : [],
     analyses: Array.isArray(state.analyses) ? state.analyses : [],
     lookbooks: Array.isArray(state.lookbooks) ? state.lookbooks : [],
     capsules: Array.isArray(state.capsules) ? state.capsules : [],

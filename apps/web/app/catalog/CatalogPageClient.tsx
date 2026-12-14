@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Theme } from "@radix-ui/themes";
 import type { CatalogSku } from "../../../../packages/domain";
-import { products } from "../catalog-data";
+import { healthReport, products } from "../catalog-data";
 import { I18nProvider } from "../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../lib/assets";
 import { buildCollectionPageJsonLd } from "../lib/seo";
@@ -17,9 +17,8 @@ import { CatalogView, type CatalogSubTab } from "../features/catalog/CatalogView
 
 const CATALOG_SCHEMA = buildCollectionPageJsonLd({
   path: "/catalog",
-  name: "Veylumi Verified Dual-Market Catalog (53 SPUs / 133 Shades)",
-  description:
-    "Browse 53 verified beauty and face-framing SPUs and 133 shades across CN and US official channels with CIELAB coordinates and ΔE dupe links.",
+  name: `Veylumi Verified Dual-Market Catalog (${healthReport.totalSpus} SPUs / ${healthReport.totalSkus} Shades)`,
+  description: `Browse ${healthReport.totalSpus} verified beauty and face-framing SPUs and ${healthReport.totalSkus} shades across CN and US official channels with CIELAB coordinates and ΔE dupe links.`,
   breadcrumbs: [
     { name: "首页", path: "/" },
     { name: "产品库", path: "/catalog" },

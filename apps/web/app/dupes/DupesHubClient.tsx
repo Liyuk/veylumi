@@ -37,9 +37,8 @@ const BEAUTY_CATEGORIES: BeautyCategoryId[] = [
 const HUB_SCHEMA = [
   ...buildCollectionPageJsonLd({
     path: "/dupes",
-    name: "Veylumi 44-SPU Beauty Dupe Matrix Index",
-    description:
-      "Programmatic directory of 44 beauty lines with cross-brand CIELAB ΔE76 dupe rankings and dual-market CN/US prices.",
+    name: `Veylumi ${BEAUTY_SPUS.length}-SPU Beauty Dupe Matrix Index`,
+    description: `Programmatic directory of ${BEAUTY_SPUS.length} beauty lines with cross-brand CIELAB ΔE76 dupe rankings and dual-market CN/US prices.`,
     breadcrumbs: [
       { name: "首页", path: "/" },
       { name: "平替实验室", path: "/shade-lab" },
@@ -127,7 +126,7 @@ export function DupesHubClient() {
 
             <section className="m2-page-hero">
               <div>
-                <span className="v2-eyebrow">{t("dupes.hubEyebrow")}</span>
+                <span className="v2-eyebrow">{t("dupes.hubEyebrow", { count: BEAUTY_SPUS.length })}</span>
                 <h1>{t("dupes.hubTitle")}</h1>
                 <p>{t("dupes.hubSubtitle")}</p>
                 <div className="m2-hero-cta-row">

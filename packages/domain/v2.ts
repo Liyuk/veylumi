@@ -18,6 +18,29 @@ export type BeautyCategoryId =
 export type AccentCategoryId = "jewelry" | "bag";
 export type CatalogCategoryId = BeautyCategoryId | AccentCategoryId;
 
+export type BeautySubCategory =
+  | "primer-serum"
+  | "liquid-concealer"
+  | "liquid-foundation"
+  | "cushion-foundation"
+  | "pressed-powder"
+  | "bronzer-contour"
+  | "highlighter"
+  | "brow-pencil"
+  | "brow-powder"
+  | "brow-gel"
+  | "eyeshadow-palette"
+  | "single-glitter"
+  | "eyeliner"
+  | "mascara"
+  | "lash-primer"
+  | "liquid-blush"
+  | "powder-blush"
+  | "lip-gloss"
+  | "lip-tint"
+  | "lip-stick"
+  | string;
+
 export type Undertone = "warm" | "neutral" | "cool" | "unknown";
 export type SkinProfile = "dry" | "oily" | "combination" | "normal" | "unknown";
 export type PriceTier = "all" | "budget" | "mid" | "prestige";
@@ -52,8 +75,35 @@ export type TopNecklineColorId =
 export type MetalTone = "warm-gold" | "cool-silver" | "mixed-pearl-gold";
 
 export type VanityItemStatus = "holy-grail" | "owned" | "too-yellow" | "too-dry" | "too-deep";
+export type VanitySuitabilityTag = "suited" | "neutral" | "avoid";
 export type PracticeCheckIn = "nailed-it" | "eye-tricky" | "base-cakey" | "shade-off";
 export type SuitabilityVerdict = "strong-match" | "try-with-care" | "high-risk";
+
+export type VanityItemMeta = {
+  openedAt?: string | null;
+  paoMonths?: number | null;
+  suitability?: VanitySuitabilityTag | null;
+  note?: string;
+};
+
+export type CustomVanityItem = {
+  id: string;
+  brand: string;
+  name: string;
+  shade: string;
+  categoryId: BeautyCategoryId;
+  subCategory?: string | null;
+  finish?: string;
+  color: string;
+  colorLab: LabColor;
+  status: VanityItemStatus;
+  suitability: VanitySuitabilityTag;
+  openedAt: string | null;
+  paoMonths: number;
+  matchedSkuId: number | null;
+  note: string;
+  createdAt: string;
+};
 
 export type FeedbackKind =
   | "too-yellow"
@@ -90,6 +140,7 @@ export type CatalogSpu = {
   brandOrigin: "欧美" | "日韩" | "国货";
   domain: ProductDomain;
   categoryId: CatalogCategoryId;
+  subCategory?: BeautySubCategory | null;
   typeZh: string;
   name: string;
   nameZh: string;
@@ -115,6 +166,7 @@ export type CatalogSku = {
   region: string;
   domain: ProductDomain;
   categoryId: CatalogCategoryId;
+  subCategory?: BeautySubCategory | null;
   type: string;
   name: string;
   nameZh: string;
@@ -349,3 +401,13 @@ export type SplitShadeComparison = {
   suitabilityB: SkuSuitabilityResult;
   priceDiffNote: string;
 };
+
+export type HexShadeMatch = {
+  sku: CatalogSku;
+  deltaE: number;
+  similarityScore: number;
+  colorDiffNote: string;
+  isLocalOfficial: boolean;
+  offer: MarketOffer;
+};
+

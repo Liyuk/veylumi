@@ -49,9 +49,9 @@ test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", as
   assert.match(robotsTxt, /User-agent:\s*PerplexityBot/i);
   assert.match(robotsTxt, /Sitemap:\s*https:\/\/liyuk\.github\.io\/veylumi\/sitemap\.xml/);
 
-  // sitemap.xml checks (108 public URLs, zero private/internal URLs)
+  // sitemap.xml checks (152 public URLs, zero private/internal URLs)
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 108, `Expected 108 public URLs in sitemap.xml, got ${locs.length}`);
+  assert.equal(locs.length, 152, `Expected 152 public URLs in sitemap.xml, got ${locs.length}`);
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot"));
@@ -124,7 +124,7 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   assert.ok(lookSchemas.some((s) => s["@type"] === "HowTo"), "Missing HowTo schema");
   assert.ok(lookSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on look page");
 
-  // 5. Programmatic Dupe Detail Page /dupes/spu-fwee-pudding-pot
+  // 5. Programmatic Dupe Detail Pages (existing & newly added v2.3.0 SPUs)
   const dupeHtml = await renderRouteHtml("/dupes/spu-fwee-pudding-pot");
   assert.match(dupeHtml, /<title>fwee.*平替.*\| Veylumi<\/title>/);
   assert.match(
@@ -137,6 +137,16 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   const dupeSchemas = parseJsonLdScripts(dupeHtml);
   assert.ok(dupeSchemas.some((s) => s["@type"] === "ItemList"), "Missing ItemList schema on dupe page");
   assert.ok(dupeSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on dupe page");
+
+  for (const newDupeRoute of [
+    "/dupes/spu-dior-lip-maximizer",
+    "/dupes/spu-ud-moondust",
+    "/dupes/spu-3ce-face-blush",
+  ]) {
+    const html = await renderRouteHtml(newDupeRoute);
+    assert.match(html, /data-aeo-summary/, `Missing data-aeo-summary on ${newDupeRoute}`);
+    assert.match(html, /<table class="m2-dupe-table"/, `Missing dupe table on ${newDupeRoute}`);
+  }
 
   // 6. Private/interactive routes are noindex
   for (const privateRoute of ["/admin", "/workspace", "/studio"]) {

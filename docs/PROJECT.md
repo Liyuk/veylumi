@@ -1,9 +1,9 @@
-# Veylumi v2.2.0 项目全貌文档
+# Veylumi v2.3.0 项目全貌文档
 
-> 面向中国与美国用户的 **轻盈个人美妆决策、双区色号与 SEO/AEO 平替智能站点** —— 以「80% 硬核美妆实用 + 20% 面周协调」为核心，1 张自然光照片或手边已知彩妆起步，打通选色号、算平替、化妆台优先复用与妆容跟练闭环；并具备完整的搜索引擎（SEO）、AI 答案引擎（AEO）与大模型引用协议（GEO）底座。
+> 面向中国与美国用户的 **轻盈个人美妆决策、双区色号与 SEO/AEO 平替智能站点** —— 以「80% 硬核美妆实用 + 20% 面周协调」为核心，1 张自然光照片或本地试色 / 手边已知彩妆起步，打通选色号、算平替、PAO 开封保质期体检、化妆台优先复用与妆容跟练闭环；并具备完整的搜索引擎（SEO）、AI 答案引擎（AEO）与大模型引用协议（GEO）底座。
 
 > **📌 线上体验站（桌面 + 手机直连）**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> 全站导出为零后端静态站点（**112 个预渲染静态路由**，覆盖 L1 官网首页、L2 专题页与平替全库 `/dupes`、**53 个** L3 单品页、**44 个** L3 程序化平替矩阵页与 **5 套** 妆风攻略页；其中 **108 条** 公开 URL 收录于 [`sitemap.xml`](https://liyuk.github.io/veylumi/sitemap.xml)），数据保存在浏览器本地，无需配置服务器或 Key 即可完整试用；若需服务端 API 持久化、SSE 任务队列与自备视觉大模型（BYOK Vision），可两条命令在本地运行完整版。
+> 全站导出为零后端静态站点（**156 个预渲染静态路由**，覆盖 L1 官网首页、L2 专题页与平替全库 `/dupes`、**75 个** L3 单品页、**66 个** L3 程序化平替矩阵页与 **5 套** 妆风攻略页；其中 **152 条** 公开 URL 收录于 [`sitemap.xml`](https://liyuk.github.io/veylumi/sitemap.xml)），数据保存在浏览器本地，无需配置服务器或 Key 即可完整试用；若需服务端 API 持久化、SSE 任务队列与自备视觉大模型（BYOK Vision），可两条命令在本地运行完整版。
 
 ---
 
@@ -12,10 +12,10 @@
 1. [V2 为什么重写：从「泛颜值工具」聚焦到「真实美妆工作台」](#1-v2-为什么重写从泛颜值工具聚焦到真实美妆工作台)
 2. [快速上手：线上体验与本地开发运行](#2-快速上手线上体验与本地开发运行)
 3. [L1 / L2 / L3 多级架构与实机界面导览（含 11 张实拍截图）](#3-l1--l2--l3-多级架构与实机界面导览含-11-张实拍截图)
-4. [双区真实商品库、CIELAB ΔE 引擎与 Vanity-First 迭代（v2.1.0）](#4-双区真实商品库cielab-δe-引擎与-vanity-first-迭代v210)
+4. [双轨商品库、CIELAB ΔE 细分平替、PAO 体检与本地试色取色器（v2.1.0 → v2.3.0）](#4-双区真实商品库cielab-δe-引擎与-vanity-first-迭代v210)
 5. [外观与设计系统：风格 2「韩系清透水光风」](#5-外观与设计系统风格-2韩系清透水光风)
 6. [AI 采样链路、零存储隐私与反幻觉机制](#6-ai-采样链路零存储隐私与反幻觉机制)
-7. [SEO / GEO / AEO 架构与 44 个程序化平替页（v2.2.0）](#7-seo--geo--aeo-架构与-44-个程序化平替页v220)
+7. [SEO / GEO / AEO 架构与 66 个程序化平替页（v2.2.0 → v2.3.0）](#7-seo--geo--aeo-架构与-44-个程序化平替页v220)
 8. [仓库结构、Web-First 端收敛与后端契约](#8-仓库结构web-first-端收敛与后端契约)
 9. [测试矩阵、静态构建与发布体系](#9-测试矩阵静态构建与发布体系)
 10. [V1 已知缺陷回溯（含 A.1 修复说明）与后续路线图](#10-v1-已知缺陷回溯含-a1-修复说明与后续路线图)
@@ -26,12 +26,12 @@
 
 在 V1 阶段，我们把目标定得很大（三端客户端、全身穿搭预留、单一 AI 报告页），结果发现两个真实痛点：
 1. **对新手与日常使用门槛高**：打开页面直接就是一个需要登录的工作台，缺少清晰的一图上手指引和能自由逛的产品色号库；
-2. **穿搭与彩妆混杂导致认知臃肿**：用户打开美妆工具最核心的问题其实是「底色冷暖怎么选」「手边那几支唇釉腮红能搭吗」「今天穿这件衣服嘴唇该涂浓还是淡」「怎么几分钟跟画出来」——而不是填写身高体重腰围和全身衣橱。
+2. **穿搭与彩妆混杂导致认知臃肿**：用户打开美妆工具最核心的问题其实是「底色冷暖怎么选」「手边那几支唇釉腮红能搭吗」「已开封睫毛膏/唇釉到没过期」「今天穿这件衣服嘴唇该涂浓还是淡」「怎么几分钟跟画出来」——而不是填写身高体重腰围和全身衣橱。
 
 因此，**Veylumi V2** 确立了清晰的产品收敛原则：
-- **80% 硬核美妆实用**：真实可用色号库、Findation 式已知彩妆锚点推导、CIELAB $\Delta E$ 同系平替与零缝隙比色、极速 3 步 / 完整 8 步可勾选跟练教程、避雷反选（记下哪些粉底发黄、哪些眼影卡粉）以及 `v2.1.0` 上线的 **Vanity-First 化妆包优先复用与补购差额预算**。
+- **80% 硬核美妆实用**：真实可用色号库、Findation 式已知彩妆锚点推导、CIELAB $\Delta E$ 同细分平替与零缝隙比色、极速 3 步 / 完整 8 步可勾选跟练教程、避雷反选（记下哪些粉底发黄、哪些眼影卡粉）、**Vanity-First 化妆包优先复用与补购差额预算**，以及 `v2.3.0` 上线的 **PAO 开封保质期体检** 与 **零上传本地 Canvas 试色取色器**。
 - **20% 面周协调（Face-Framing Harmony）**：只抓离脸最近的「上衣领口颜色、金属耳饰冷暖与随身包袋色块」，一句话联动唇颊明暗度调整。
-- **日韩清透妆容优先**：无论是自己帮伴侣日常画清透日韩妆，还是女生清晨出门挑色，全站视觉和默认预设围绕 **「清冷韩系柔雾（`korean-soft`）」** 与中美高可达性的日韩/欧美/国货单品构建。
+- **日韩清透妆容优先**：全站视觉和默认预设围绕 **「清冷韩系柔雾（`korean-soft`）」** 与中美高可达性的日韩/欧美/国货单品构建，覆盖从底妆、遮瑕、眼线/睫毛/单色碎钻到唇颊高光的完整日常场景。
 
 ---
 
@@ -43,17 +43,18 @@
 - **L2 核心工具页**：
   - 一图上手指南：https://liyuk.github.io/veylumi/how-it-works
   - 双区真实产品库：https://liyuk.github.io/veylumi/catalog
-  - CIELAB 平替实验室：https://liyuk.github.io/veylumi/shade-lab
-  - 44 款彩妆平替矩阵索引：https://liyuk.github.io/veylumi/dupes
+  - CIELAB 平替实验室 & 本地 Canvas 试色取色器：https://liyuk.github.io/veylumi/shade-lab
+  - 66 款彩妆平替矩阵索引：https://liyuk.github.io/veylumi/dupes
   - 隐私与反幻觉白皮书：https://liyuk.github.io/veylumi/privacy
   - 个人画室与 AI 妆造台（`noindex`）：https://liyuk.github.io/veylumi/workspace 、https://liyuk.github.io/veylumi/studio
 - **L3 单品、平替矩阵与妆风示例**：
   - fwee 唇颊两用布丁膏单品页：https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot
   - fwee 唇颊两用布丁膏平替矩阵：https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot
-  - rom&nd 果汁镜面唇釉平替矩阵：https://liyuk.github.io/veylumi/dupes/spu-romand-juicy-tint
+  - Dior 迪奥魅惑丰唇蜜平替矩阵：https://liyuk.github.io/veylumi/dupes/spu-dior-lip-maximizer
+  - Urban Decay 牛郎单色碎钻平替矩阵：https://liyuk.github.io/veylumi/dupes/spu-ud-moondust
   - 清冷韩系柔雾妆风攻略：https://liyuk.github.io/veylumi/looks/korean-soft
 - **搜索引擎与 AI 爬虫知识入口**：
-  - `sitemap.xml` (108 URL)：https://liyuk.github.io/veylumi/sitemap.xml
+  - `sitemap.xml` (152 URL)：https://liyuk.github.io/veylumi/sitemap.xml
   - `robots.txt`：https://liyuk.github.io/veylumi/robots.txt
   - `llms.txt` & `llms-full.txt`：https://liyuk.github.io/veylumi/llms.txt 、https://liyuk.github.io/veylumi/llms-full.txt
 
@@ -72,14 +73,14 @@ npm run dev
 常用工程脚本速查：
 
 ```bash
-npm run catalog:verify      # 校验 53 SPUs / 133 SKUs 双区价格、图片与链接格式
+npm run catalog:verify      # 校验 75 SPUs / 191 SKUs 双区价格、图片与链接格式
 npm run seo:generate        # 生成 apps/web/public/{robots.txt,sitemap.xml,llms.txt,llms-full.txt}
 npm run tokens:generate     # 从 packages/design-tokens/tokens.json 重新生成 CSS Token
-npm run i18n:generate       # 验证 389 条中英语义词条并导出资源
+npm run i18n:generate       # 验证 435 条中英语义词条并导出资源
 npm run typecheck           # 全仓 TypeScript 类型校验
 npm run lint                # ESLint 检查
-npm test                    # 契约生成 + Next/Vinext 构建 + 71 项单测与集成测试
-npm run build:static        # 执行 seo:generate、导出 112 个静态路由并重写 /veylumi 前缀与目录兜底
+npm test                    # 契约生成 + Next/Vinext 构建 + 74 项单测与集成测试
+npm run build:static        # 执行 seo:generate、导出 156 个静态路由并重写 /veylumi 前缀与目录兜底
 ```
 
 ---
@@ -102,27 +103,27 @@ V2 将「公开官网科普与选品体验」与「登录态个人画室」清�
 
 ### 3.3 L2 双区产品与平替库 `/catalog`
 
-支持按 **9 大彩妆品类**（妆前、遮瑕、底妆、定妆、修容、眉部、眼妆、腮红、唇妆）与 **2 大配饰品类**（耳饰、包袋）切换，并按 `日韩 / 欧美 / 国货` 产地、肤质适配、价位带及「仅看当前国家官方在售」实时过滤；筛选计数精确同时呈现 **款数与真实色号数量（如 `共 44 款单品 / 116 个色号`）**；同一 SPU 卡片上可直接点圆点切换 sibling 色号预览。
+支持按 **9 大彩妆品类**（妆前、遮瑕、底妆、定妆、修容、眉部、眼妆、腮红、唇妆）与 **2 大配饰品类**（耳饰、包袋）切换，眼妆与修容下进一步支持 **细分胶囊（`多色眼影盘 / 单色亮片 / 眼线笔液 / 睫毛膏打底 / 修容 / 高光`）**，并按 `日韩 / 欧美 / 国货` 产地、肤质适配、价位带及「仅看当前国家官方在售」实时过滤；筛选计数精确同时呈现 **款数与真实色号数量（如 `共 66 款单品 / 174 个色号`）**；同一 SPU 卡片上可直接点圆点切换 sibling 色号预览。
 
 ![双区产品库 L2](screenshots/v2-03-catalog.png)
 
-### 3.4 L2 CIELAB 平替实验室 `/shade-lab`
+### 3.4 L2 CIELAB 平替实验室 & 本地 Canvas 试色取色器 `/shade-lab`
 
-针对某款心仪色号（如全球断货或海淘较贵单品），计算 **CIELAB $\Delta E_{76}$ 色差**、明度差与红黄偏暖偏冷差，优先筛选当前国家（中国大陆 / 美国海外）本地官方通道可买到的跨品牌平替；支持 `/shade-lab?left=99&right=103` URL 深链自动联动基准色号并滚至 **零缝隙双色拼接比色面板**，纯白内衬下零干扰肉眼比对。
+针对某款心仪色号（如全球断货或海淘较贵单品），计算 **CIELAB $\Delta E_{76}$ 色差**、明度差与红黄偏暖偏冷差，优先筛选当前国家（中国大陆 / 美国海外）本地官方通道可买到的跨品牌平替；支持 `/shade-lab?left=99&right=103` URL 深链自动联动基准色号并滚至 **零缝隙双色拼接比色面板**，纯白内衬下零干扰肉眼比对。`v2.3.0` 同页内置 **零上传 Canvas 试色取色器（`SwatchEyedropper`）**，游客也可直接点选本地试色照像素获取 `Hex + 建议冷暖`，即时检索官库最接近色号。
 
 ![平替实验室 L2](screenshots/v2-04-shade-lab.png)
 
-### 3.5 L3 全量静态单品页 `/catalog/[spuId]`（共 53 个 SPU 页）
+### 3.5 L3 全量静态单品页 `/catalog/[spuId]`（共 75 个 SPU 页）
 
 每个系列均生成独立静态详情页：展示官网实拍大图、系列下全量在售色号胶囊选择器、CN ¥ 与 US $ 双区通道对比卡片与直达官网链接、个人化妆台反馈标签（`真爱空瓶` / `日常在用` / `上脸偏黄` / `容易卡粉` / `颜色过深`）、跨品牌 $\Delta E$ 平替列表、直达对应 `/dupes/[spuId]` 完整对比矩阵的按钮、3 组定制问答以及手法跟练视频。
 
 ![fwee 布丁膏单品详情页 L3](screenshots/v2-05-pdp-fwee.png)
 
-### 3.6 L2 平替全库 `/dupes` & L3 44 个程序化平替对比矩阵 `/dupes/[spuId]`（`v2.2.0` 新增）
+### 3.6 L2 平替全库 `/dupes` & L3 66 个程序化平替对比矩阵 `/dupes/[spuId]`（`v2.2.0` → `v2.3.0`）
 
 专为高意图「找某款单品平替」搜索及 AI 答案引用打造：
-- **`/dupes` 平替索引中心**：按 9 大彩妆分类与关键词检索全部 44 款在售彩妆系列，直观预览每一款 Top 1 跨品牌平替的相似度、$\Delta E_{76}$ 与本区官旗最高省钱比例；
-- **`/dupes/[spuId]` 44 个独立静态平替对比页**：顶部呈现 **`[data-aeo-summary]` 直接结论卡片**（2 句话直出最接近平替色号、$\Delta E_{76}$ 与中美售价省幅），支持就地切换该系列任意 sibling 原色号并勾选「仅看本区官方可直购」，下方渲染语义化 `<table>` 对比矩阵与 `ItemList` + `FAQPage` Schema。
+- **`/dupes` 平替索引中心**：按 9 大彩妆分类与关键词检索全部 66 款在售彩妆系列，直观预览每一款 Top 1 跨品牌平替的相似度、$\Delta E_{76}$ 与本区官旗最高省钱比例；
+- **`/dupes/[spuId]` 66 个独立静态平替对比页**：顶部呈现 **`[data-aeo-summary]` 直接结论卡片**（2 句话直出最接近平替色号、$\Delta E_{76}$ 与中美售价省幅），支持就地切换该系列任意 sibling 原色号并勾选「仅看本区官方可直购」，下方渲染语义化 `<table>` 对比矩阵与 `ItemList` + `FAQPage` Schema；`v2.3.0` 按 `subCategory` 细分分组（如眼线对眼线、高光对高光、单色亮片对单色亮片）。
 
 ![fwee 布丁膏程序化平替对比矩阵页](screenshots/v2-11-dupes-fwee.png)
 
@@ -136,8 +137,8 @@ V2 将「公开官网科普与选品体验」与「登录态个人画室」清�
 
 访客点击「登录 / 进入工作台」即可一键无密体验（在 `AuthModal` 输入自定义昵称时，提交按钮实时回显「以 {你的昵称} 进入工作台」或通过 10 秒 Findation 热门日韩单品冷启动），进入个人画室与 AI 妆造台：
 - **今日画室**：显示肤色通行证、**7 色上衣领口互动条** 与当前最顺手 4 件核心单品情绪板；
-- **AI 妆造台**：支持 **无图直出 / 3 套示例模特照 / 上传正面自然光照** 三种入口，支持 **「优先用化妆包已有单品（Vanity-First）」开关**，自动标识每步「化妆包已有 · 直接用」与 **「已有 N 件 · 仅需补购 ¥/\$X」** 真实预算差额；支持自由切换 **极速 3 步 ↔ 完整 8 步**、单槽位换款及 `1080×1350` PNG 妆卡与 Markdown 导出；
-- **我的化妆包**：支持按品牌/品名/色号即时搜索全库 **133 个在售 SKU** 并一键标记入包。
+- **AI 妆造台**：支持 **无图直出 / 3 套示例模特照 / 上传正面自然光照** 三种入口，支持 **「优先用化妆包已有单品（Vanity-First）」开关**，自动标识每步「化妆包已有 · 直接用」与 **「已有 N 件 · 仅需补购 ¥/\$X」** 真实预算差额，并在 `v2.3.0` 提示同品类的 **本地自定义化妆包单品**；支持自由切换 **极速 3 步 ↔ 完整 8 步**、单槽位换款及 `1080×1350` PNG 妆卡与 Markdown 导出；
+- **我的化妆包（`v2.3.0` 全面升级）**：支持按品牌/品名/色号即时搜索全库 **191 个在售 SKU**；新增顶部 **健康概览条**（总单品 / 衬肤适合 / 到期预警）、**PAO 开封月份追踪（眼周湿品 `6M`、底妆/唇蜜 `12M`、唇膏 `18M`、粉质 `24M`）**、临期一键直达 `/dupes` 或实验室补货，以及内置 **零上传本地 Canvas 试色取色器** 保存库外单品。
 
 ![个人画室 Workspace](screenshots/v2-07-workspace.png)
 
@@ -155,39 +156,29 @@ V2 将「公开官网科普与选品体验」与「登录态个人画室」清�
 
 ---
 
-## 4. 双区真实商品库、CIELAB $\Delta E$ 引擎与 Vanity-First 迭代（v2.1.0）
+## 4. 双轨商品库、CIELAB $\Delta E$ 细分平替、PAO 体检与本地试色取色器（v2.1.0 → v2.3.0）
 
-### 4.1 SPU / SKU 层级与真实商店抓取
+### 4.1 双轨 SPU / SKU 采集与构筑管线
 
-与 V1 写死单条测试数据不同，V2 在 `scripts/catalog/` 建立了一套可复现的数据工坊：
-1. [`sources.mjs`](../scripts/catalog/sources.mjs) 定义 **21 个品牌 manifest 字段条目** 与 **53 组 SPU 种子**；
-2. [`fetch.mjs`](../scripts/catalog/fetch.mjs) 直接请求各品牌官方 Shopify `/products.json`（支持 `--only-missing` 增量拉取以稳定保留历史 SKU ID），提取真实 `externalVariantId`、`externalSku`、美元售价、库存与 Variant 官图写入 `packages/catalog/raw-snapshot.json`；
-3. [`build.mjs`](../scripts/catalog/build.mjs) 结合 [`color-science.mjs`](../scripts/catalog/color-science.mjs) 为每条 SKU 算出精确 **CIELAB ($L^*, a^*, b^*$)** 三维色彩坐标，生成 **CN ¥ / US $** 双通道 Offer 并绑定 **14 篇跟练教程**；
-4. [`verify.mjs`](../scripts/catalog/verify.mjs) 强制校验 schema、品类非空、色值合法、双区货币及全量 133 个官图与官网 URL 格式（可选 `--check-links` 探测线上 HTTP 状态）。
+与 V1 写死单条测试数据不同，V2 在 `scripts/catalog/` 建立了一套可复现的双轨数据工坊：
+1. [`sources.mjs`](../scripts/catalog/sources.mjs) 定义 **34 个品牌条目**、**69 组 Shopify `SPU_SEEDS`**（Track 1，含韩元定价商品的 `priceScale` 归一化与跨店 `storeUrl` 解析）与 **6 组官网专柜核验 `CURATED_SPU_SEEDS`**（Track 2：`Dior`、`Chanel`、`Urban Decay`、`Lancôme`、`Giorgio Armani`、`SUQQU`）；
+2. [`fetch.mjs`](../scripts/catalog/fetch.mjs) 直接请求各品牌官方 Shopify `/products.json`（支持单品 Handle 抓取与 `--only-missing` 增量拉取以稳定保留历史 SKU ID `1..133`），提取真实 `externalVariantId`、`externalSku`、美元售价、库存与 Variant 官图写入 `packages/catalog/raw-snapshot.json`；
+3. [`build.mjs`](../scripts/catalog/build.mjs) 自动推断全量 `subCategory`（细分出 `eyeliner`、`mascara`、`lash-primer`、`single-glitter`、`highlighter`、`brow-powder` 等）并结合 [`color-science.mjs`](../scripts/catalog/color-science.mjs) 为每条 SKU 算出精确 **CIELAB ($L^*, a^*, b^*$)** 坐标，生成 **CN ¥ / US $** 双通道 Offer 并绑定 **14 篇跟练教程**；
+4. [`verify.mjs`](../scripts/catalog/verify.mjs) 强制校验 schema、品类非空、色值合法、双区货币及全量 191 个官图与官网 URL 格式（可选 `--check-links` 探测线上 HTTP 状态）。
 
 ### 4.2 当前库容分布（实测 `health-report.json`）
 
-- **总规模**：**53 个 SPU（44 美妆 + 9 配饰）/ 133 个在售 SKU / 14 篇教程**
-- **两大领域**：美妆 9 类共 **116 个 SKU**；面周配饰 2 类（耳饰 `7` + 包袋 `10`）共 **17 个 SKU**
-- **日韩清透专区亮点**：在原有 `CANMAKE`、`CLIO · Peripera`、`Dasique` 基础上，囊括 **13 款实采热门 SPU（35 个变体色号）**：
-  - `fwee`：唇颊两用布丁膏、玻璃糖果水光果冻膏、柔融双色微醺腮红、3D 透明玻璃丰盈唇釉
-  - `rom&nd`：果汁持久镜面唇釉、玻璃水光融唇棒、水光镜面彩色唇蜜、果汁滚珠清透腮红
-  - `CANMAKE`：泪袋卧蚕四格盘、水光清凉融唇膏
-  - `Dasique`：丝绒柔纱芭蕾系列腮红
-  - `TIRTIR`：红蛋持妆气垫、清透水光护肤气垫
-- **双区可达性**：CN 报价 **133 / 133**（其中本国官方渠道 **60**、其余标明跨境参考），US 官方本地直购 **133 / 133**，官方商品图片覆盖 **133 / 133 (100%)**。
+- **总规模**：**34 个品牌 / 75 个 SPU（66 美妆 + 9 配饰）/ 191 个在售 SKU / 14 篇教程**
+- **双轨来源**：Track 1 `shopify-official-json` **170 SKU** + Track 2 `curated-official-verified` **21 SKU**
+- **两大领域与产地**：美妆 9 类共 **174 个 SKU**；面周配饰 2 类（耳饰 `7` + 包袋 `10`）共 **17 个 SKU**；覆盖 欧美 `84`、日韩 `78`、国货 `29`
+- **v2.3.0 新增高频空白品类**：补全 `Tom Ford`、`Bobbi Brown`（月光石单色亮片）、`Urban Decay`（牛郎 Moondust 碎钻）、`CANMAKE`（极细眼线胶笔 / 睫毛定型打底 / 生巧水光高光）、`Kiss Me`（防水睫毛膏 / 眼线液）、`ETUDE`（睫毛定型打底）、`CLIO`（极细眼线胶笔）、`3CE`（九色眼影盘 / 单色腮红）、`ABH`（Soft Glam 眼影盘 / Brow Wiz 眉笔 / 高光）、`M·A·C`（妆前精华）、`Dior`、`Chanel`、`Lancôme`、`Giorgio Armani` 与 `SUQQU`
+- **双区可达性**：CN 报价 **191 / 191**（其中本国官方渠道 **106**、其余标明跨境参考），US 官方本地直购 **191 / 191**，官方商品图片覆盖 **191 / 191 (100%)**。
 
-### 4.3 个性化推荐与评分机制（[`packages/domain`](../packages/domain)）
+### 4.3 个性化评分、PAO 保质期与 Canvas 本地取色引擎（[`packages/domain`](../packages/domain)）
 
-- **单品适配评分（`evaluateSkuSuitability`）**：综合考量当前国家购买便利度、底色（冷/暖/中性）与深浅协调、肤质兼容度（干皮避雾面控油、油皮优持妆）、化妆台已有同系相似色提醒、以及用户历史标注的负面排雷（如标注某款 `too-yellow` 将自动降权同温差高黄调色号）。
-- **整套妆容生成引擎（`generateCompleteLook`）**：围绕「底色 + 肤质 + 场合 + 季节 + 妆风 + 领口颜色 + 预算带」一次输出完整 8 步计划，标注每步核心 3 步标记、手法用量避雷、每步主选与备选单品及面周配饰五金冷暖方案。
-
-### 4.4 Vanity-First 复用与 US / EN 零泄漏能力（`v2.1.0`）
-
-经过 4 类真实用户画像（中国新手 / 日韩控 / US+EN 英文用户 / 老用户切换语言）实机巡检迭代：
-- **化妆包优先复用算法（`prioritizeVanity`）**：生成妆容时，标记为 `holy-grail`（`+180`）或 `owned`（`+150`）的自用色号显著提升优先级，而负反馈闲置单品仍严格降权避开；UI 同步给出 **「已有几件 · 仅需补购 ¥/\$X」** 预算拆分；
-- **全库 133 SKU 搜索入包**：个人空间提供即时搜品牌、系列或色号加入化妆包的入口，冷启动预设升级为 8 品牌日韩/经典人气单品；
-- **US + EN 零中文泄漏与双语投影**：补全 `formatBrandName`、`formatBrandOrigin`、`formatRetailerLabel`、`formatSkuFinish`、`formatSkuToneSummary` 与 `WorkbenchClient` 历史妆卡双语动态重投影，彻底解决 US `$` 模式下误显 `· 约 ¥` 或切英文后妆卡残留中文的问题。
+- **单品适配与同细分平替（`evaluateSkuSuitability` / `findShadeAlternatives`）**：综合考量当前国家购买便利度、底色（冷/暖/中性）与深浅协调、肤质兼容度及历史负面排雷；在查找平替时按 `subCategory` 细分隔离（眼线仅匹配眼线、高光仅匹配高光、单色碎钻仅匹配单色碎钻），若同类池为空则安全回退同品类。
+- **整套妆容生成引擎（`generateCompleteLook`）**：围绕「底色 + 肤质 + 场合 + 季节 + 妆风 + 领口颜色 + 预算带」输出 8 步计划、3 步快速切换及面周五金建议，并支持 `prioritizeVanity` 优先复用。
+- **PAO 开封卫生期与本地试色取色（[`pao.ts`](../packages/domain/pao.ts) & `findClosestSkusByHex`）**：按眼周液体 `6M`、液体底妆/遮瑕/唇蜜 `12M`、唇膏 `18M`、粉质 `24M` 计算到期状态；配合 [`SwatchEyedropper.tsx`](../apps/web/app/components/SwatchEyedropper.tsx) 将本地试色照片像素转为 Hex / CIELAB 坐标并实时匹配全库最近色号，同时支持 `customVanityItems` 持久化与一键全部清空。
 
 ---
 
@@ -207,32 +198,32 @@ V2 将全站彻底统一为 **「风格 2 · 韩系清透水光风（冰白微�
 
 ## 6. AI 采样链路、零存储隐私与反幻觉机制
 
-1. **静态模式本地 Canvas 采样**：在 GitHub Pages 零后端模式下，上传正面自然光照照片后仅在当前浏览器内存的 Canvas 中对脸颊、额头、下颌高光/避阴影采样出 sRGB 均值并转入 CIELAB 计算底调与深浅分档；**原图字节流采样完毕立即释放，不写入持久存储也不发往远程服务器**。
-2. **可选 3 天本地缩略图保留**：仅当用户主动开启对比保留时，才在浏览器 `localStorage` 保存一张最大 `360px` 压缩缩略图，并在我的空间隐私审计账本提供倒计时清理与 1 键全面抹除（`clearAllData`）。
+1. **静态模式本地 Canvas 采样与取色**：在 GitHub Pages 零后端模式下，人像光色采样与 `v2.3.0` 新增的臂试色取色器均在当前浏览器内存的 Canvas 中提取 sRGB / Hex 并转入 CIELAB 坐标；**绘入 Canvas 后立即通过 `URL.revokeObjectURL` 释放并在清空或卸载组件时清零画布，原图永不写入 `localStorage` 也不发往远程服务器**。
+2. **可选 3 天本地缩略图保留**：仅当用户主动开启对比保留时，才在浏览器 `localStorage` 保存一张最大 `360px` 压缩缩略图，并在我的空间隐私审计账本提供倒计时清理与 1 键全面抹除（`clearAllData` 同步清空 `vanityMeta` 与 `customVanityItems`）。
 3. **仅存标签页内存的 BYOK**：用户在本地设置填入自备 OpenAI 兼容视觉 API Key 时，仅保留在 `window.sessionStorage` 中，关闭当前标签页自动销毁，服务端日志亦绝不打印或留存明文凭证。
-4. **严格 AI 反幻觉护栏**：无论采用本地 Canvas、Codex CLI 还是 BYOK Vision，视觉分析层只产出光影/肌理/色调观察；页面最终渲染的**所有品牌名、色号、Hex 值、价格与官网直链，100% 确定性地索引自 verified 目录 `packages/catalog/catalog.json`**，杜绝模型凭空捏造不存在的色号。
+4. **严格 AI 反幻觉护栏**：无论采用本地 Canvas 还是 BYOK Vision，视觉分析层只产出光影/肌理/色调观察；页面最终渲染的**所有官网品牌名、色号、Hex 值、价格与官网直链，100% 确定性地索引自 verified 目录 `packages/catalog/catalog.json`**（库外自定义化妆包单品显式标注为自定义条目并附最接近官库对照色）。
 
 ---
 
-## 7. SEO / GEO / AEO 架构与 44 个程序化平替页（`v2.2.0`）
+## 7. SEO / GEO / AEO 架构与 66 个程序化平替页（`v2.2.0` → `v2.3.0`）
 
-`v2.2.0` 在保持零后端架构与 0 双重前缀污染（`/veylumi/veylumi` 严禁发生）前提下，落地了面向 **传统搜索引擎（SEO）、AI 答案摘要（AEO）与大模型知识检索（GEO）** 的全链路体系：
+`v2.2.0` 起落地、并于 `v2.3.0` 随目录扩容全量扩展的 **传统搜索引擎（SEO）、AI 答案摘要（AEO）与大模型知识检索（GEO）** 体系：
 
 1. **无冲突 Server/Client 元数据分层（[`apps/web/app/lib/seo.ts`](../apps/web/app/lib/seo.ts)）**：
-   - 将 `/catalog`、`/dupes`、`/catalog/[spuId]`、`/dupes/[spuId]`、`/looks/[styleId]` 构建为 Server 入口输出精确 `Metadata`（独立 `<title>`、`<meta name="description">`、`<link rel="canonical">`、`openGraph` 与 `twitter` 卡片），而 `"use client"` L2 页（`/how-it-works`、`/shade-lab`、`/privacy`）采用同级 Server `layout.tsx` 注入，避免布局元数据意外级联污染子页；
+   - 将 `/catalog`、`/dupes`、`/catalog/[spuId]`、`/dupes/[spuId]`、`/looks/[styleId]` 构建为 Server 入口输出动态 `Metadata`（独立 `<title>`、`<meta name="description">`、`<link rel="canonical">`、`openGraph` 与 `twitter` 卡片），而 `"use client"` L2 页（`/how-it-works`、`/shade-lab`、`/privacy`）采用同级 Server `layout.tsx` 注入，避免布局元数据意外级联污染子页；
    - 交互式工作台与内部工具路线（`/admin`、`/workspace`、`/studio`）显式输出 `robots: { index: false, follow: false }`。
 2. **8 类确定性 JSON-LD Schema 图谱（[`JsonLd.tsx`](../apps/web/app/components/JsonLd.tsx)）**：
    - **首页 `/`**：`Organization` + `WebSite`（含 `SearchAction`）+ `SoftwareApplication` + `FAQPage`；
-   - **53 个 SPU 单品页 `/catalog/[spuId]`**：`ProductGroup`（`variesBy: color`）含全部色号 `Product` 变体（均附 CN `CNY` 与 US `USD` 双 `Offer` 价格与官旗库存状态）+ `BreadcrumbList` + `FAQPage`；
+   - **75 个 SPU 单品页 `/catalog/[spuId]`**：`ProductGroup`（`variesBy: color`）含全部色号 `Product` 变体（均附 CN `CNY` 与 US `USD` 双 `Offer` 价格与官旗库存状态）+ `BreadcrumbList` + `FAQPage`；
    - **5 套妆风页 `/looks/[styleId]`**：完整 `HowTo`（`HowToSupply` 关联全部真实单品 + 8 步 `HowToStep`）+ `BreadcrumbList` + `FAQPage`；
-   - **L2 专题页与 44 个平替页**：`CollectionPage`、`ItemList`、`BreadcrumbList` 与 `FAQPage`。
+   - **L2 专题页与 66 个平替页**：`CollectionPage`、`ItemList`、`BreadcrumbList` 与 `FAQPage`。
 3. **可见 AEO 问答与直接结论块**：
-   - 在首页 `[data-home-faq]`、53 个 SPU 页 `[data-aeo-faq]`、5 套妆风页 `[data-aeo-faq]` 与 44 个平替页顶部 `[data-aeo-summary]` 渲染可点击展开、并随中英文切换同步更新的问答与 2 句话直接结论块，做到**人眼所见内容与 Schema 结构化语义 100% 一致**。
+   - 在首页 `[data-home-faq]`、75 个 SPU 页 `[data-aeo-faq]`、5 套妆风页 `[data-aeo-faq]` 与 66 个平替页顶部 `[data-aeo-summary]` 渲染可点击展开、并随中英文切换同步更新的问答与 2 句话直接结论块，做到**人眼所见内容与 Schema 结构化语义 100% 一致**。
 4. **构建期爬虫与 LLM 协议生成器（[`scripts/seo/generate.mjs`](../scripts/seo/generate.mjs)）**：
    - 绑定到 `npm run build:static` 前置步骤，确定性产出：
      - `robots.txt`：显式放行 `OAI-SearchBot`、`GPTBot`、`ChatGPT-User`、`ClaudeBot`、`Claude-Web`、`PerplexityBot`、`Google-Extended`、`bingbot` 等爬虫并屏蔽 `/admin`、`/workspace`、`/studio`；
-     - `sitemap.xml`：**108 条纯净公开 URL**（1 首页 + 5 L2 页 + 5 妆风 + 53 单品 + 44 平替，`lastmod` 绑定目录验证时间，0 私有路径）；
-     - `llms.txt` & `llms-full.txt`：精简索引 + 包含全量 53 SPU / 133 SKU CIELAB 坐标、双区官方价与 ΔE76 Top 平替关系的完整 Markdown 知识快照。
+     - `sitemap.xml`：**152 条纯净公开 URL**（1 首页 + 5 L2 页 + 5 妆风 + 75 单品 + 66 平替，`lastmod` 绑定目录验证时间，0 私有路径）；
+     - `llms.txt` & `llms-full.txt`：精简索引 + 包含全量 75 SPU / 191 SKU CIELAB 坐标、双区官方价与同细分 $\Delta E_{76}$ Top 平替关系的完整 Markdown 知识快照。
 
 ---
 
@@ -246,48 +237,49 @@ veylumi/
 │   ├── app/
 │   │   ├── page.tsx              # L1 品牌官网首页 (+ JsonLd + AEO FAQ)
 │   │   ├── how-it-works/         # L2 一图上手指南 + Server layout metadata
-│   │   ├── catalog/              # L2 产品库 (Server page + CatalogPageClient) + L3 [spuId] 53 套静态页
-│   │   ├── dupes/                # L2 44 款平替全库 (/dupes) + L3 [spuId] 44 套平替矩阵静态页
+│   │   ├── catalog/              # L2 产品库 (含 subCategory 细分筛选) + L3 [spuId] 75 套静态页
+│   │   ├── dupes/                # L2 66 款平替全库 (/dupes) + L3 [spuId] 66 套平替矩阵静态页
 │   │   ├── looks/                # L3 [styleId] 5 套妆风静态攻略页 (+ HowTo Schema & FAQ)
-│   │   ├── shade-lab/            # L2 CIELAB ΔE 平替与零缝隙拼色实验室
+│   │   ├── shade-lab/            # L2 CIELAB ΔE 平替、零缝隙拼色与 SwatchEyedropper 本地取色
 │   │   ├── privacy/              # L2 零存储与反幻觉白皮书
-│   │   ├── workspace/ & studio/  # 登录态个人画室与 AI 妆造工作台 (noindex)
+│   │   ├── workspace/ & studio/  # 登录态个人画室（含 PAO 体检/自定义化妆包）与 AI 妆造工作台 (noindex)
 │   │   ├── admin/                # 完全孤立的目录健康巡检台 (noindex, 无用户导航链接)
-│   │   └── lib/seo.ts            # 共享 Metadata、JSON-LD 构建器与平替聚合服务
+│   │   └── lib/
+│   │       ├── canvas-color.ts   # 人像光色采样 + sampleCanvasPatchHex 局部色块采样
+│   │       └── seo.ts            # 动态计数 Metadata、JSON-LD 构建器与平替聚合服务
 │   └── public/
 │       ├── brand/                # 4 张韩系清透水光风格主视觉大图
 │       └── robots.txt, sitemap.xml, llms.txt, llms-full.txt
 ├── packages/
 │   ├── catalog/                  # 唯一商品数据 truth (catalog.json, raw-snapshot.json, health-report.json)
-│   ├── domain/                   # color-science.ts, look-engine.ts (prioritizeVanity), suitability.ts, v2.ts
-│   ├── i18n/                     # 389 条中英双语语义 key（zh-CN / en-US 100% 一致性校验）
+│   ├── domain/                   # color-science.ts, look-engine.ts (PAO/Hex/subCategory dupes), pao.ts, suitability.ts, v2.ts
+│   ├── i18n/                     # 435 条中英双语语义 key（zh-CN / en-US 100% 一致性校验）
 │   ├── design-tokens/            # tokens.json → CSS 主题变量生成器
 │   ├── api-contract/             # OpenAPI spec 与生成的 TypeScript 接口类型
 │   └── client-contract/ & recommendation-contract/
 ├── services/
-│   ├── api/                      # 本地 Node REST + SSE Server API（If-Match 乐观锁并发）
+│   ├── api/                      # 本地 Node REST + SSE Server API（含 setVanityMeta / customVanityItems 乐观锁状态操作）
 │   └── recommendation/           # 独立 rules-v2 排序评分微服务（支持中美通道优先权）
 ├── scripts/
-│   ├── catalog/                  # Shopify 真实变体采集与 CIELAB 构筑验证脚本
+│   ├── catalog/                  # Track 1 Shopify 增量 + Track 2 Curated Official 双轨采集构筑与校验
 │   └── seo/generate.mjs          # robots.txt / sitemap.xml / llms.txt / llms-full.txt 生成器
 ├── build/static-rewrite.mjs      # 为 GitHub Pages 子路径 /veylumi 改写前缀并补全目录 index 兜底
 ├── docs/                         # 本项目说明、设计文档与 11 张 V2 实拍截图 (v2-01~v2-11)
-└── tests/                        # 21 组共 71 项 node --test + Playwright E2E
+└── tests/                        # 21 组共 74 项 node --test + Playwright E2E
 ```
 
 ---
 
 ## 9. 测试矩阵、静态构建与发布体系
 
-- **单元测试与集成测试（`tests/*.test.mjs`，共 21 个文件 / 71 项断言全部通过）**：
-  - `catalog-sku.test.mjs`：验证 `53 SPU / 133 SKU / 11 品类 / 100% 官方图与 CIELAB 坐标`；
-  - `i18n.test.mjs`：扫描全站 L1/L2/L3 页面（含 `/dupes` 与 `/dupes/[spuId]`）内所有 `t("...")` 调用，确保 **389 个语义 key** 零缺失、设计令牌一致且用户侧全路径无 `/admin` 链接；
-  - `rendered-html.test.mjs`：实测 Vinext SSR 产物对 `/`、所有 L2 路由（含 `/dupes`）、典型 L3 静态详情与平替路由及隔离 `/admin` 的 HTML 渲染输出；
-  - `seo-geo-aeo.test.mjs`（`v2.2.0` 新增）：验证 `robots.txt` 爬虫规则与禁爬目录、`sitemap.xml` 108 条纯净公开 URL、`llms.txt` / `llms-full.txt` 完整覆盖 44 款彩妆平替页，以及 SSR HTML 的 canonical、OpenGraph、`ProductGroup`/`HowTo`/`ItemList`/`FAQPage` JSON-LD 与私有页面 `noindex` 指令；
-  - `v2-api-operations.test.mjs` & `v2-look-engine.test.mjs`：覆盖完整妆容生成、`prioritizeVanity` 化妆包复用、负反馈避雷、`rules-v2` 中美权重与乐观锁更新。
-- **静态构建与浏览器 E2E 审计**：
-  - `npm run build:static` 先执行 `npm run seo:generate`，再通过 Vinext SSG 导出 **112 个静态路由（0 skipped）**，经 [`build/static-rewrite.mjs`](../build/static-rewrite.mjs) 重写 `223` 个静态文件的 `/veylumi` 子路径并自动补全 `/catalog/index.html`、`/dupes/index.html` 与 `/looks/index.html`；
-  - 使用真实 Chrome 对静态导出产物进行桌面（`1440×900`）+ 手机（`390×844`）全流程自动化验证：覆盖 4 角色 US+EN 零中文泄漏检查、SEO/AEO 结构化巡检、0 `/veylumi/veylumi` 双重前缀、0 console/page/HTTP 错误、手机端全页 0 横向溢出。
+- **单元测试与集成测试（`tests/*.test.mjs`，共 21 个文件 / 74 项断言全部通过）**：
+  - `catalog-sku.test.mjs`：验证 `75 SPU / 191 SKU / 11 品类 / 全量 subCategory / 双轨 provider / 100% 官方图与 CIELAB 坐标`；
+  - `i18n.test.mjs`：扫描全站 L1/L2/L3 页面与 `SwatchEyedropper.tsx` 内所有 `t("...")` 调用，确保 **435 个语义 key** 零缺失、设计令牌一致且用户侧全路径无 `/admin` 链接；
+  - `rendered-html.test.mjs`：实测 Vinext SSR 产物对 `/`、所有 L2 路由（含 `/dupes` 66 款与 `/shade-lab` 的 `[data-swatch-lab-card]`）、典型 L3 静态详情与平替路由及隔离 `/admin` 的 HTML 渲染输出；
+  - `seo-geo-aeo.test.mjs`：验证 `robots.txt` 爬虫规则与禁爬目录、`sitemap.xml` **152 条** 纯净公开 URL、`llms.txt` / `llms-full.txt` 完整覆盖 **66 款** 彩妆平替页（含 `spu-dior-lip-maximizer`、`spu-ud-moondust`、`spu-3ce-face-blush`），以及 SSR HTML 的 canonical、OpenGraph、`ProductGroup`/`HowTo`/`ItemList`/`FAQPage` JSON-LD 与私有页面 `noindex` 指令；
+  - `v2-api-operations.test.mjs` & `v2-look-engine.test.mjs`：覆盖 PAO 保质期计算、Hex 取色匹配、`subCategory` 细分平替分组、完整妆容生成、`prioritizeVanity` 化妆包复用、自定义化妆包单品 CRUD 与 `clearAllData` 彻底抹除、负反馈避雷、`rules-v2` 中美权重与乐观锁更新。
+- **静态构建与自动部署**：
+  - `npm run build:static` 先执行 `npm run seo:generate`，再通过 Vinext SSG 导出 **156 个静态路由（0 skipped）**，经 [`build/static-rewrite.mjs`](../build/static-rewrite.mjs) 重写 `311` 个静态文件的 `/veylumi` 子路径并自动补全 `/catalog/index.html`、`/dupes/index.html` 与 `/looks/index.html`。
 - **GitHub Actions 双工作流**：
   - `.github/workflows/ci.yml`：自动执行 `lint`、`typecheck`、`npm test`；
   - `.github/workflows/pages.yml`：每次推送到 `main` 自动构建静态包并发布至 GitHub Pages。
@@ -298,10 +290,10 @@ veylumi/
 
 ### 10.1 已彻底解决的 V1 遗留缺陷
 
-- **V1 附录 `A.1 Web 端语言切换失效` 已根除**：V1 时期语言按钮曾被全局 CSS 隐藏且设置弹窗保存后会遭旧 `fetchDb` 轮询覆盖。V2 将 `中文 / EN` 与 `CN ¥ / US $` 置顶为常驻可见控件（桌面端 + 手机端同步展示），并重构 `useVeylumiStore` 本地与服务端操作序列表，经浏览器自动化实测切换并等待异步同步后 **不再回弹**；并在 `v2.1.0`–`v2.2.0` 消灭全部 US + EN 英文态下的品牌、质地、价格与 FAQ 中文残留。
+- **V1 附录 `A.1 Web 端语言切换失效` 已根除**：V1 时期语言按钮曾被全局 CSS 隐藏且设置弹窗保存后会遭旧 `fetchDb` 轮询覆盖。V2 将 `中文 / EN` 与 `CN ¥ / US $` 置顶为常驻可见控件（桌面端 + 手机端同步展示），并重构 `useVeylumiStore` 本地与服务端操作序列表，经浏览器自动化实测切换并等待异步同步后 **不再回弹**；并在 `v2.1.0`–`v2.3.0` 消灭全部 US + EN 英文态下的品牌、质地、价格与 FAQ 中文残留。
 
 ### 10.2 后续演进路线
 
 - **P2 多语言独立 URL（`/en/...` + `hreflang`）与独立域名（未来阶段）**：当绑定自定义域名并需要独立英文落地页索引权重时，可增设 `/en/...` 路由矩阵并生成全量 `x-default` / `zh-CN` / `en-US` `hreflang` 映射与多语种 `sitemap.xml`。
-- **日常化妆台实战深化**：支持自定义补录尚未在目录里的私藏口红/底妆色号（输入色号与大概偏差后参与拼色与避雷计算）；
+- **开瓶提醒导出与批量核销**：为 PAO 临期单品生成日历提醒 `.ics` 或一键空瓶归档统计。
 - **日韩与国内新锐小众品牌持续增补**：按需一键 `--only-missing` 从官方门店增量同步更多热门平价与专柜单品。

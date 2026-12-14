@@ -97,11 +97,33 @@ function formatProductNameEn(brand, nameEn) {
   return `${pure} ${n}`;
 }
 
+function getDupeSubGroup(sku) {
+  const sub = String(sku.subCategory ?? "").toLowerCase();
+  if (sku.categoryId === "eye") {
+    if (sub === "mascara" || sub === "lash-primer") return "lash";
+    if (sub === "eyeliner") return "eyeliner";
+    if (sub === "single-glitter") return "single-glitter";
+    return "eyeshadow-palette";
+  }
+  if (sku.categoryId === "contour") {
+    if (sub === "highlighter") return "highlighter";
+    return "bronzer-contour";
+  }
+  return null;
+}
+
 function findTopCrossBrandDupe(leadSku, allSkus) {
-  const candidates = allSkus
+  const baseCandidates = allSkus
     .filter((cand) => cand.id !== leadSku.id)
     .filter((cand) => cand.categoryId === leadSku.categoryId)
-    .filter((cand) => cand.spuId !== leadSku.spuId)
+    .filter((cand) => cand.spuId !== leadSku.spuId);
+  const refSubGroup = getDupeSubGroup(leadSku);
+  const subGrouped = refSubGroup
+    ? baseCandidates.filter((cand) => getDupeSubGroup(cand) === refSubGroup)
+    : baseCandidates;
+  const pool = subGrouped.length > 0 ? subGrouped : baseCandidates;
+
+  const candidates = pool
     .map((cand) => {
       const de = deltaE76(leadSku.colorLab, cand.colorLab);
       const similarityScore = colorSimilarityScore(leadSku.colorLab, cand.colorLab);
@@ -230,7 +252,7 @@ function buildLlmsTxt({ catalog, healthReport }) {
 - [1-Photo Calibration Guide](${canonicalUrl("/how-it-works")}): Window daylight guidelines, Findation logic, and sample persona comparisons.
 - [Verified Catalog (${healthReport.totalSpus} SPUs / ${healthReport.totalSkus} Shades)](${canonicalUrl("/catalog")}): Searchable CN & US official cosmetic and accessory catalog.
 - [CIELAB ΔE Shade Dupe Lab](${canonicalUrl("/shade-lab")}): Real-time side-by-side color distance (ΔE76) comparator.
-- [44 Beauty Dupe Matrix Index](${canonicalUrl("/dupes")}): Complete programmatic directory of cross-brand dupe tables across all ${beautySpus.length} beauty lines.
+- [${beautySpus.length} Beauty Dupe Matrix Index](${canonicalUrl("/dupes")}): Complete programmatic directory of cross-brand dupe tables across all ${beautySpus.length} beauty lines.
 - [Privacy & Anti-Hallucination Whitepaper](${canonicalUrl("/privacy")}): In-memory browser Canvas sampling, optional 72h thumbnail auto-purge, tab-scoped BYOK keys, and strict catalog grounding.
 - [Complete Verified Knowledge Snapshot](${canonicalUrl("/llms-full.txt")}): Full Markdown catalog of all ${healthReport.totalSpus} SPUs, ${healthReport.totalSkus} SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
 

@@ -32,8 +32,8 @@ test("server-renders L2 and L3 static routes cleanly with zero /admin nav leaks"
   const routeChecks = [
     ["/how-it-works", /1-PHOTO WORKFLOW GUIDE|guide-one-photo\.jpg/],
     ["/catalog", /VERIFIED DUAL-MARKET SPUS|data-catalog-tab="beauty"/],
-    ["/shade-lab", /CIELAB ΔE COLOR SCIENCE|data-split-compare/],
-    ["/dupes", /44 个彩妆系列|44 BEAUTY LINES|m2-dupe-hub-grid/],
+    ["/shade-lab", /CIELAB ΔE COLOR SCIENCE[\s\S]*data-split-compare[\s\S]*data-swatch-lab-card|data-swatch-lab-card[\s\S]*data-split-compare/],
+    ["/dupes", /66 个彩妆系列|66 BEAUTY LINES|m2-dupe-hub-grid/],
     ["/privacy", /TRUST (&amp;|&) ANTI-HALLUCINATION|data-clear-all-btn/],
     ["/workspace", /data-drape-strip|v2-sidebar/],
     ["/studio", /data-studio-generate|v2-sidebar/],

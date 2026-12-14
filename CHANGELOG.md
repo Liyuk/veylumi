@@ -1,9 +1,33 @@
 # Changelog · Veylumi 更新日志（V1 → V2 博客对比版）
 
 > **线上体验**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0)
+> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) → [`v2.3.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.3.0)
 
-本文档记录 Veylumi 从 V1 到 V2、`v2.1.0` 及 `v2.2.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+本文档记录 Veylumi 从 V1 到 V2、`v2.1.0`、`v2.2.0` 及 `v2.3.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+
+---
+
+## v2.3.0（2026-12-14 · 双轨 191 色号商品库、PAO 保质期体检与本地 Canvas 试色取色器）
+
+`v2.3.0` 进一步补全高频日常妆容空白品类与个人化妆台全生命周期管理，同时坚持 **零上传隐私与严格官库对齐**：
+
+### 1. 双轨真实商品库扩充（53 → 75 SPUs / 133 → 191 SKUs）
+- **Track 1（Shopify Storefront 增量直采 + 汇率规范化）**：新增 `Tom Ford`、`Bobbi Brown`、`M·A·C`、`Anastasia Beverly Hills`、`Kiss Me Heroine Make`、`ETUDE`、`3CE`（含韩元定价基准 `priceScale` 规范化）、`CANMAKE` 眼线胶笔/睫毛定型打底/生巧高光、`CLIO` 极细眼线胶笔共 **16 个实时 SPU**，并严格追尾编号保留原有 ID `1..133` 兼容深链。
+- **Track 2（Curated Official Verified 专柜官库补充）**：新增 `Dior 魅惑丰唇蜜`、`Chanel 可可小姐炫光唇膏`、`Urban Decay 牛郎单色碎钻`、`Lancôme 持妆全能遮瑕液`、`Giorgio Armani 权力丝绒水光腮红液`、`SUQQU 晶采三色立体眉粉盘` 共 **6 个官方核验 SPU**（全量 `21` SKU 含官网实拍图与双区 Offer）。
+- **眼妆与修容细分化（`subCategory`）**：为全部 `174` 个彩妆色号补齐 `subCategory`，补全 `eyeliner`（`8`）、`mascara`（`3`）、`lash-primer`（`4`）、`single-glitter`（`5`）、`highlighter`（`7`）与 `brow-powder`（`3`）；同步升级 [`findShadeAlternatives`](packages/domain/look-engine.ts) 与 [`scripts/seo/generate.mjs`](scripts/seo/generate.mjs) 的跨品牌平替分组逻辑（眼线仅匹配眼线、高光仅匹配高光、单色碎钻仅匹配单色碎钻，且保留兜底保障无空矩阵）；[`CatalogView.tsx`](apps/web/app/features/catalog/CatalogView.tsx) 新增眼妆/修容细分胶囊筛选。
+- **全库核验覆盖率**：总计 **34 个品牌 / 75 个 SPU（66 彩妆 + 9 面周配饰）/ 191 个真实 SKU / 14 篇教程**；官网实拍图覆盖 **191 / 191（100%）**，CN 本土官旗现货 **106 个**、US 本土官网直购 **191 / 191**。
+
+### 2. 化妆包 PAO 开封保质期体检 + 自定义单品支持
+- **卫生期智能评估（[`packages/domain/pao.ts`](packages/domain/pao.ts)）**：引入 `getDefaultPaoMonths` 与 `evaluatePaoStatus`，按品类与质地自动区分建议开封期限——眼周湿品（睫毛膏/眼线/打底）严格设为 `6M`，底妆/遮瑕/液体腮红/唇蜜 `12M`，固体唇膏 `18M`，干粉类（眼影盘/粉饼/眉粉）`24M`。
+- **「我的化妆包」升级（[`MySpaceView.tsx`](apps/web/app/features/my-space/MySpaceView.tsx)）**：上线健康概览条（总单品 / 衬肤适合 / 到期临期预警）、`全部 / 适合常用 / 临期过期预警 / 自定义入包` 过滤胶囊、逐条 `YYYY-MM` 开封月份设置、`适配 / 待观察 / 需淘汰` 状态标记，以及临期/不适单品的 **一键「找平替 / 补货」** 直达与 `/dupes/[spuId]` 跳转。
+- **库外自定义单品闭环**：新增 `vanityMeta` 与 `customVanityItems`（支持 `setVanityMeta`、`upsertCustomVanityItem`、`deleteCustomVanityItem` 原子操作与 `clearAllData` 一键抹除），并在 [`LookStudioView.tsx`](apps/web/app/features/studio/LookStudioView.tsx) 各步骤给出同类自备单品复用提示。
+
+### 3. 零上传本地 Canvas 试色取色器（`SwatchEyedropper`）
+- **纯本地像素取样（[`SwatchEyedropper.tsx`](apps/web/app/components/SwatchEyedropper.tsx) + [`canvas-color.ts`](apps/web/app/lib/canvas-color.ts)）**：在「我的化妆包」与 `/shade-lab` 均可直接选用本地手臂试色照，在浏览器内存 `<canvas>` 内以 7×7 邻域均值 `sampleCanvasPatchHex` 点击取色并记录多点 Pin，绘入 Canvas 后立即 `URL.revokeObjectURL` 释放并在清空/卸载时清零画布，原图永不上传服务端或写入 `localStorage`。
+- **CIELAB $\Delta E_{76}$ 跨库匹配与归档**：基于 `findClosestSkusByHex` 与 `inferSwatchUndertone` 即时匹配官网库中最接近的可购色号，支持一键加入官方化妆包或补全品牌、品名、色号、质地与 PAO 月数后保存为自定义化妆包单品。
+
+### 工程与测试验证
+- 全仓升级至 **435 条** 中英双语语义词条、**152 条** 纯净公开 `sitemap.xml` URL、**156 个** 静态预渲染路由（0 跳过，`311` 文件重写 `/veylumi` 前缀）、**21 组 74 项** 单元/集成测试全部通过，`lint` 与 `typecheck` 零错误。
 
 ---
 

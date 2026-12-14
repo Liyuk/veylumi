@@ -1,4 +1,4 @@
-import { colorSimilarityScore, deltaE76, describeColorDifference } from "./color-science";
+import { colorSimilarityScore, deltaE76, describeColorDifference, hexToLab } from "./color-science";
 import type {
   AccentCategoryId,
   BeautyCategoryId,
@@ -6,6 +6,7 @@ import type {
   CatalogSku,
   FaceFramingHarmony,
   HarmonyPalette,
+  HexShadeMatch,
   LocaleCode,
   LookMakeupStep,
   LookbookRecord,
@@ -24,6 +25,7 @@ import type {
   StyleDNA,
   SuitabilityVerdict,
   TopNecklineColorId,
+  Undertone,
   VanityItemStatus,
 } from "./v2";
 
@@ -351,6 +353,21 @@ function buildSuitabilitySummary(
   return parts.join(" · ") || (locale === "zh-CN" ? sku.tone : `${sku.undertone} undertone`);
 }
 
+function getDupeSubGroup(sku: CatalogSku): string | null {
+  const sub = String(sku.subCategory ?? "").toLowerCase();
+  if (sku.categoryId === "eye") {
+    if (sub === "mascara" || sub === "lash-primer") return "lash";
+    if (sub === "eyeliner") return "eyeliner";
+    if (sub === "single-glitter") return "single-glitter";
+    return "eyeshadow-palette";
+  }
+  if (sku.categoryId === "contour") {
+    if (sub === "highlighter") return "highlighter";
+    return "bronzer-contour";
+  }
+  return null;
+}
+
 export function findShadeAlternatives(
   referenceSku: CatalogSku,
   allSkus: CatalogSku[],
@@ -378,14 +395,21 @@ export function findShadeAlternatives(
   } = options;
 
   const refOffer = getOfferForMarket(referenceSku, styleDNA.market);
-
-  return allSkus
+  const baseCandidates = allSkus
     .filter((candidate) => candidate.id !== referenceSku.id)
     .filter((candidate) => candidate.categoryId === referenceSku.categoryId)
     .filter((candidate) => !crossBrandOnly || candidate.spuId !== referenceSku.spuId)
     .filter((candidate) => !localOnly || getOfferForMarket(candidate, styleDNA.market).availability === "local-official")
     .filter((candidate) => skinFilter === "all" || candidate.skinTags.includes(skinFilter))
-    .filter((candidate) => budgetTier === "all" || candidate.priceTier === budgetTier)
+    .filter((candidate) => budgetTier === "all" || candidate.priceTier === budgetTier);
+
+  const refSubGroup = getDupeSubGroup(referenceSku);
+  const subGrouped = refSubGroup
+    ? baseCandidates.filter((candidate) => getDupeSubGroup(candidate) === refSubGroup)
+    : baseCandidates;
+  const candidatePool = subGrouped.length > 0 ? subGrouped : baseCandidates;
+
+  return candidatePool
     .map((candidate) => {
       const de = deltaE76(referenceSku.colorLab, candidate.colorLab);
       const similarityScore = colorSimilarityScore(referenceSku.colorLab, candidate.colorLab);
@@ -417,6 +441,47 @@ export function findShadeAlternatives(
       const rankB = b.similarityScore * 0.72 + b.suitability.score * 0.28 + (b.isLocalOfficial ? 4 : 0);
       return rankB - rankA + localDelta * 0.01;
     })
+    .slice(0, limit);
+}
+
+export function inferSwatchUndertone(hex: string): Exclude<Undertone, "unknown"> {
+  const lab = hexToLab(hex);
+  const warmScore = lab.b - lab.a * 0.45;
+  if (warmScore >= 10) return "warm";
+  if (warmScore <= 2) return "cool";
+  return "neutral";
+}
+
+export function findClosestSkusByHex(
+  hex: string,
+  allSkus: CatalogSku[],
+  options: {
+    categoryId?: BeautyCategoryId | "all";
+    market?: MarketCode;
+    limit?: number;
+    locale?: LocaleCode;
+  } = {},
+): HexShadeMatch[] {
+  const { categoryId = "lip", market = "CN", limit = 5, locale = "zh-CN" } = options;
+  const targetLab = hexToLab(hex);
+
+  return allSkus
+    .filter((sku) => sku.domain === "beauty")
+    .filter((sku) => categoryId === "all" || sku.categoryId === categoryId)
+    .map((sku) => {
+      const de = deltaE76(targetLab, sku.colorLab);
+      const similarityScore = colorSimilarityScore(targetLab, sku.colorLab);
+      const offer = getOfferForMarket(sku, market);
+      return {
+        sku,
+        deltaE: de,
+        similarityScore,
+        colorDiffNote: describeColorDifference(targetLab, sku.colorLab, locale),
+        isLocalOfficial: offer.availability === "local-official",
+        offer,
+      };
+    })
+    .sort((a, b) => a.deltaE - b.deltaE || a.sku.id - b.sku.id)
     .slice(0, limit);
 }
 

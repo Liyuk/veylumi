@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-14T02:21:52.489Z",
-  "storeCount": 20,
-  "spuCount": 53,
-  "skuCount": 133,
+  "fetchedAt": "2026-12-14T08:14:07.177Z",
+  "storeCount": 27,
+  "spuCount": 69,
+  "skuCount": 170,
   "items": [
     {
       "spuId": "spu-rare-soft-pinch-blush",
@@ -1781,6 +1781,515 @@
           "priceUsd": 20,
           "available": true,
           "imageUrl": "https://cdn.shopify.com/s/files/1/0663/2757/6795/files/1_7b4dca8e-902d-4cdc-815b-5c0b6e385a80.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tf-ultra-shine-lip",
+      "brandKey": "tomford",
+      "handle": "ultra-shine-lip-color",
+      "titleEn": "Ultra-Shine Lip Color",
+      "productUrl": "https://www.tomfordbeauty.com/products/ultra-shine-lip-color",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T5X503_2000x2000_0.png",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "03 Nubile / 0.11 oz",
+          "externalVariantId": "53017148850389",
+          "externalSku": "T5X503",
+          "variantTitle": "03 Nubile / 0.11 oz",
+          "priceUsd": 64,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T5X503_2000x2000_0.png"
+        },
+        {
+          "match": "27 Été Brûlant / 0.11 oz",
+          "externalVariantId": "53031540916437",
+          "externalSku": "T5X527",
+          "variantTitle": "27 Été Brûlant / 0.11 oz",
+          "priceUsd": 64,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T5X527_2000x2000_0.png"
+        },
+        {
+          "match": "32 Pêche Paradis / 0.11 oz",
+          "externalVariantId": "53031541014741",
+          "externalSku": "T5X532",
+          "variantTitle": "32 Pêche Paradis / 0.11 oz",
+          "priceUsd": 64,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T5X532_2000x2000_0.png"
+        },
+        {
+          "match": "34 Rose Irisé / 0.11 oz",
+          "externalVariantId": "53031541080277",
+          "externalSku": "T5X534",
+          "variantTitle": "34 Rose Irisé / 0.11 oz",
+          "priceUsd": 64,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T5X534_2000x2000_0.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-tf-eye-quad",
+      "brandKey": "tomford",
+      "handle": "tom-ford-eye-color-quad",
+      "titleEn": "Eye Color Quad Eyeshadow",
+      "productUrl": "https://bluemercury.com/products/tom-ford-eye-color-quad",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-DiscoDust-888066170918-1.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Disco Dust",
+          "externalVariantId": "42550892625995",
+          "externalSku": "8806605345",
+          "variantTitle": "Disco Dust",
+          "priceUsd": 99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-DiscoDust-888066170918-1.jpg"
+        },
+        {
+          "match": "Sous Le Sable",
+          "externalVariantId": "42550893936715",
+          "externalSku": "8806610417",
+          "variantTitle": "Sous Le Sable",
+          "priceUsd": 99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-SousLeSable-888066170932-1.jpg"
+        },
+        {
+          "match": "Rose Topaz",
+          "externalVariantId": "42550893969483",
+          "externalSku": "8806611976",
+          "variantTitle": "Rose Topaz",
+          "priceUsd": 99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-RoseTopaz-888066170857-1.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-bb-luxe-eye",
+      "brandKey": "bobbibrown",
+      "handle": "bobbi-brown-luxe-eye-shadow",
+      "titleEn": "Luxe Eye Shadow",
+      "productUrl": "https://bluemercury.com/products/bobbi-brown-luxe-eye-shadow",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-MeltingPoint-716170196626-1.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Moonstone",
+          "externalVariantId": "32361735520331",
+          "externalSku": "1617019665",
+          "variantTitle": "Moonstone",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-Moonstone-716170196657-2.jpg"
+        },
+        {
+          "match": "Melting Point",
+          "externalVariantId": "32361735618635",
+          "externalSku": "1617019662",
+          "variantTitle": "Melting Point",
+          "priceUsd": 45,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0283/0185/2747/files/variant_images-size-MeltingPoint-716170196626-1.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-mac-hyper-real",
+      "brandKey": "mac",
+      "handle": "hyper-real-serumizer-skin-balancing-hydration-serum",
+      "titleEn": "Hyper Real Serumizer™ Skin Balancing Hydration Serum",
+      "productUrl": "https://www.maccosmetics.com/products/hyper-real-serumizer-skin-balancing-hydration-serum",
+      "imageUrl": null,
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Hyper Real Serumizer",
+          "externalVariantId": "54057356132547",
+          "externalSku": "P2000_105333",
+          "variantTitle": "Hyper Real Serumizer™ Skin Balancing Hydration Serum",
+          "priceUsd": 90,
+          "available": true,
+          "imageUrl": null
+        }
+      ]
+    },
+    {
+      "spuId": "spu-abh-soft-glam",
+      "brandKey": "abh",
+      "handle": "soft-glam-palette",
+      "titleEn": "Soft Glam Eyeshadow Palette",
+      "productUrl": "https://www.anastasiabeverlyhills.com/products/soft-glam-palette",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/SoftGlamEyeshadowPaletteEYES_PaletteRule_SoftGlam-open_OPTIMIZED.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Full Size",
+          "externalVariantId": "45707539710243",
+          "externalSku": "ABH01-18174",
+          "variantTitle": "Full Size",
+          "priceUsd": 48,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/SoftGlamEyeshadowPaletteEYES_PaletteRule_SoftGlam-open_OPTIMIZED.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-abh-brow-wiz",
+      "brandKey": "abh",
+      "handle": "brow-wiz",
+      "titleEn": "Brow Wiz®",
+      "productUrl": "https://www.anastasiabeverlyhills.com/products/brow-wiz",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/ABH_Brow-Wiz_Strawburn-Standard_FULL_01_optimized.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Taupe / Full Size",
+          "externalVariantId": "45707511038243",
+          "externalSku": "ABH01-86001",
+          "variantTitle": "Taupe / Full Size",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/products/abh_brow_wiz_Taupe_1e523259-d597-4b27-ba3c-13f8ed901886.jpg"
+        },
+        {
+          "match": "Soft Brown / Full Size",
+          "externalVariantId": "45707510972707",
+          "externalSku": "ABH01-86007",
+          "variantTitle": "Soft Brown / Full Size",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/products/abh_brow_wiz_Soft-Brown_6adc0de1-f55d-4d4a-adca-72760c33676e.jpg"
+        },
+        {
+          "match": "Chocolate / Full Size",
+          "externalVariantId": "45707511005475",
+          "externalSku": "ABH01-86008",
+          "variantTitle": "Chocolate / Full Size",
+          "priceUsd": 26,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/products/abh_brow_wiz_Chocolate_27661130-7283-427f-8b78-532b6b52d422.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-abh-glow-seeker",
+      "brandKey": "abh",
+      "handle": "glow-seeker-highlighter",
+      "titleEn": "Glow Seeker Highlighter",
+      "productUrl": "https://www.anastasiabeverlyhills.com/products/glow-seeker-highlighter",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/ABH_100923_GlowSeeker_WEB-Standard_01_Hero.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Sun Idol",
+          "externalVariantId": "46766625980707",
+          "externalSku": "ABH01-24181",
+          "variantTitle": "Sun Idol",
+          "priceUsd": 40,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/ABH_100923_GlowSeeker_WEB-Standard_01_Hero.jpg"
+        },
+        {
+          "match": "Ethereal",
+          "externalVariantId": "49912147247395",
+          "externalSku": "ABH01-24184",
+          "variantTitle": "Ethereal",
+          "priceUsd": 40,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0751/0219/1907/files/ABH_GlowSeeker-Ethereal_STD_01_Hero.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-creamy-liner",
+      "brandKey": "canmake",
+      "handle": "canmake-creamy-touch-liner",
+      "titleEn": "CANMAKE Creamy Touch Liner",
+      "productUrl": "https://canmakeusa.com/products/canmake-creamy-touch-liner",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/1_fb28c54c-9d6e-4ddc-98b2-8ff1cc8ca355.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "01 Deep Black",
+          "externalVariantId": "41221093687377",
+          "externalSku": "4901008310589",
+          "variantTitle": "01 Deep Black",
+          "priceUsd": 12.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/1_fb28c54c-9d6e-4ddc-98b2-8ff1cc8ca355.jpg"
+        },
+        {
+          "match": "02 Medium Brown",
+          "externalVariantId": "41221093720145",
+          "externalSku": "4901008310596",
+          "variantTitle": "02 Medium Brown",
+          "priceUsd": 12.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/2_1daad284-f725-4948-84dc-f1b0a80982b4.jpg"
+        },
+        {
+          "match": "03 Dark Brown",
+          "externalVariantId": "41221093752913",
+          "externalSku": "4901008311937",
+          "variantTitle": "03 Dark Brown",
+          "priceUsd": 12.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/3_6752feac-a5cf-4c57-b69b-1dfcf86a4e23.jpg"
+        },
+        {
+          "match": "04 Garnet Burgundy",
+          "externalVariantId": "41221093785681",
+          "externalSku": "4901008310916",
+          "variantTitle": "04 Garnet Burgundy",
+          "priceUsd": 12.5,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/4_d281a4ef-20cf-4bfc-8301-4f9547933476.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-quick-lash",
+      "brandKey": "canmake",
+      "handle": "canmake-quick-lash-curler",
+      "titleEn": "CANMAKE Quick Lash Curler",
+      "productUrl": "https://canmakeusa.com/products/canmake-quick-lash-curler",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/qlc_bk.png",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Transparent Type",
+          "externalVariantId": "41220555604049",
+          "externalSku": "4901008018393",
+          "variantTitle": "Transparent Type",
+          "priceUsd": 13,
+          "available": false,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/qlc_cl.png"
+        },
+        {
+          "match": "BK Black",
+          "externalVariantId": "41220555636817",
+          "externalSku": "4901008305882",
+          "variantTitle": "BK Black",
+          "priceUsd": 13,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/qlc_bk.png"
+        },
+        {
+          "match": "BR Brown",
+          "externalVariantId": "41220555669585",
+          "externalSku": "4901008311340",
+          "variantTitle": "BR Brown",
+          "priceUsd": 13,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/qlc_br.png"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-canmake-munyutto",
+      "brandKey": "canmake",
+      "handle": "canmake-munyutto-highlighter",
+      "titleEn": "CANMAKE Munyutto Highlighter",
+      "productUrl": "https://canmakeusa.com/products/canmake-munyutto-highlighter",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/mh_01_re.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "01 Moonlight Gem",
+          "externalVariantId": "41130182344785",
+          "externalSku": "4901008316307",
+          "variantTitle": "01 Moonlight Gem",
+          "priceUsd": 11,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/mh_01_re.jpg"
+        },
+        {
+          "match": "02 Rose Quartz",
+          "externalVariantId": "41130182377553",
+          "externalSku": "4901008316314",
+          "variantTitle": "02 Rose Quartz",
+          "priceUsd": 11,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/mh_02_re.jpg"
+        },
+        {
+          "match": "03 Warm Rutile",
+          "externalVariantId": "41130182410321",
+          "externalSku": "4901008316321",
+          "variantTitle": "03 Warm Rutile",
+          "priceUsd": 11,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0599/4443/5793/files/mh_03_re.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-heroine-mascara",
+      "brandKey": "heroinemake",
+      "handle": "kissme-heroine-make-long-up-mascara-black-super-waterproof",
+      "titleEn": "KissMe Heroine Make Long Up Mascara Super Waterproof Black",
+      "productUrl": "https://www.oo35mm.com/products/kissme-heroine-make-long-up-mascara-black-super-waterproof",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/products/kiss-me-long-up-mascara-2021-oo35mm.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Japan 2022",
+          "externalVariantId": "41406784667706",
+          "externalSku": "4901433078467",
+          "variantTitle": "Japan 2022",
+          "priceUsd": 18.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/products/kiss-me-long-up-mascara-2021-oo35mm.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-heroine-liner",
+      "brandKey": "heroinemake",
+      "handle": "kiss-me-heroine-make-prime-liquid-eyeliner-rich-keep-02-black-brown",
+      "titleEn": "Kiss Me Heroine Make Prime Liquid Eyeliner Rich Keep 02 Black Brown",
+      "productUrl": "https://www.oo35mm.com/products/kiss-me-heroine-make-prime-liquid-eyeliner-rich-keep-02-black-brown",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/Kiss-Me-Heroine-Make-Prime-Liquid-Eyeliner-Rich-Keep-02-Black-Brown1-sentisenti.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Default Title",
+          "externalVariantId": "39499491967034",
+          "externalSku": "4901433078559",
+          "variantTitle": "Default Title",
+          "priceUsd": 17.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/Kiss-Me-Heroine-Make-Prime-Liquid-Eyeliner-Rich-Keep-02-Black-Brown1-sentisenti.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-etude-mascara-fixer",
+      "brandKey": "etude",
+      "handle": "etude-dr-mascara-fixer-for-super-long-lash-6g",
+      "titleEn": "ETUDE Dr. Mascara Fixer for Super Long Lash 6g",
+      "productUrl": "https://www.kbeauty.us/products/etude-dr-mascara-fixer-for-super-long-lash-6g",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/etude-mascara-fixer-default-title-etude-dr-mascara-fixer-for-super-long-lash-6g-40800775733499.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "Default Title",
+          "externalVariantId": "47885496090863",
+          "externalSku": "8809757657953",
+          "variantTitle": "Default Title",
+          "priceUsd": 10.39,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0740/2228/9647/files/etude-mascara-fixer-default-title-etude-dr-mascara-fixer-for-super-long-lash-6g-40800775733499.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-3ce-face-blush",
+      "brandKey": "threece",
+      "handle": "mood-recipe-face-blush",
+      "titleEn": "Mood Recipe Face Blush",
+      "productUrl": "https://lilabeauty.com.au/products/mood-recipe-face-blush",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-face-blush-at-lila-beauty-korean-and-japanese-beauty-skin-care-834446.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "#Nude Peach",
+          "externalVariantId": "39784724496446",
+          "externalSku": "3CE119",
+          "variantTitle": "#Nude Peach",
+          "priceUsd": 14.95,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-face-blush-at-lila-beauty-korean-and-japanese-beauty-skin-care-834446.jpg"
+        },
+        {
+          "match": "#Rose Beige",
+          "externalVariantId": "39784724529214",
+          "externalSku": "3CE120",
+          "variantTitle": "#Rose Beige",
+          "priceUsd": 14.95,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-face-blush-at-lila-beauty-korean-and-japanese-beauty-skin-care-834446.jpg"
+        },
+        {
+          "match": "#Mono Pink",
+          "externalVariantId": "39784724463678",
+          "externalSku": "3CE118",
+          "variantTitle": "#Mono Pink",
+          "priceUsd": 14.95,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-face-blush-at-lila-beauty-korean-and-japanese-beauty-skin-care-834446.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-3ce-eye-palette",
+      "brandKey": "threece",
+      "handle": "mood-recipe-multi-eye-color-palette",
+      "titleEn": "Mood Recipe Multi Eye Color Palette",
+      "productUrl": "https://lilabeauty.com.au/products/mood-recipe-multi-eye-color-palette",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-multi-eye-color-palette-at-lila-beauty-korean-and-japanese-beauty-skin-care-825913.jpg",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "#Overtake",
+          "externalVariantId": "39784728985662",
+          "externalSku": "3CE121",
+          "variantTitle": "#Overtake",
+          "priceUsd": 31.2,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-multi-eye-color-palette-at-lila-beauty-korean-and-japanese-beauty-skin-care-825913.jpg"
+        },
+        {
+          "match": "#Smoother",
+          "externalVariantId": "39784729051198",
+          "externalSku": "3CE123",
+          "variantTitle": "#Smoother",
+          "priceUsd": 31.2,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0071/4653/7026/products/buy-3ce-mood-recipe-multi-eye-color-palette-at-lila-beauty-korean-and-japanese-beauty-skin-care-825913.jpg"
+        }
+      ]
+    },
+    {
+      "spuId": "spu-clio-pencil-liner",
+      "brandKey": "clubclio",
+      "handle": "clio-sharp-so-simple-pencil-liner",
+      "titleEn": "Clio Sharp So Simple Pencil Liner",
+      "productUrl": "https://www.oo35mm.com/products/clio-sharp-so-simple-pencil-liner",
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/CLIO-Sharp_-So-Simple-Waterproof-Pencil-Liner-swatches-oo35mm.webp",
+      "fetchedAt": "2026-12-14T08:14:07.177Z",
+      "variants": [
+        {
+          "match": "01 Black",
+          "externalVariantId": "40199663124538",
+          "externalSku": "8809937599814",
+          "variantTitle": "01 Black",
+          "priceUsd": 11.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/clio-sharp-so-simple-waterproof-pencil-eyeliner-micro-precision-tip-twist-up-self-sharpening-001-black-oo35mm.jpg"
+        },
+        {
+          "match": "02 Brown",
+          "externalVariantId": "40199663157306",
+          "externalSku": "8809937599821",
+          "variantTitle": "02 Brown",
+          "priceUsd": 11.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/clio-sharp-so-simple-waterproof-pencil-eyeliner-micro-precision-tip-twist-up-self-sharpening-02-brown-oo35mm.jpg"
+        },
+        {
+          "match": "03 Black Brown",
+          "externalVariantId": "41377347698746",
+          "externalSku": "8800255684749",
+          "variantTitle": "03 Black Brown",
+          "priceUsd": 11.99,
+          "available": true,
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0111/9309/0106/files/CLIO-Sharp_-So-Simple-Waterproof-Pencil-Liner-swatches-oo35mm.webp"
         }
       ]
     }

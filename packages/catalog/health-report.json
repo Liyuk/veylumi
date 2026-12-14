@@ -1,39 +1,66 @@
 {
-  "generatedAt": "2026-12-14T02:55:09.736Z",
-  "sourceFetchedAt": "2026-12-14T02:21:52.489Z",
+  "generatedAt": "2026-12-14T08:29:10.700Z",
+  "sourceFetchedAt": "2026-12-14T08:14:07.177Z",
   "schemaVersion": 2,
-  "totalBrands": 21,
-  "totalSpus": 53,
-  "totalSkus": 133,
+  "totalBrands": 34,
+  "totalSpus": 75,
+  "totalSkus": 191,
   "totalTutorials": 14,
   "byDomain": {
-    "beauty": 116,
+    "beauty": 174,
     "accent": 17
   },
   "byCategory": {
-    "blush": 28,
+    "blush": 34,
     "base": 15,
-    "concealer": 9,
-    "primer": 4,
+    "concealer": 13,
+    "primer": 5,
     "powder": 7,
-    "contour": 5,
-    "brow": 6,
-    "eye": 10,
-    "lip": 32,
+    "contour": 10,
+    "brow": 12,
+    "eye": 34,
+    "lip": 44,
     "jewelry": 7,
     "bag": 10
   },
+  "bySubCategory": {
+    "liquid-blush": 23,
+    "powder-blush": 11,
+    "liquid-foundation": 11,
+    "cushion-foundation": 4,
+    "liquid-concealer": 13,
+    "primer-serum": 5,
+    "pressed-powder": 7,
+    "bronzer-contour": 3,
+    "highlighter": 7,
+    "brow-gel": 3,
+    "brow-pencil": 6,
+    "eyeshadow-palette": 14,
+    "mascara": 3,
+    "lip-gloss": 27,
+    "lip-stick": 17,
+    "jewelry": 7,
+    "bag": 10,
+    "single-glitter": 5,
+    "eyeliner": 8,
+    "lash-primer": 4,
+    "brow-powder": 3
+  },
+  "byProvider": {
+    "shopify-official-json": 170,
+    "curated-official-verified": 21
+  },
   "byOrigin": {
-    "欧美": 50,
-    "日韩": 54,
+    "欧美": 84,
+    "日韩": 78,
     "国货": 29
   },
   "coverage": {
-    "cnOffers": 133,
-    "usOffers": 133,
-    "cnLocalOfficial": 60,
-    "usLocalOfficial": 133,
-    "inStockCount": 124,
-    "withOfficialImage": 133
+    "cnOffers": 191,
+    "usOffers": 191,
+    "cnLocalOfficial": 106,
+    "usLocalOfficial": 191,
+    "inStockCount": 177,
+    "withOfficialImage": 191
   }
 }

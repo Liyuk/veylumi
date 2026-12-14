@@ -17,6 +17,7 @@ import { products, skuById, tutorials } from "../../catalog-data";
 import type { LocalDb } from "../../local-db";
 import { useI18n } from "../../i18n";
 import { ProductCard } from "../../components/ProductCard";
+import { SwatchEyedropper } from "../../components/SwatchEyedropper";
 import { formatBrandName, formatBrandOrigin, SuitabilityBadge, TutorialCard } from "../../components/ui";
 
 export type CatalogSubTab = "beauty" | "accents" | "shade-lab";
@@ -34,6 +35,29 @@ const BEAUTY_CATEGORIES: BeautyCategoryId[] = [
 ];
 
 const ACCENT_CATEGORIES: AccentCategoryId[] = ["jewelry", "bag"];
+
+type SubCategoryFilter =
+  | "all"
+  | "eyeshadow-palette"
+  | "single-glitter"
+  | "eyeliner"
+  | "mascara-lash"
+  | "bronzer-contour"
+  | "highlighter";
+
+const EYE_SUB_FILTERS: Array<{ id: SubCategoryFilter; labelKey: string }> = [
+  { id: "all", labelKey: "subCategory.all" },
+  { id: "eyeshadow-palette", labelKey: "subCategory.eyeshadowPalette" },
+  { id: "single-glitter", labelKey: "subCategory.singleGlitter" },
+  { id: "eyeliner", labelKey: "subCategory.eyeliner" },
+  { id: "mascara-lash", labelKey: "subCategory.mascaraLash" },
+];
+
+const CONTOUR_SUB_FILTERS: Array<{ id: SubCategoryFilter; labelKey: string }> = [
+  { id: "all", labelKey: "subCategory.all" },
+  { id: "bronzer-contour", labelKey: "subCategory.bronzerContour" },
+  { id: "highlighter", labelKey: "subCategory.highlighter" },
+];
 
 export function CatalogView({
   db,
@@ -75,6 +99,7 @@ export function CatalogView({
   const dna = db.styleDNA;
 
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [subCategoryFilter, setSubCategoryFilter] = useState<SubCategoryFilter>("all");
   const [search, setSearch] = useState("");
   const [brandOrigin, setBrandOrigin] = useState<BrandOriginFilter>("全部品牌");
   const [skinFilter, setSkinFilter] = useState<"all" | Exclude<SkinProfile, "unknown">>("all");
@@ -92,6 +117,14 @@ export function CatalogView({
     const matchingSkus = products.filter((sku) => {
       if (sku.domain !== domain) return false;
       if (categoryFilter !== "all" && sku.categoryId !== categoryFilter) return false;
+      if (subCategoryFilter !== "all") {
+        const sub = String(sku.subCategory ?? "").toLowerCase();
+        if (subCategoryFilter === "mascara-lash") {
+          if (sub !== "mascara" && sub !== "lash-primer") return false;
+        } else if (sub !== subCategoryFilter) {
+          return false;
+        }
+      }
       if (brandOrigin !== "全部品牌" && sku.brandOrigin !== brandOrigin) return false;
       if (skinFilter !== "all" && !sku.skinTags.includes(skinFilter)) return false;
       if (priceTier !== "all" && sku.priceTier !== priceTier) return false;
@@ -111,7 +144,7 @@ export function CatalogView({
       out.push(sku);
     }
     return { filteredSpuReps: out, filteredShadeCount: matchingSkus.length };
-  }, [activeSubTab, categoryFilter, brandOrigin, skinFilter, priceTier, localOnly, market, search]);
+  }, [activeSubTab, categoryFilter, subCategoryFilter, brandOrigin, skinFilter, priceTier, localOnly, market, search]);
 
   const refSku = skuById.get(refSkuId) ?? beautySkus[0];
   const dupeMatches = useMemo(() => {
@@ -158,6 +191,7 @@ export function CatalogView({
             className={`v2-subtab-btn ${activeSubTab === "beauty" ? "is-active" : ""}`}
             onClick={() => {
               setCategoryFilter("all");
+              setSubCategoryFilter("all");
               onChangeSubTab("beauty");
             }}
           >
@@ -171,6 +205,7 @@ export function CatalogView({
             className={`v2-subtab-btn ${activeSubTab === "accents" ? "is-active" : ""}`}
             onClick={() => {
               setCategoryFilter("all");
+              setSubCategoryFilter("all");
               onChangeSubTab("accents");
             }}
           >
@@ -184,6 +219,7 @@ export function CatalogView({
             className={`v2-subtab-btn ${activeSubTab === "shade-lab" ? "is-active" : ""}`}
             onClick={() => {
               setCategoryFilter("all");
+              setSubCategoryFilter("all");
               onChangeSubTab("shade-lab");
             }}
           >
@@ -200,7 +236,10 @@ export function CatalogView({
               <button
                 type="button"
                 className={`v2-pill-btn ${categoryFilter === "all" ? "is-active" : ""}`}
-                onClick={() => setCategoryFilter("all")}
+                onClick={() => {
+                  setCategoryFilter("all");
+                  setSubCategoryFilter("all");
+                }}
               >
                 {t("common.all")}
               </button>
@@ -210,12 +249,31 @@ export function CatalogView({
                   type="button"
                   data-cat-pill={cat}
                   className={`v2-pill-btn ${categoryFilter === cat ? "is-active" : ""}`}
-                  onClick={() => setCategoryFilter(cat)}
+                  onClick={() => {
+                    setCategoryFilter(cat);
+                    setSubCategoryFilter("all");
+                  }}
                 >
                   {t(`category.${cat}`)}
                 </button>
               ))}
             </div>
+
+            {activeSubTab === "beauty" && (categoryFilter === "eye" || categoryFilter === "contour") ? (
+              <div className="v2-subcategory-rail" data-subcategory-rail>
+                {(categoryFilter === "eye" ? EYE_SUB_FILTERS : CONTOUR_SUB_FILTERS).map((sub) => (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    data-subcat-pill={sub.id}
+                    className={`v2-pill-btn ${subCategoryFilter === sub.id ? "is-active" : ""}`}
+                    onClick={() => setSubCategoryFilter(sub.id)}
+                  >
+                    {t(sub.labelKey)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
 
             <div className="v2-filter-controls">
               <div className="v2-search-box">
@@ -519,6 +577,15 @@ export function CatalogView({
                 </div>
               </div>
             ) : null}
+          </section>
+
+          <section className="v2-lab-card" data-swatch-lab-card>
+            <SwatchEyedropper
+              market={market}
+              styleDNA={dna}
+              mode="shade-lab"
+              onSelectSku={onSelectSku}
+            />
           </section>
         </div>
       )}

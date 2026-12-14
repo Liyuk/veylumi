@@ -20,10 +20,10 @@ import { BRAND_VISUALS } from "./assets";
 export const SITE_URL = (process.env.VEYLUMI_SITE_URL ?? "https://liyuk.github.io/veylumi").replace(/\/+$/, "");
 export const SITE_NAME = "Veylumi";
 export const DEFAULT_TITLE = "Veylumi — Personal Beauty & Shade Intelligence";
-export const DEFAULT_DESCRIPTION =
-  "80% real shade matching, CIELAB ΔE cross-brand dupes, and 3/8-step tutorials + 20% neckline & earring color harmony. Zero-storage photo privacy across 53 verified SPUs / 133 shades (CN & US).";
+export const DEFAULT_DESCRIPTION = `80% real shade matching, CIELAB ΔE cross-brand dupes, and 3/8-step tutorials + 20% neckline & earring color harmony. Zero-storage photo privacy across ${healthReport.totalSpus} verified SPUs / ${healthReport.totalSkus} shades (CN & US).`;
 
 export const BEAUTY_SPUS: CatalogSpu[] = spus.filter((spu) => spu.domain === "beauty");
+const BEAUTY_SHADE_COUNT = products.filter((sku) => sku.domain === "beauty").length;
 
 export const SEO_NEUTRAL_DNA: StyleDNA = {
   undertone: "neutral",
@@ -249,8 +249,7 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
   },
   {
     questionZh: "Veylumi 的跨品牌平替算法依据是什么？为什么显示 CIELAB ΔE？",
-    answerZh:
-      "人类肉眼对粉底、腮红、唇釉的色差敏感度接近均匀色度空间。Veylumi 为全库 116 个彩妆色号标注了基于官方实物图提取的 CIELAB（L* a* b*）坐标，并用 ΔE76 与拟合度百分比评估跨品牌替代可行性：通常 ΔE < 5 为高度接近的视觉平替，ΔE 5–10 属于同色系微调备选。",
+    answerZh: `人类肉眼对粉底、腮红、唇釉的色差敏感度接近均匀色度空间。Veylumi 为全库 ${BEAUTY_SHADE_COUNT} 个彩妆色号标注了基于官方实物图提取的 CIELAB（L* a* b*）坐标，并用 ΔE76 与拟合度百分比评估跨品牌替代可行性：通常 ΔE < 5 为高度接近的视觉平替，ΔE 5–10 属于同色系微调备选。`,
     questionEn: "How does Veylumi calculate cross-brand shade dupes with CIELAB ΔE?",
     answerEn:
       "Every beauty shade in the verified catalog carries a calibrated CIELAB (L*, a*, b*) coordinate. Veylumi ranks alternatives by ΔE76 perceptual color distance and similarity score—generally ΔE < 5 indicates a close visual match and ΔE 5–10 offers wearable tonal variations within the same category.",
@@ -263,11 +262,9 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
   },
   {
     questionZh: "不注册登录、不接外部 API Key 也能完整浏览和查找平替吗？",
-    answerZh:
-      "可以。全站 L1–L3 页面（产品库、44 个彩妆单品平替矩阵、5 大妆风完整 8 步教程、双色差实验室与一图示例模式）全部免登录开放；只有在你需要持久保存个人化妆包（Vanity）、3/8 步打卡手账与 7 天避雷记忆时才需进入本地工作台。",
+    answerZh: `可以。全站 L1–L3 页面（产品库、${BEAUTY_SPUS.length} 个彩妆单品平替矩阵、5 大妆风完整 8 步教程、双色差实验室与一图示例模式）全部免登录开放；只有在你需要持久保存个人化妆包（Vanity）、3/8 步打卡手账与 7 天避雷记忆时才需进入本地工作台。`,
     questionEn: "Can I explore shades, dupe tables, and tutorials without signing in or adding an API key?",
-    answerEn:
-      "Yes. All public catalog SPUs, 44 beauty dupe matrices, 5 editorial lookbooks, the CIELAB Shade Lab, and sample personas work completely free without sign-in or BYOK keys. Sign in locally only when you want to persist your personal Vanity tags, check-ins, and custom look history.",
+    answerEn: `Yes. All public catalog SPUs, ${BEAUTY_SPUS.length} beauty dupe matrices, 5 editorial lookbooks, the CIELAB Shade Lab, and sample personas work completely free without sign-in or BYOK keys. Sign in locally only when you want to persist your personal Vanity tags, check-ins, and custom look history.`,
   },
 ];
 
@@ -361,7 +358,7 @@ export function buildHomeJsonLd() {
       description: DEFAULT_DESCRIPTION,
       featureList: [
         "1-photo browser Canvas CIELAB skin tone & contrast calibration",
-        "44 cross-brand beauty dupe matrices with CIELAB ΔE76 scoring",
+        `${BEAUTY_SPUS.length} cross-brand beauty dupe matrices with CIELAB ΔE76 scoring`,
         "Dual-market (CN CNY & US USD) official retailer and flagship verification",
         "3-step quick commute & 8-step full makeup walkthroughs with face-framing collar/jewelry harmony",
       ],

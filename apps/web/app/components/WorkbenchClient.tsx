@@ -302,7 +302,10 @@ export function WorkbenchClient({
           language={locale}
           onChangeLanguage={setLanguage}
           photos={db.photos}
-          vanityCount={db.ownedProductIds.length}
+          vanityCount={
+            db.ownedProductIds.length +
+            db.customVanityItems.filter((item) => item.status === "owned" || item.status === "holy-grail").length
+          }
           displayName={db.user.displayName}
           authenticated={db.authenticated}
           onOpenAuth={() => setAuthOpen(true)}
@@ -391,6 +394,15 @@ export function WorkbenchClient({
               onUpdateStyleDNA={(patch) => void dispatchOp({ operation: "updateStyleDNA", styleDNA: patch })}
               onSetVanityStatus={(productId, status) =>
                 void dispatchOp({ operation: "setVanityItem", productId, status })
+              }
+              onSetVanityMeta={(productId, meta) =>
+                void dispatchOp({ operation: "setVanityMeta", productId, meta })
+              }
+              onUpsertCustomVanity={(item) =>
+                void dispatchOp({ operation: "upsertCustomVanityItem", item })
+              }
+              onDeleteCustomVanity={(id) =>
+                void dispatchOp({ operation: "deleteCustomVanityItem", id })
               }
               onToggleSave={(id) => void dispatchOp({ operation: "toggleSavedProduct", productId: id })}
               onToggleVanity={(id) => void dispatchOp({ operation: "toggleOwnedProduct", productId: id })}

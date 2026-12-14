@@ -9,13 +9,13 @@ import {
   type CatalogSku,
   type StyleAnchor,
 } from "../../../../../packages/domain";
-import { products } from "../../catalog-data";
+import { healthReport, products } from "../../catalog-data";
 import { useI18n } from "../../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../../lib/assets";
 import type { LocalDb } from "../../local-db";
 import { ProductCard } from "../../components/ProductCard";
 import { JsonLd } from "../../components/JsonLd";
-import { buildHomeJsonLd, HOME_FAQ_ITEMS } from "../../lib/seo";
+import { BEAUTY_SPUS, buildHomeJsonLd, HOME_FAQ_ITEMS } from "../../lib/seo";
 
 const HOME_JSON_LD = buildHomeJsonLd();
 
@@ -107,7 +107,10 @@ export function LandingHomeView({
           <div className="m2-hero-stats">
             <span>
               <CheckCircledIcon />
-              {pick("53 品牌款 / 133 官网真实现货色号", "53 SPUs / 133 Verified Official Shades")}
+              {pick(
+                `${healthReport.totalSpus} 品牌款 / ${healthReport.totalSkus} 官网真实现货色号`,
+                `${healthReport.totalSpus} SPUs / ${healthReport.totalSkus} Verified Official Shades`,
+              )}
             </span>
             <span>
               <LockClosedIcon />
@@ -315,10 +318,10 @@ export function LandingHomeView({
           </div>
           <div className="m2-hero-cta-row">
             <a href={appHref("/dupes")} className="v2-btn-secondary">
-              <span>{t("landing.heroDupeCta")}</span>
+              <span>{t("landing.heroDupeCta", { count: BEAUTY_SPUS.length })}</span>
             </a>
             <a href={appHref("/catalog")} className="v2-btn-primary">
-              <span>{t("landing.catalogViewAll")}</span>
+              <span>{t("landing.catalogViewAll", { spus: healthReport.totalSpus, skus: healthReport.totalSkus })}</span>
               <ArrowRightIcon />
             </a>
           </div>

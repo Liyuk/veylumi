@@ -117,3 +117,56 @@ export async function estimateSkinToneFromImage(
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   }
 }
+
+export function sampleCanvasPatchHex(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius = 3,
+): { hex: string; lab: { l: number; a: number; b: number } } {
+  const cw = ctx.canvas.width || 1;
+  const ch = ctx.canvas.height || 1;
+  const x0 = Math.max(0, Math.min(cw - 1, Math.round(cx) - radius));
+  const y0 = Math.max(0, Math.min(ch - 1, Math.round(cy) - radius));
+  const x1 = Math.max(x0, Math.min(cw - 1, Math.round(cx) + radius));
+  const y1 = Math.max(y0, Math.min(ch - 1, Math.round(cy) + radius));
+  const w = x1 - x0 + 1;
+  const h = y1 - y0 + 1;
+  const data = ctx.getImageData(x0, y0, w, h).data;
+
+  let sumR = 0;
+  let sumG = 0;
+  let sumB = 0;
+  let count = 0;
+  let specR = 0;
+  let specG = 0;
+  let specB = 0;
+  let specCount = 0;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (a < 10) continue;
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    sumR += r;
+    sumG += g;
+    sumB += b;
+    count += 1;
+    if (!(r > 246 && g > 246 && b > 246)) {
+      specR += r;
+      specG += g;
+      specB += b;
+      specCount += 1;
+    }
+  }
+
+  const useFiltered = specCount >= 3;
+  const denom = useFiltered ? specCount : Math.max(1, count);
+  const avgR = useFiltered ? specR / denom : sumR / denom;
+  const avgG = useFiltered ? specG / denom : sumG / denom;
+  const avgB = useFiltered ? specB / denom : sumB / denom;
+  const hex = `#${toHex(avgR)}${toHex(avgG)}${toHex(avgB)}`.toLowerCase();
+  return { hex, lab: rgbToLab(avgR, avgG, avgB) };
+}
+

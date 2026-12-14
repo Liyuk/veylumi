@@ -164,15 +164,18 @@ export function createApp({
 
     if (command.operation === "toggleOwnedProduct" && Number.isInteger(command.productId)) {
       const nextVanity = { ...(state.vanityItems ?? {}) };
+      const nextVanityMeta = { ...(state.vanityMeta ?? {}) };
       const wasOwned =
         state.ownedProductIds.includes(command.productId) ||
         nextVanity[command.productId] === "owned" ||
         nextVanity[command.productId] === "holy-grail";
       if (wasOwned) {
         delete nextVanity[command.productId];
+        delete nextVanityMeta[command.productId];
         return {
           ...state,
           vanityItems: nextVanity,
+          vanityMeta: nextVanityMeta,
           ownedProductIds: state.ownedProductIds.filter((id) => id !== command.productId),
         };
       }
@@ -186,9 +189,11 @@ export function createApp({
 
     if (command.operation === "setVanityItem" && Number.isInteger(command.productId)) {
       const nextVanity = { ...(state.vanityItems ?? {}) };
+      const nextVanityMeta = { ...(state.vanityMeta ?? {}) };
       let nextOwned = [...(state.ownedProductIds ?? [])];
       if (!command.status) {
         delete nextVanity[command.productId];
+        delete nextVanityMeta[command.productId];
         nextOwned = nextOwned.filter((id) => id !== command.productId);
       } else {
         nextVanity[command.productId] = command.status;
@@ -198,7 +203,42 @@ export function createApp({
           nextOwned = nextOwned.filter((id) => id !== command.productId);
         }
       }
-      return { ...state, vanityItems: nextVanity, ownedProductIds: nextOwned };
+      return { ...state, vanityItems: nextVanity, vanityMeta: nextVanityMeta, ownedProductIds: nextOwned };
+    }
+
+    if (command.operation === "setVanityMeta" && Number.isInteger(command.productId)) {
+      const nextMeta = { ...(state.vanityMeta ?? {}) };
+      if (!command.meta) {
+        delete nextMeta[command.productId];
+      } else {
+        nextMeta[command.productId] = {
+          ...(nextMeta[command.productId] ?? {}),
+          ...command.meta,
+        };
+      }
+      return { ...state, vanityMeta: nextMeta };
+    }
+
+    if (
+      command.operation === "upsertCustomVanityItem" &&
+      command.item &&
+      typeof command.item === "object" &&
+      typeof command.item.id === "string"
+    ) {
+      const list = Array.isArray(state.customVanityItems) ? state.customVanityItems : [];
+      const exists = list.some((entry) => entry.id === command.item.id);
+      const customVanityItems = exists
+        ? list.map((entry) => (entry.id === command.item.id ? command.item : entry))
+        : [command.item, ...list];
+      return { ...state, customVanityItems };
+    }
+
+    if (command.operation === "deleteCustomVanityItem" && typeof command.id === "string") {
+      const list = Array.isArray(state.customVanityItems) ? state.customVanityItems : [];
+      return {
+        ...state,
+        customVanityItems: list.filter((entry) => entry.id !== command.id),
+      };
     }
 
     if (command.operation === "updateSettings" && command.settings && typeof command.settings === "object") {

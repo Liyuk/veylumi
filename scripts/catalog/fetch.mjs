@@ -4,15 +4,23 @@ import { BRAND_MANIFEST, SPU_SEEDS } from "./sources.mjs";
 
 const USER_AGENT = "VeylumiCatalogSync/2.0 (+https://liyuk.github.io/veylumi/)";
 
-async function fetchJson(url) {
-  const response = await fetch(url, {
-    headers: { "user-agent": USER_AGENT, accept: "application/json" },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} from ${url}`);
+async function fetchJson(url, retries = 1) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": USER_AGENT, accept: "application/json" },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} from ${url}`);
+      }
+      return response.json();
+    } catch (error) {
+      lastError = error;
+    }
   }
-  return response.json();
+  throw lastError;
 }
 
 async function fetchStoreCatalog(brandKey, storeUrl) {
@@ -59,19 +67,22 @@ async function main() {
 
   const fetchedAt = new Date().toISOString();
   const seedsToFetch = SPU_SEEDS.filter((seed) => !existingMap.has(seed.spuId));
-  const byBrand = new Map();
+  const bulkStores = new Map();
   for (const seed of seedsToFetch) {
-    if (!byBrand.has(seed.brandKey)) byBrand.set(seed.brandKey, []);
-    byBrand.get(seed.brandKey).push(seed);
+    const brand = BRAND_MANIFEST[seed.brandKey];
+    const seedStoreUrl = seed.storeUrl ?? brand.storeUrl;
+    if (brand.fetchMode === "single" || seed.storeUrl) continue;
+    if (!bulkStores.has(seedStoreUrl)) {
+      bulkStores.set(seedStoreUrl, brand.brand);
+    }
   }
 
   const storeMaps = new Map();
   await Promise.all(
-    [...byBrand.keys()].map(async (brandKey) => {
-      const brand = BRAND_MANIFEST[brandKey];
-      const map = await fetchStoreCatalog(brandKey, brand.storeUrl);
-      storeMaps.set(brandKey, map);
-      console.log(`[catalog:fetch] ${brand.brand}: loaded ${map.size} live products`);
+    [...bulkStores.entries()].map(async ([storeUrl, brandLabel]) => {
+      const map = await fetchStoreCatalog(brandLabel, storeUrl);
+      storeMaps.set(storeUrl, map);
+      console.log(`[catalog:fetch] ${brandLabel} (${storeUrl}): loaded ${map.size} live products`);
     }),
   );
 
@@ -80,12 +91,14 @@ async function main() {
 
   for (const seed of seedsToFetch) {
     const brand = BRAND_MANIFEST[seed.brandKey];
-    const storeMap = storeMaps.get(seed.brandKey);
+    const seedStoreUrl = seed.storeUrl ?? brand.storeUrl;
+    const priceScale = seed.priceScale ?? brand.priceScale ?? 1;
+    const storeMap = storeMaps.get(seedStoreUrl);
     let rawProduct = storeMap?.get(seed.handle) ?? null;
 
     if (!rawProduct) {
       try {
-        const single = await fetchJson(`${brand.storeUrl}/products/${seed.handle}.json`);
+        const single = await fetchJson(`${seedStoreUrl}/products/${seed.handle}.json`);
         rawProduct = single?.product ?? null;
       } catch (error) {
         warnings.push(`Missing product ${seed.brandKey}/${seed.handle}: ${error.message}`);
@@ -119,7 +132,7 @@ async function main() {
         externalVariantId: String(found.id),
         externalSku: found.sku ? String(found.sku) : null,
         variantTitle: String(found.title ?? vSeed.match),
-        priceUsd: Number(found.price ?? 0),
+        priceUsd: Number((Number(found.price ?? 0) * priceScale).toFixed(2)),
         available: found.available !== false,
         imageUrl: imageFromVariant ? String(imageFromVariant).split("?")[0] : null,
       });
@@ -130,7 +143,7 @@ async function main() {
       brandKey: seed.brandKey,
       handle: seed.handle,
       titleEn: String(rawProduct.title ?? seed.nameZh),
-      productUrl: `${brand.storeUrl}/products/${seed.handle}`,
+      productUrl: `${seedStoreUrl}/products/${seed.handle}`,
       imageUrl: fallbackImage ? String(fallbackImage).split("?")[0] : null,
       fetchedAt,
       variants: matchedVariants,

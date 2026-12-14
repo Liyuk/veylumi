@@ -162,3 +162,75 @@ test("generateCompleteLook prioritizeVanity lifts owned and holy-grail SKUs over
   assert.equal(lipStep.primarySkuId, 112);
   assert.notEqual(blushStep.primarySkuId, 1);
 });
+
+test("PAO helper assigns hygiene-aware periods and evaluates expiry states accurately", () => {
+  assert.equal(domain.getDefaultPaoMonths("eye", "eyeliner"), 6);
+  assert.equal(domain.getDefaultPaoMonths("eye", "mascara"), 6);
+  assert.equal(domain.getDefaultPaoMonths("base", "cushion"), 12);
+  assert.equal(domain.getDefaultPaoMonths("lip", "lip-gloss"), 12);
+  assert.equal(domain.getDefaultPaoMonths("lip", "lipstick", "velvet"), 18);
+  assert.equal(domain.getDefaultPaoMonths("powder", "setting-powder"), 24);
+  assert.equal(domain.getDefaultPaoMonths("eye", "eyeshadow-palette"), 24);
+
+  const now = new Date("2026-12-14T00:00:00Z");
+  const expired = domain.evaluatePaoStatus("2025-06", 6, now);
+  assert.equal(expired.state, "expired");
+  assert.equal(expired.isHighRiskEye, true);
+
+  const expiringSoon = domain.evaluatePaoStatus("2026-07", 6, now);
+  assert.equal(expiringSoon.state, "expiring-soon");
+
+  const fresh = domain.evaluatePaoStatus("2026-10", 18, now);
+  assert.equal(fresh.state, "fresh");
+  assert.ok((fresh.remainingMonths ?? 0) > 10);
+
+  const unknown = domain.evaluatePaoStatus("", 12, now);
+  assert.equal(unknown.state, "unknown");
+  assert.equal(unknown.monthsOpen, null);
+});
+
+test("findClosestSkusByHex returns ascending CIELAB ΔE matches and infers swatch undertone", () => {
+  const roseSwatch = "#d97c98";
+  const matches = domain.findClosestSkusByHex(roseSwatch, skus, {
+    categoryId: "lip",
+    market: "CN",
+    limit: 5,
+    locale: "zh-CN",
+  });
+
+  assert.equal(matches.length, 5);
+  assert.ok(matches.every((m) => m.sku.categoryId === "lip"));
+  for (let i = 1; i < matches.length; i++) {
+    assert.ok(matches[i - 1].deltaE <= matches[i].deltaE, "expected ascending deltaE order");
+  }
+  assert.ok(["warm", "cool", "neutral"].includes(domain.inferSwatchUndertone(roseSwatch)));
+});
+
+test("findShadeAlternatives keeps eyeliner, single-glitter, and highlighter inside their sub-category groups", () => {
+  const eyelinerRef = skus.find((s) => s.subCategory === "eyeliner");
+  assert.ok(eyelinerRef, "expected eyeliner SKU in catalog");
+  const eyelinerDupes = domain.findShadeAlternatives(eyelinerRef, skus, warmDna, {
+    crossBrandOnly: true,
+    limit: 5,
+  });
+  assert.ok(eyelinerDupes.length > 0);
+  assert.ok(eyelinerDupes.every((m) => m.sku.subCategory === "eyeliner"));
+
+  const glitterRef = skus.find((s) => s.subCategory === "single-glitter");
+  assert.ok(glitterRef, "expected single-glitter SKU in catalog");
+  const glitterDupes = domain.findShadeAlternatives(glitterRef, skus, warmDna, {
+    crossBrandOnly: true,
+    limit: 5,
+  });
+  assert.ok(glitterDupes.length > 0);
+  assert.ok(glitterDupes.every((m) => m.sku.subCategory === "single-glitter"));
+
+  const highlighterRef = skus.find((s) => s.subCategory === "highlighter");
+  assert.ok(highlighterRef, "expected highlighter SKU in catalog");
+  const highlighterDupes = domain.findShadeAlternatives(highlighterRef, skus, warmDna, {
+    crossBrandOnly: true,
+    limit: 5,
+  });
+  assert.ok(highlighterDupes.length > 0);
+  assert.ok(highlighterDupes.every((m) => m.sku.subCategory === "highlighter"));
+});

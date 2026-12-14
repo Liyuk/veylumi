@@ -801,6 +801,27 @@ export function LookStudioView({
                         </p>
                       ) : null}
 
+                      {(() => {
+                        const reusableCustom = db.customVanityItems.find(
+                          (item) =>
+                            item.categoryId === step.productCategoryId &&
+                            item.suitability !== "avoid" &&
+                            (item.suitability === "suited" ||
+                              item.status === "owned" ||
+                              item.status === "holy-grail"),
+                        );
+                        if (!reusableCustom) return null;
+                        return (
+                          <p className="v2-vanity-similar-hint" data-custom-step-hint={step.id}>
+                            <LayersIcon />
+                            <span>
+                              {pick("化妆包自定义色可直接用：", "Custom vanity ready to reuse: ")}
+                              {reusableCustom.brand} · {reusableCustom.name} ({reusableCustom.shade})
+                            </span>
+                          </p>
+                        );
+                      })()}
+
                       {linkedTuts.length > 0 ? (
                         <div className="v2-inline-tutorials">
                           {linkedTuts.slice(0, 2).map((tut) => (

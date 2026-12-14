@@ -3,6 +3,7 @@ import {
   type BeautyObservation,
   type CapsuleTrip,
   type CatalogSku,
+  type CustomVanityItem,
   type FeedbackKind,
   type LocaleCode,
   type LookbookRecord,
@@ -12,6 +13,7 @@ import {
   type RecommendationFeedback,
   type SharedUserSettings,
   type StyleDNA,
+  type VanityItemMeta,
   type VanityItemStatus,
 } from "../../../packages/domain";
 
@@ -64,6 +66,8 @@ export type LocalDb = {
   savedProductIds: number[];
   ownedProductIds: number[];
   vanityItems: Record<number, VanityItemStatus>;
+  vanityMeta: Record<number, VanityItemMeta>;
+  customVanityItems: CustomVanityItem[];
   analyses: AnalysisRecord[];
   lookbooks: LookbookRecord[];
   capsules: CapsuleTrip[];
@@ -76,6 +80,9 @@ export type StateOperation =
   | { operation: "toggleSavedProduct"; productId: number }
   | { operation: "toggleOwnedProduct"; productId: number }
   | { operation: "setVanityItem"; productId: number; status: VanityItemStatus | null }
+  | { operation: "setVanityMeta"; productId: number; meta: Partial<VanityItemMeta> | null }
+  | { operation: "upsertCustomVanityItem"; item: CustomVanityItem }
+  | { operation: "deleteCustomVanityItem"; id: string }
   | { operation: "updateSettings"; settings: Partial<UserSettings> }
   | { operation: "updateStyleDNA"; styleDNA: Partial<StyleDNA> }
   | {
@@ -146,6 +153,8 @@ export function createDefaultDb(): LocalDb {
     savedProductIds: [],
     ownedProductIds: [],
     vanityItems: {},
+    vanityMeta: {},
+    customVanityItems: [],
     analyses: [],
     lookbooks: [],
     capsules: [],
@@ -215,6 +224,15 @@ export function normalizeLocalDb(raw: Partial<LocalDb> | null | undefined): Loca
       if (Number.isInteger(id) && v) rawVanity[id] = v as VanityItemStatus;
     }
   }
+  const rawVanityMeta: Record<number, VanityItemMeta> = {};
+  if (base.vanityMeta && typeof base.vanityMeta === "object") {
+    for (const [k, v] of Object.entries(base.vanityMeta)) {
+      const id = Number(k);
+      if (Number.isInteger(id) && v && typeof v === "object") {
+        rawVanityMeta[id] = v as VanityItemMeta;
+      }
+    }
+  }
   const ownedSet = new Set<number>(Array.isArray(base.ownedProductIds) ? base.ownedProductIds : []);
   for (const [idStr, status] of Object.entries(rawVanity)) {
     const id = Number(idStr);
@@ -232,6 +250,8 @@ export function normalizeLocalDb(raw: Partial<LocalDb> | null | undefined): Loca
     savedProductIds: Array.isArray(base.savedProductIds) ? [...new Set(base.savedProductIds)] : [],
     ownedProductIds: [...ownedSet],
     vanityItems: rawVanity,
+    vanityMeta: rawVanityMeta,
+    customVanityItems: Array.isArray(base.customVanityItems) ? base.customVanityItems : [],
     analyses: Array.isArray(base.analyses) ? base.analyses : [],
     lookbooks: Array.isArray(base.lookbooks) ? base.lookbooks : [],
     capsules: Array.isArray(base.capsules) ? base.capsules : [],
@@ -325,15 +345,18 @@ export function applyLocalOperation(db: LocalDb, command: StateOperation): Local
 
   if (command.operation === "toggleOwnedProduct") {
     const nextVanity = { ...db.vanityItems };
+    const nextMeta = { ...db.vanityMeta };
     const wasOwned =
       db.ownedProductIds.includes(command.productId) ||
       nextVanity[command.productId] === "owned" ||
       nextVanity[command.productId] === "holy-grail";
     if (wasOwned) {
       delete nextVanity[command.productId];
+      delete nextMeta[command.productId];
       return normalizeLocalDb({
         ...db,
         vanityItems: nextVanity,
+        vanityMeta: nextMeta,
         ownedProductIds: db.ownedProductIds.filter((id) => id !== command.productId),
       });
     }
@@ -347,9 +370,11 @@ export function applyLocalOperation(db: LocalDb, command: StateOperation): Local
 
   if (command.operation === "setVanityItem") {
     const nextVanity = { ...db.vanityItems };
+    const nextMeta = { ...db.vanityMeta };
     let nextOwned = [...db.ownedProductIds];
     if (!command.status) {
       delete nextVanity[command.productId];
+      delete nextMeta[command.productId];
       nextOwned = nextOwned.filter((id) => id !== command.productId);
     } else {
       nextVanity[command.productId] = command.status;
@@ -359,7 +384,40 @@ export function applyLocalOperation(db: LocalDb, command: StateOperation): Local
         nextOwned = nextOwned.filter((id) => id !== command.productId);
       }
     }
-    return normalizeLocalDb({ ...db, vanityItems: nextVanity, ownedProductIds: nextOwned });
+    return normalizeLocalDb({
+      ...db,
+      vanityItems: nextVanity,
+      vanityMeta: nextMeta,
+      ownedProductIds: nextOwned,
+    });
+  }
+
+  if (command.operation === "setVanityMeta") {
+    const nextMeta = { ...db.vanityMeta };
+    if (!command.meta) {
+      delete nextMeta[command.productId];
+    } else {
+      nextMeta[command.productId] = {
+        ...(nextMeta[command.productId] ?? {}),
+        ...command.meta,
+      };
+    }
+    return normalizeLocalDb({ ...db, vanityMeta: nextMeta });
+  }
+
+  if (command.operation === "upsertCustomVanityItem") {
+    const exists = db.customVanityItems.some((item) => item.id === command.item.id);
+    const customVanityItems = exists
+      ? db.customVanityItems.map((item) => (item.id === command.item.id ? command.item : item))
+      : [command.item, ...db.customVanityItems];
+    return normalizeLocalDb({ ...db, customVanityItems });
+  }
+
+  if (command.operation === "deleteCustomVanityItem") {
+    return normalizeLocalDb({
+      ...db,
+      customVanityItems: db.customVanityItems.filter((item) => item.id !== command.id),
+    });
   }
 
   if (command.operation === "updateSettings") {

@@ -9,18 +9,28 @@ const health = JSON.parse(
   await readFile(new URL("../packages/catalog/health-report.json", import.meta.url), "utf8"),
 );
 
-test("catalog schema v2 contains 53 SPUs and 133 real SKUs across 11 categories", () => {
+test("catalog schema v2 contains 75 SPUs and 191 real SKUs across 11 categories", () => {
   assert.equal(catalog.schemaVersion, 2);
-  assert.equal(catalog.spus.length, 53);
-  assert.equal(catalog.products.length, 133);
-  assert.equal(health.totalSpus, 53);
-  assert.equal(health.totalSkus, 133);
+  assert.equal(catalog.spus.length, 75);
+  assert.equal(catalog.products.length, 191);
+  assert.equal(health.totalSpus, 75);
+  assert.equal(health.totalSkus, 191);
 
   const beautyCategories = ["primer", "concealer", "base", "powder", "contour", "brow", "eye", "blush", "lip"];
   const accentCategories = ["jewelry", "bag"];
   for (const cat of [...beautyCategories, ...accentCategories]) {
     assert.ok((health.byCategory[cat] ?? 0) > 0, `expected SKUs in category ${cat}`);
   }
+
+  for (const subCat of ["eyeliner", "mascara", "lash-primer", "single-glitter", "highlighter"]) {
+    assert.ok((health.bySubCategory?.[subCat] ?? 0) > 0, `expected SKUs in subCategory ${subCat}`);
+  }
+
+  assert.ok((health.byProvider?.["shopify-official-json"] ?? 0) > 0, "expected shopify-official-json provider SKUs");
+  assert.ok(
+    (health.byProvider?.["curated-official-verified"] ?? 0) > 0,
+    "expected curated-official-verified provider SKUs",
+  );
 });
 
 test("catalog preserves Rare Beauty Soft Pinch Liquid Blush Hope as id 1", () => {
@@ -31,10 +41,14 @@ test("catalog preserves Rare Beauty Soft Pinch Liquid Blush Hope as id 1", () =>
   assert.equal(hero.categoryId, "blush");
 });
 
-test("every SKU carries valid CIELAB coordinates, dual CN/US offers, and official images", () => {
+test("every SKU carries valid CIELAB coordinates, subCategory for beauty, dual CN/US offers, and official images", () => {
   for (const sku of catalog.products) {
     assert.equal(typeof sku.skuCode, "string");
     assert.ok(sku.skuCode.length > 0);
+    if (sku.domain === "beauty") {
+      assert.equal(typeof sku.subCategory, "string", `missing subCategory on beauty SKU ${sku.id}`);
+      assert.ok(sku.subCategory.length > 0, `empty subCategory on beauty SKU ${sku.id}`);
+    }
     assert.ok(sku.colorLab && Number.isFinite(sku.colorLab.l) && Number.isFinite(sku.colorLab.a) && Number.isFinite(sku.colorLab.b));
     assert.ok(/^#[0-9a-f]{6}$/i.test(sku.color), `invalid hex for ${sku.id}: ${sku.color}`);
     assert.ok(typeof sku.imageUrl === "string" && sku.imageUrl.startsWith("https://"), `expected official image URL on ${sku.id}`);

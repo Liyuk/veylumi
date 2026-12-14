@@ -115,6 +115,93 @@ test("local API executes V2 state operations atomically with optimistic revision
     ).data;
     assert.equal(state.authenticated, true);
     assert.equal(state.user.displayName, "Sora");
+
+    // 5. Set PAO vanityMeta & customVanityItems (upsert + delete)
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "setVanityMeta",
+          productId: 99,
+          meta: { openedAt: "2026-06", paoMonths: 12, suitability: "suited" },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.vanityMeta[99].openedAt, "2026-06");
+    assert.equal(state.vanityMeta[99].suitability, "suited");
+
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "upsertCustomVanityItem",
+          item: {
+            id: "custom_lip_1",
+            brand: "Dior",
+            name: "Lip Glow Oil",
+            shade: "001 Pink",
+            categoryId: "lip",
+            finish: "glossy",
+            sampledHex: "#d97c98",
+            suitability: "suited",
+            openedAt: "2026-08",
+            paoMonths: 12,
+            matchedCatalogSkuId: 112,
+          },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.customVanityItems.length, 1);
+    assert.equal(state.customVanityItems[0].id, "custom_lip_1");
+
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "deleteCustomVanityItem",
+          id: "custom_lip_1",
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.customVanityItems.length, 0);
+
+    // Re-add one custom item then verify clearAllData wipes both vanityMeta and customVanityItems
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({
+          operation: "upsertCustomVanityItem",
+          item: {
+            id: "custom_eye_2",
+            brand: "SUQQU",
+            name: "Brow Palette",
+            shade: "01 Khaki",
+            categoryId: "brow",
+            finish: "matte",
+            sampledHex: "#6f5d52",
+            suitability: "neutral",
+            openedAt: "2026-04",
+            paoMonths: 24,
+            matchedCatalogSkuId: null,
+          },
+        }),
+      }).then((r) => r.json())
+    ).data;
+    assert.equal(state.customVanityItems.length, 1);
+
+    state = (
+      await fetch(`${baseUrl}/api/state`, {
+        method: "PATCH",
+        headers: { ...headers, "if-match": String(state.revision) },
+        body: JSON.stringify({ operation: "clearAllData" }),
+      }).then((r) => r.json())
+    ).data;
+    assert.deepEqual(state.vanityMeta, {});
+    assert.deepEqual(state.customVanityItems, []);
   } finally {
     app.server.close();
   }

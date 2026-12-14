@@ -1,51 +1,258 @@
-# Veylumi v2.2.0 — 个人美妆决策、双区色号库与 SEO/AEO 平替智能站点
+<div align="center">
 
-[![CI](https://github.com/Liyuk/veylumi/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/veylumi/actions/workflows/ci.yml)
-[![Deploy static demo to GitHub Pages](https://github.com/Liyuk/veylumi/actions/workflows/pages.yml/badge.svg)](https://github.com/Liyuk/veylumi/actions/workflows/pages.yml)
+# Veylumi
 
-- **在线体验（桌面 + 手机直连）**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)
-- **详细项目说明（含 11 张 V2 实拍截图）**：[docs/PROJECT.md](docs/PROJECT.md)
-- **完整更新日志（V1 → V2 → v2.1.0 → v2.2.0）**：[CHANGELOG.md](CHANGELOG.md)
-- **大模型与搜索引擎入口**：[llms.txt](https://liyuk.github.io/veylumi/llms.txt) · [sitemap.xml](https://liyuk.github.io/veylumi/sitemap.xml) · [44 款平替全库](/dupes)
+**个人美妆决策、双区色号库与 CIELAB ΔE 平替智能站点**
 
-**Veylumi V2** 是一套围绕 **「80% 硬核美妆实用 + 20% 面周协调（上衣领口与耳饰冷暖）」** 打造的轻盈 Web 应用，全站采用 **「风格 2 · 韩系清透水光风（冰白微樱粉）」** 视觉体系，默认内置 **清冷韩系柔雾（`korean-soft`）** 日常妆风并深度覆盖日韩、欧美与国货在售单品。
+*Personal beauty shade matching, CIELAB ΔE cross-brand dupes, and 3/8-step editorial lookbooks — 80% real beauty utility + 20% face-framing harmony, zero-upload privacy.*
+
+<p>
+  <a href="https://github.com/Liyuk/veylumi/actions/workflows/ci.yml">
+    <img src="https://github.com/Liyuk/veylumi/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
+  <a href="https://github.com/Liyuk/veylumi/actions/workflows/pages.yml">
+    <img src="https://github.com/Liyuk/veylumi/actions/workflows/pages.yml/badge.svg" alt="Deploy static demo to GitHub Pages" />
+  </a>
+  <a href="https://github.com/Liyuk/veylumi/releases/tag/v2.2.0">
+    <img src="https://img.shields.io/badge/release-v2.2.0-d97c98" alt="Release v2.2.0" />
+  </a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13-339933" alt="Node >= 22.13" />
+  <img src="https://img.shields.io/badge/catalog-53%20SPUs%20%2F%20133%20Shades-e59ab2" alt="53 SPUs / 133 Shades" />
+  <img src="https://img.shields.io/badge/static%20routes-112-6c7a96" alt="112 Static Routes" />
+  <img src="https://img.shields.io/badge/tests-71%20passing-4c9a70" alt="71 Tests Passing" />
+</p>
+
+<p>
+  <a href="https://liyuk.github.io/veylumi/"><b>🌐 在线体验 (GitHub Pages)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://liyuk.github.io/veylumi/dupes"><b>✨ 44 款平替全库</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/PROJECT.md"><b>📖 项目全貌文档</b></a>
+  &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><b>📝 更新日志</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://liyuk.github.io/veylumi/llms.txt"><b>🤖 llms.txt</b></a>
+</p>
+
+<br />
+
+<img src="docs/screenshots/v2-01-home-hero.png" alt="Veylumi V2 L1 官网首页实拍" width="880" />
+
+</div>
 
 ---
 
-## 核心亮点
+## 核心能力 · 80% 美妆实用 + 20% 面周协调
 
-- **L1 / L2 / L3 清晰架构与访客/登录分离**：免登录即可浏览官网首页、一图上手指南（`/how-it-works`）、双区真实色号库（`/catalog`）、$\Delta E$ 平替实验室（`/shade-lab`）、44 款彩妆平替矩阵索引（`/dupes`）、隐私白皮书（`/privacy`）与全部 L3 单品/平替/妆风页；按需一键登录解锁 `/workspace` 与 `/studio` 个人化妆台、历史手账与练后打卡。
-- **真实双区商品库（53 SPUs / 133 SKUs / 14 教程）**：直接从官方 Shopify storefront 拉取真实变体与官网图（覆盖 `fwee`、`rom&nd`、`CANMAKE`、`CLIO · Peripera`、`Dasique`、`TIRTIR`、`Rare Beauty`、`Glossier`、`Tower 28`、`Florasis 花西子`、`Judydoll 橘朵` 等），支持 `CN ¥` 本国官方渠道优先与 `US $` 原价实时切换。
-- **CIELAB $\Delta E$ 平替矩阵与 44 个程序化平替页**：用纯中性白内衬消除环境偏色，跨品牌精准寻找本国官方在售平替，每个彩妆系列拥有专属 `/dupes/[spuId]`「直接结论」摘要与语义对比表，并支持双色同框比对。
-- **日常可执行的妆造工作台（Vanity-First 优先复用）**：支持无图冷启动 / 3 位内置模特 / 本地上传自然光照片；「我的化妆包」支持全部 133 SKU 即时搜索入包，妆造台一键「优先用化妆包已有单品」并核算「已有几件 + 仅需补购金额」，配合 7 色领口布片调色、极速 3 步 ↔ 完整 8 步切换与 `1080×1350` PNG 妆卡导出。
-- **SEO / GEO / AEO 全站就绪 & 强隐私承诺**：每条公开路由具备独立 Canonical、`ProductGroup`/`HowTo`/`ItemList`/`FAQPage` JSON-LD 与可见折叠问答；构建期自动生成 108 条 URL 的 `sitemap.xml`、AI 爬虫友好的 `robots.txt` 以及全库结构化 `llms.txt` / `llms-full.txt`；所有图片仅在浏览器 Canvas 内存采样后即销毁原图，私有路由严格标为 `noindex`。
+Veylumi 聚焦用户每天真正纠结的美妆决策：**选准底色与色号、找到本地买得到的平替、尽量把手边现有化妆品用起来，并在几分钟内跟练完成与上衣领口、耳饰冷暖和谐的清透妆面**——而非填不完的全身穿搭尺码表单。
+
+| 维度 | 核心设计亮点 |
+| --- | --- |
+| **L1/L2/L3 访客与工作台分离** | 免登录即可浏览官网首页、一图上手指南、双区真实色号库、44 个平替矩阵、隐私白皮书与全量单品/妆风页；按需一键免密进入 `/workspace` 与 `/studio` 保存个人化妆包与妆容手账 |
+| **真实中美双区商品目录** | 基于官方 Shopify storefront 增量采集管线（非硬编码假数据），覆盖 **21 个品牌 / 53 SPUs（44 彩妆 + 9 面周配饰）/ 133 真实色号 / 14 篇跟练教程 / 100% 官网实拍图**（含 `fwee`、`rom&nd`、`CANMAKE`、`TIRTIR`、`Dasique`、`CLIO · Peripera`、`Rare Beauty`、`Tower 28`、`Kosas`、`Glossier`、`花知晓`、`橘朵`、`花西子` 等），支持 `CN ¥` 本土官旗优先与 `US $` 原价实时切换 |
+| **CIELAB ΔE<sub>76</sub> 平替实验室与 44 个对比页** | 为 116 个彩妆色号标定 CIELAB（`L*, a*, b*`）坐标，在 **#FFFFFF 纯中性白内衬** 下做零缝隙拼色防偏色对比；每个在售彩妆系列均拥有专属 `/dupes/[spuId]` 程序化对比矩阵页与 `[data-aeo-summary]` 两句话直接结论 |
+| **Vanity-First 化妆包复用闭环** | 「我的化妆包」支持全部 133 SKU 即时搜索入包，AI 妆造台支持 **优先复用已有单品**、自动标注「化妆包已有 · 直接用」并核算 **「已有 N 件 · 仅需补购 ¥/$X」** 预算差额；搭配 7 色上衣领口布片调色、极速 3 步 ↔ 完整 8 步切换及 `1080×1350` PNG 妆卡导出 |
+| **SEO / GEO / AEO & 零存储隐私** | 逐路由独立 Canonical、8 类 JSON-LD Schema 与双语可见 FAQ；构建期自动产出 `robots.txt`、`sitemap.xml`（108 URL）、`llms.txt` 与 `llms-full.txt`；人像光色采样全程留在浏览器 Canvas 内存并即时丢弃原图 |
 
 ---
 
-## 仓库目录与工程命令
+## 界面实拍导览
 
-```text
-apps/web/              Next.js App Router + Vinext (Vite 8) 响应式前端与 112 路由静态导出
-packages/domain/       color-science、look-engine、suitability、V2 领域模型
-packages/catalog/      53 SPU / 133 SKU / 14 教程唯一数据源
-packages/i18n/         389 条中英双语语义词条 (zh-CN / en-US)
-packages/design-tokens/ 风格 2（冰白微樱粉）跨端设计令牌与 CSS 生成器
-services/api/          本地 Node Server API（状态乐观锁合并、SSE 分析队列、会话级 BYOK）
-services/recommendation/ 独立 rules-v2 双区排名推荐微服务
-scripts/catalog/       Shopify 增量采集、CIELAB 计算与链接校验管线
-scripts/seo/           自动生成 robots.txt、sitemap.xml (108 URL)、llms.txt 与 llms-full.txt
+全站采用 **「风格 2 · 韩系清透水光风（冰瓷白 `#f8f9fc` + 清冷微樱粉 `#d97c98`）」**，所有页面均经过 `1440×900` 桌面端与 `390×844` 移动端实机检验。
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot">
+        <img src="docs/screenshots/v2-11-dupes-fwee.png" alt="44 款平替对比矩阵页 (/dupes/spu-fwee-pudding-pot)" />
+      </a>
+      <br />
+      <b>程序化平替对比矩阵</b> · AEO 直接结论 + ΔE<sub>76</sub> 对比表
+    </td>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/shade-lab">
+        <img src="docs/screenshots/v2-04-shade-lab.png" alt="CIELAB 平替实验室 (/shade-lab)" />
+      </a>
+      <br />
+      <b>CIELAB 平替实验室</b> · 纯白内衬零缝隙双色比色
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/catalog">
+        <img src="docs/screenshots/v2-03-catalog.png" alt="中美双区真实色号库 (/catalog)" />
+      </a>
+      <br />
+      <b>双区真实色号库</b> · 9 彩妆 + 2 配饰 · 同卡试色预览
+    </td>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot">
+        <img src="docs/screenshots/v2-05-pdp-fwee.png" alt="fwee 唇颊两用布丁膏单品页 (/catalog/spu-fwee-pudding-pot)" />
+      </a>
+      <br />
+      <b>L3 单品详情页（53 SPU）</b> · 双区官旗比价 &amp; 化妆包打标
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/workspace">
+        <img src="docs/screenshots/v2-07-workspace.png" alt="个人画室 (/workspace)" />
+      </a>
+      <br />
+      <b>个人画室（Workspace）</b> · 7 色领口实时呼应与单品情绪板
+    </td>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/studio">
+        <img src="docs/screenshots/v2-08-studio.png" alt="AI 妆造台 (/studio)" />
+      </a>
+      <br />
+      <b>AI 妆造台（Look Studio）</b> · Vanity 复用 · 3/8 步 · PNG 导出
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>展开查看更多页面与移动端（390×844）实拍截图</summary>
+<br />
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/how-it-works">
+        <img src="docs/screenshots/v2-02-how-it-works.png" alt="一图上手指南 (/how-it-works)" />
+      </a>
+      <br />
+      <b>一图上手指南</b> · 光线正反例与 3 位底调示例模特实时对比
+    </td>
+    <td width="50%" align="center">
+      <a href="https://liyuk.github.io/veylumi/looks/korean-soft">
+        <img src="docs/screenshots/v2-06-look-korean.png" alt="清冷韩系柔雾妆风攻略页 (/looks/korean-soft)" />
+      </a>
+      <br />
+      <b>L3 妆风攻略页（5 套）</b> · 领口布片调色与完整 8 步清单
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/v2-09-mobile-home.png" alt="手机端 L1 首页 (390×844)" width="280" />
+      <br />
+      <b>手机端首页 (390×844)</b> · 零横向溢出自适应排版
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/v2-10-mobile-workspace.png" alt="手机端工作台 (390×844)" width="280" />
+      <br />
+      <b>手机端工作台</b> · 四标签底部导航 + Bottom Sheet 抽屉
+    </td>
+  </tr>
+</table>
+
+</details>
+
+---
+
+## 全站路由与 SEO / GEO 入口矩阵
+
+| 层级 | 在线访问地址 | 说明 |
+| --- | --- | --- |
+| **L1** | [官网首页 `/` ](https://liyuk.github.io/veylumi/) | 日光水光 Hero、1 图三步交互演示、5 大妆风展廊、精选色号与 5 组 AEO 常见问答 |
+| **L2** | [一图上手指南 `/how-it-works`](https://liyuk.github.io/veylumi/how-it-works) | 自然光拍照避坑清单与 3 位不同底调内置模特（Yuki / Sora / Claire）采样差异对比 |
+| **L2** | [双区真实产品库 `/catalog`](https://liyuk.github.io/veylumi/catalog) | 11 大品类、产地、肤质、预算与「本土官旗可购」实时多维筛选 |
+| **L2** | [CIELAB 平替实验室 `/shade-lab`](https://liyuk.github.io/veylumi/shade-lab) | 跨品牌 ΔE<sub>76</sub> 检索与零缝隙双色拼接比色面板（支持 URL 深链参数联动） |
+| **L2** | [44 款平替全库 `/dupes`](https://liyuk.github.io/veylumi/dupes) | 覆盖全部 44 款在售彩妆 SPUs 的平替索引中心与最省价对比 |
+| **L3** | [`/dupes/spu-fwee-pudding-pot`（共 44 页）](https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot) | 单系列程序化平替对比矩阵、AEO 直接结论卡、`ItemList` & `FAQPage` Schema |
+| **L3** | [`/catalog/spu-fwee-pudding-pot`（共 53 页）](https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot) | 单品官方大图、全色号切换、CN/US 双区通道与 `ProductGroup` Schema |
+| **L3** | [`/looks/korean-soft`（共 5 页）](https://liyuk.github.io/veylumi/looks/korean-soft) | 五大日常妆风 8 步教程、领口联动微调与 `HowTo` 结构化攻略 |
+| **L2** | [隐私与反幻觉白皮书 `/privacy`](https://liyuk.github.io/veylumi/privacy) | Canvas 内存采样、3 天缩略图清理审计与一键抹除控制 |
+| **App** | [我的画室 `/workspace`](https://liyuk.github.io/veylumi/workspace) · [AI 妆造台 `/studio`](https://liyuk.github.io/veylumi/studio) | 登录态个人工作台、133 SKU 化妆包搜索、Vanity-First 生成与妆卡导出（均标 `noindex`） |
+| **SEO / GEO** | [`sitemap.xml`](https://liyuk.github.io/veylumi/sitemap.xml) · [`robots.txt`](https://liyuk.github.io/veylumi/robots.txt) · [`llms.txt`](https://liyuk.github.io/veylumi/llms.txt) · [`llms-full.txt`](https://liyuk.github.io/veylumi/llms-full.txt) | 108 条纯净公开 URL、AI 爬虫授权声明与全库 133 SKU Markdown 知识快照 |
+
+---
+
+## 系统架构数据流
+
+```mermaid
+flowchart LR
+  S["Shopify Storefront (21 Brands)"] --> C["scripts/catalog/ (Fetch & CIELAB Build)"]
+  C --> DB["packages/catalog (53 SPUs / 133 SKUs / 14 Tutorials)"]
+  DB --> D["packages/domain (Delta E76 & Vanity-First Engine)"]
+  DB --> SEO["scripts/seo/generate.mjs (sitemap 108 URLs & llms.txt)"]
+  D --> WEB["apps/web (Next.js 16 + Vinext SSG -> 112 Routes)"]
+  SEO --> WEB
+  WEB --> GHP["GitHub Pages Static Site (Canvas Sampling & localStorage)"]
+  WEB -. "Local Full-Stack Mode" .-> API["services/api & services/recommendation"]
 ```
+
+---
+
+## 隐私与 AI 反幻觉机制
+
+1. **原图永不落盘**：静态模式下，正面自然光照采样全过程在浏览器内存 Canvas 完成，读取亮度与 CIELAB（`L*, a*, b*`）底调特征后立即释放原图字节流。
+2. **可选 3 天本地缩略图**：仅当主动勾选对比保留时，才在浏览器 `localStorage` 保存一张最大 `360px` 压缩缩略图并在 72 小时后自动过期销毁，支持审计页面一键全部抹除。
+3. **标签页级 BYOK Key**：本地全栈模式下可选接入自备 OpenAI 兼容视觉模型 Key，仅暂存于 `window.sessionStorage`，关闭标签页即销毁。
+4. **严格防虚构护栏**：AI 分析层仅产出光影与色阶描述；页面推荐的所有品牌、色号、Hex 值、渠道价与官网链接 **100% 确定性索引自 `catalog.json`**，绝不编造不存在的色号。
+
+---
+
+## 快速运行与工程命令
+
+### 方式 A：零配置线上体验
+
+直接打开 [https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)，无需注册即可浏览全站所有公开页面、平替矩阵与示例模特；点击右上角 **「登录 / 进入工作台」** 即可体验本地持久化化妆台。
+
+### 方式 B：本地全栈运行（Node.js ≥ 22.13）
 
 ```bash
+git clone https://github.com/Liyuk/veylumi.git
+cd veylumi
 npm ci
-npm run catalog:verify     # 校验 53 SPU / 133 SKU / 14 教程
-npm run seo:generate       # 生成 robots.txt, sitemap.xml, llms.txt, llms-full.txt
-npm run tokens:generate    # 生成设计变量 CSS
-npm run i18n:generate      # 验证 389 条双语词条
-npm run typecheck          # TypeScript 检查
-npm run lint               # ESLint 检查
-npm test                   # 构建并运行全部 21 组 71 项单测
-npm run build:static       # 执行 seo:generate 并构建 GitHub Pages 静态产物 (112 个静态路由)
+
+# 终端 1：启动本地 Node API（状态乐观锁合并、SSE 分析队列与推荐网关）
+npm run api:local
+
+# 终端 2：启动 Web 开发服务（http://localhost:3000）
+npm run dev
 ```
+
+### 技术栈与仓库结构
+
+- **前端 & 静态导出**：Next.js `16.2.6` · React `19.2.6` · Vinext `0.0.50` / Vite `8.0.13` · Radix UI Themes `3.3.0` · TypeScript `5.9.3` · Playwright `1.62.1`
+
+```text
+veylumi/
+├── apps/web/               Next.js App Router + Vinext (Vite 8) 前端与 112 路由静态导出
+│   ├── app/                L1 首页、L2 专题页、53 SPU 单品页、44 平替矩阵页、5 妆风页、工作台
+│   └── public/             brand/ 主视觉图及生成的 robots.txt / sitemap.xml / llms*.txt
+├── packages/
+│   ├── catalog/            53 SPU / 133 SKU / 14 教程唯一数据源 (catalog.json)
+│   ├── domain/             color-science、look-engine (prioritizeVanity)、suitability、V2 模型
+│   ├── i18n/               389 条中英双语语义词条 (zh-CN / en-US)
+│   └── design-tokens/      风格 2（冰白微樱粉）跨端设计令牌与 CSS 生成器
+├── services/               本地 Node API (SSE / 乐观锁) & 独立 rules-v2 推荐微服务
+├── scripts/                catalog/ (Shopify 增量同步) & seo/ (爬虫与 LLM 协议生成)
+├── docs/                   项目全貌文档、设计规范与 11 张全端实拍截图
+└── tests/                  21 组 71 项 node --test 单元/集成测试
+```
+
+### 常用校验与构建命令
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm run catalog:verify` | 校验 53 SPUs / 133 SKUs / 14 教程及双区价格字段完整性 |
+| `npm run seo:generate` | 生成 `robots.txt`、`sitemap.xml`（108 URL）、`llms.txt` 与 `llms-full.txt` |
+| `npm run tokens:generate` | 从设计令牌生成主题 CSS 变量 |
+| `npm run i18n:generate` | 校验 389 条中英双语语义 key 并输出资源 |
+| `npm run typecheck` | 全仓 TypeScript 类型校验 |
+| `npm run lint` | ESLint 静态检查 |
+| `npm test` | 生成契约、构建产物并运行全部 **21 组 71 项** 单元/集成测试 |
+| `npm run build:static` | 执行 `seo:generate`、导出 **112 个静态路由** 并完成 `/veylumi` 前缀重写与目录兜底 |
+
+---
+
+## 文档与版本演进
+
+- **完整系统文档（含架构与全量截图）**：[`docs/PROJECT.md`](docs/PROJECT.md)
+- **更新日志（V1 → v2.0.0 → v2.1.0 → v2.2.0）**：[`CHANGELOG.md`](CHANGELOG.md)
+- **本地开发说明**：[`DEVELOPMENT.md`](DEVELOPMENT.md)
+- **Releases**：[`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) · [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) · [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) · [`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0)
 
 *(原 V1 阶段 `apps/ios` 与 `apps/android` 原生原型已于 V2 正式退役，专注打造 Web-first 桌面及手机一体体验。)*

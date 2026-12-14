@@ -1,0 +1,511 @@
+# Veylumi — Complete Verified Product & Shade Dupe Knowledge Base
+
+- Canonical Site URL: https://liyuk.github.io/veylumi/
+- Catalog Schema Version: 2
+- Catalog Snapshot Verified At: 2026-12-14T02:55:09.736Z
+- Totals: 21 brands | 53 SPUs (44 beauty + 9 accent) | 133 SKUs | 14 tutorials
+- CN Official Stock Coverage: 60/133 local-official SKUs
+- US Official Stock Coverage: 133/133 local-official SKUs
+
+## Methodology & Privacy Architecture
+
+1. **80% Beauty + 20% Face-Framing**: Makeup slots (primer, concealer, base, powder, contour, brow, eye, blush, lip) follow undertone and skin-finish compatibility, paired cleanly with metal tone and collar neckline suggestions.
+2. **Zero-Storage 1-Photo Sampling**: Original photos stay inside browser Canvas memory and are discarded after extracting lightness and L* a* b* tone cues.
+3. **CIELAB ΔE76 Dupe Math**: Every beauty SKU encodes (L*, a*, b*). ΔE76 < 5 indicates a close perceptual dupe on skin; ΔE76 5-10 indicates a wearable tonal alternative.
+4. **Strict Anti-Hallucination Grounding**: Zero invented SKUs or unverified prices.
+
+## 5 Lookbooks
+
+- **清冷韩系柔雾 / Korean Soft Mist** — https://liyuk.github.io/veylumi/looks/korean-soft: Translucent skin, muted rosy cheeks, and cool silver or mist-blue collar balance.
+- **松弛编辑通勤 / Editorial Commute** — https://liyuk.github.io/veylumi/looks/editorial-commute: Low-contrast sculpted definition built around oatmeal creams and rose-tea lips.
+- **智性新中式清雅 / Modern Chinese Elegance** — https://liyuk.github.io/veylumi/looks/modern-chinese: Velvet matte canvas, balanced proportions, and warm-neutral rosewood lips.
+- **温柔法式轻复古 / Romantic French** — https://liyuk.github.io/veylumi/looks/romantic-french: Minimal undone eye makeup paired with diffused berry and rosewood focus lips.
+- **美式极简 Clean Girl / Minimalist Clean Girl** — https://liyuk.github.io/veylumi/looks/minimalist-western: Skin-like luminous cream blush, feathered brows, and satin glazed nude lips.
+
+## All Verified SPUs (53) & Shades (133)
+
+### Rare Beauty — Rare Beauty 柔雾液体腮红 (Rare Beauty Soft Pinch Liquid Blush)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-rare-soft-pinch-blush
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-rare-soft-pinch-blush
+- Domain: beauty | Category: blush | Finish: 自然光泽 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Hope): Tower 28 沙滩水润腮红膏 — Magic Hour (ΔE 2.8, 94% match, https://liyuk.github.io/veylumi/dupes/spu-rare-soft-pinch-blush)
+- Verified Shades:
+  - **Hope 柔杏粉 (Hope)** [RARE-01-01-HOPE] | Color: #D78B78 (Lab 65.18, 26.81, 22.18) | Undertone: warm | CN: $25 · 约 ¥180 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $25 (Rare Beauty Official US)
+  - **Happy 冷调清甜粉 (Happy)** [RARE-01-02-HAPPY] | Color: #E58DA3 (Lab 68.28, 36.13, 2.68) | Undertone: cool | CN: $25 · 约 ¥180 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $25 (Rare Beauty Official US)
+  - **Bliss 蜜桃裸粉 (Bliss)** [RARE-01-03-BLISS] | Color: #E2A294 (Lab 72.33, 21.9, 16.71) | Undertone: warm | CN: $25 · 约 ¥180 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $25 (Rare Beauty Official US)
+  - **Worth 玫瑰豆沙 (Worth)** [RARE-01-04-WORTH] | Color: #BC6F73 (Lab 55.38, 30.93, 11) | Undertone: neutral | CN: $25 · 约 ¥180 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $25 (Rare Beauty Official US)
+
+### Tower 28 — Tower 28 沙滩水润腮红膏 (Tower 28 BeachPlease Cream Blush)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-tower28-beachplease
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-tower28-beachplease
+- Domain: beauty | Category: blush | Finish: 清透水光 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Magic Hour): CANMAKE 井田水润腮红膏 — 05 Sweet Apricot (ΔE 5.5, 89% match, https://liyuk.github.io/veylumi/dupes/spu-tower28-beachplease)
+- Verified Shades:
+  - **Magic Hour 日落杏桃 (Magic Hour)** [TOWE-02-01-MAGICH] | Color: #D89079 (Lab 66.47, 24.61, 23.38) | Undertone: warm | CN: $20 · 约 ¥145 (cross-border, 海外跨境官方 / 美区转运参考) | US: $20 (Tower 28 Official US)
+  - **Dream Hour 柔粉玫瑰 (Dream Hour)** [TOWE-02-02-DREAMH] | Color: #DE8DA2 (Lab 67.42, 33.48, 1.89) | Undertone: cool | CN: $20 · 约 ¥145 (cross-border, 海外跨境官方 / 美区转运参考) | US: $20 (Tower 28 Official US)
+  - **Happy Hour 珊瑚红柚 (Happy Hour)** [TOWE-02-03-HAPPYH] | Color: #E3756D (Lab 61.79, 41.87, 24.08) | Undertone: warm | CN: $20 · 约 ¥145 (cross-border, 海外跨境官方 / 美区转运参考) | US: $20 (Tower 28 Official US)
+
+### CANMAKE — CANMAKE 井田水润腮红膏 (CANMAKE Cream Cheek)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-cream-cheek
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-cream-cheek
+- Domain: beauty | Category: blush | Finish: 奶油贴肤 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (05 Sweet Apricot): Tower 28 沙滩水润腮红膏 — Magic Hour (ΔE 5.5, 89% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-cream-cheek)
+- Verified Shades:
+  - **05 甜杏蜜桃 (05 Sweet Apricot)** [CANM-03-01-05SWEE] | Color: #E59B7D (Lab 70.58, 24.24, 26.96) | Undertone: warm | CN: ¥85 (local-official, CANMAKE 官方旗舰参考) | US: $12.50 (CANMAKE Official US)
+  - **16 焦糖陶土红棕 (16 Almmond Terracotta)** [CANM-03-02-16ALMM] | Color: #B66454 (Lab 51.5, 31.33, 23.66) | Undertone: warm | CN: ¥85 (local-official, CANMAKE 官方旗舰参考) | US: $12.50 (CANMAKE Official US)
+  - **23 丘比特奶粉 (23 Cupid Pink)** [CANM-03-03-23CUPI] | Color: #EAB3C0 (Lab 78.19, 21.88, 1.16) | Undertone: cool | CN: ¥85 (local-official, CANMAKE 官方旗舰参考) | US: $12.50 (CANMAKE Official US)
+
+### Flower Knows 花知晓 — 花知晓 雪之芭蕾空气腮红 (Flower Knows Snow Ballet Air Blush)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-flowerknows-blush
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-flowerknows-blush
+- Domain: beauty | Category: blush | Finish: 柔雾丝绒 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (01 Snowy Strawberry): fwee 唇颊两用布丁膏 — ND01 Oh! (Cool Pink) (ΔE 2.8, 94% match, https://liyuk.github.io/veylumi/dupes/spu-flowerknows-blush)
+- Verified Shades:
+  - **01 雪霜草莓 (01 Snowy Strawberry)** [FLOW-04-01-01SNOW] | Color: #E8A3B4 (Lab 73.96, 27.9, 1.54) | Undertone: cool | CN: ¥175 (local-official, 花知晓中国官方旗舰) | US: $26 (Flower Knows 花知晓 Official US)
+  - **03 雪纺芭蕾杏 (03 Chiffon Ballet)** [FLOW-04-02-03CHIF] | Color: #DFA292 (Lab 71.96, 20.5, 17.25) | Undertone: neutral | CN: ¥175 (local-official, 花知晓中国官方旗舰) | US: $26 (Flower Knows 花知晓 Official US)
+  - **04 落雪玫瑰茶 (04 Snow Dancer)** [FLOW-04-03-04SNOW] | Color: #CA8286 (Lab 61.87, 28.28, 9.45) | Undertone: neutral | CN: ¥175 (local-official, 花知晓中国官方旗舰) | US: $26 (Flower Knows 花知晓 Official US)
+
+### Kosas — Kosas 养肤光感粉底液 SPF25 (Kosas Revealer Skin-Improving Foundation SPF 25)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-kosas-revealer-foundation
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-kosas-revealer-foundation
+- Domain: beauty | Category: base | Finish: 自然缎光 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Very Light Neutral 110): CANMAKE 贴肤光泽气垫 — 01 Light (ΔE 0.7, 98% match, https://liyuk.github.io/veylumi/dupes/spu-kosas-revealer-foundation)
+- Verified Shades:
+  - **110 极浅中性白 (Very Light Neutral 110)** [KOSA-05-01-VERYLI] | Color: #EAD3C2 (Lab 86, 5.27, 11.32) | Undertone: neutral | CN: $45 · 约 ¥325 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $45 (Kosas Official US)
+  - **120 极浅粉调 (Very Light Cool 120)** [KOSA-05-02-VERYLI] | Color: #EBD0C7 (Lab 85.45, 7.97, 7.91) | Undertone: cool | CN: $45 · 约 ¥325 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $45 (Kosas Official US)
+  - **130 浅调中性偏暖 (Light Neutral Warm 130)** [KOSA-05-03-LIGHTN] | Color: #E1C2A7 (Lab 80.39, 6.94, 17.66) | Undertone: warm | CN: $45 · 约 ¥325 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $45 (Kosas Official US)
+  - **140 浅调中性自然 (Light Neutral 140)** [KOSA-05-04-LIGHTN] | Color: #D5B298 (Lab 74.99, 8.82, 18.03) | Undertone: neutral | CN: $45 · 约 ¥325 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $45 (Kosas Official US)
+
+### Rare Beauty — Rare Beauty 本色柔雾持妆粉底液 (Rare Beauty True to Myself Natural Matte Longwear Foundation)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-rare-longwear-foundation
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-rare-longwear-foundation
+- Domain: beauty | Category: base | Finish: 自然柔雾 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (1 Fair Neutral): CANMAKE 贴肤光泽气垫 — 01 Light (ΔE 1.4, 97% match, https://liyuk.github.io/veylumi/dupes/spu-rare-longwear-foundation)
+- Verified Shades:
+  - **1 象牙中性白 (1 Fair Neutral)** [RARE-06-01-1FAIRN] | Color: #EDD6C4 (Lab 87.04, 5.1, 11.78) | Undertone: neutral | CN: $38 · 约 ¥275 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $38 (Rare Beauty Official US)
+  - **2 暖调浅米白 (2 Fair Warm)** [RARE-06-02-2FAIRW] | Color: #E5C7AA (Lab 82.06, 6.23, 18.43) | Undertone: warm | CN: $38 · 约 ¥275 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $38 (Rare Beauty Official US)
+  - **3 冷调象牙粉 (3 Fair Cool)** [RARE-06-03-3FAIRC] | Color: #ECD0C9 (Lab 85.59, 8.64, 7.05) | Undertone: cool | CN: $38 · 约 ¥275 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $38 (Rare Beauty Official US)
+  - **7 自然暖麦色 (7 Light Warm)** [RARE-06-04-7LIGHT] | Color: #D4AE8F (Lab 73.71, 9.39, 21.12) | Undertone: warm | CN: $38 · 约 ¥275 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $38 (Rare Beauty Official US)
+
+### Tower 28 — Tower 28 晴日润色隔离防晒 SPF30 (Tower 28 SunnyDays™ Tinted SPF 30)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-tower28-sunnydays
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-tower28-sunnydays
+- Domain: beauty | Category: base | Finish: 清透伪素颜 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (10 Larchmont): Kosas 养肤光感粉底液 SPF25 — Light Neutral Warm 130 (ΔE 1.2, 97% match, https://liyuk.github.io/veylumi/dupes/spu-tower28-sunnydays)
+- Verified Shades:
+  - **10 浅暖蜜米 (10 Larchmont)** [TOWE-07-01-10LARC] | Color: #E3C3A6 (Lab 80.8, 7.03, 18.78) | Undertone: warm | CN: $32 · 约 ¥230 (cross-border, 海外跨境官方 / 美区转运参考) | US: $32 (Tower 28 Official US)
+  - **13 中性自然 (13 La Cienega)** [TOWE-07-02-13LACI] | Color: #D8B59A (Lab 76.06, 8.64, 18.48) | Undertone: neutral | CN: $32 · 约 ¥230 (cross-border, 海外跨境官方 / 美区转运参考) | US: $32 (Tower 28 Official US)
+  - **15 冷调浅肤 (15 Melrose)** [TOWE-07-03-15MELR] | Color: #E2C3BB (Lab 81.18, 9.7, 8.07) | Undertone: cool | CN: $32 · 约 ¥230 (cross-border, 海外跨境官方 / 美区转运参考) | US: $32 (Tower 28 Official US)
+
+### CANMAKE — CANMAKE 贴肤光泽气垫 (CANMAKE Fit Glow Cushion)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-cushion
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-cushion
+- Domain: beauty | Category: base | Finish: 清透光泽 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Light): Kosas 养肤光感粉底液 SPF25 — Very Light Neutral 110 (ΔE 0.7, 98% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-cushion)
+- Verified Shades:
+  - **01 明亮象牙白 (01 Light)** [CANM-08-01-01LIGH] | Color: #EAD2C0 (Lab 85.7, 5.49, 11.96) | Undertone: neutral | CN: ¥185 (local-official, CANMAKE 官方旗舰参考) | US: $27 (CANMAKE Official US)
+  - **02 自然米肤 (02 Natural)** [CANM-08-02-02NATU] | Color: #D9B79C (Lab 76.69, 8.22, 18.29) | Undertone: warm | CN: ¥185 (local-official, CANMAKE 官方旗舰参考) | US: $27 (CANMAKE Official US)
+
+### Glossier — Glossier 弹润高保湿遮瑕膏 (Glossier Stretch Balm Concealer)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-glossier-stretch-concealer
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-glossier-stretch-concealer
+- Domain: beauty | Category: concealer | Finish: 润泽贴肤 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Very Light 2): 橘朵 融肤多用遮瑕液 — #01 Light (ΔE 2.4, 95% match, https://liyuk.github.io/veylumi/dupes/spu-glossier-stretch-concealer)
+- Verified Shades:
+  - **VL2 偏粉提亮调 (Very Light 2)** [GLOS-09-01-VERYLI] | Color: #EBD2CA (Lab 86.02, 7.39, 7.13) | Undertone: cool | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **VL3 中性浅米 (Very Light 3)** [GLOS-09-02-VERYLI] | Color: #E6CAB7 (Lab 83.17, 6.87, 13.1) | Undertone: neutral | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **L1 浅暖米色 (Light 1)** [GLOS-09-03-LIGHT1] | Color: #DFC0A3 (Lab 79.63, 6.69, 18.7) | Undertone: warm | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+
+### Tower 28 — Tower 28 精华水润遮瑕液 (Tower 28 Swipe Serum Concealer®)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-tower28-swipe-concealer
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-tower28-swipe-concealer
+- Domain: beauty | Category: concealer | Finish: 自然柔润 | Skin Tags: dry, combination, oily, normal
+- Top Cross-Brand Dupe (1.0 BH): 橘朵 融肤多用遮瑕液 — #00 Fair (ΔE 2.5, 95% match, https://liyuk.github.io/veylumi/dupes/spu-tower28-swipe-concealer)
+- Verified Shades:
+  - **1.0 BH 中性亮白 (1.0 BH)** [TOWE-10-01-10BH] | Color: #EDD7C5 (Lab 87.31, 4.73, 11.64) | Undertone: neutral | CN: $24 · 约 ¥175 (cross-border, 海外跨境官方 / 美区转运参考) | US: $24 (Tower 28 Official US)
+  - **1.5 BW 浅暖米 (1.5 BW)** [TOWE-10-02-15BW] | Color: #E4C5A8 (Lab 81.43, 6.63, 18.61) | Undertone: warm | CN: $24 · 约 ¥175 (cross-border, 海外跨境官方 / 美区转运参考) | US: $24 (Tower 28 Official US)
+  - **2.0 BU 浅冷粉 (2.0 BU)** [TOWE-10-03-20BU] | Color: #E8CBC5 (Lab 83.91, 9.2, 6.73) | Undertone: cool | CN: $24 · 约 ¥175 (cross-border, 海外跨境官方 / 美区转运参考) | US: $24 (Tower 28 Official US)
+
+### Judydoll 橘朵 — 橘朵 融肤多用遮瑕液 (Judydoll Skin Melt Multi-Use Concealer)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-judydoll-concealer
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-judydoll-concealer
+- Domain: beauty | Category: concealer | Finish: 轻薄持妆 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (#00 Fair): Tower 28 精华水润遮瑕液 — 1.0 BH (ΔE 2.5, 95% match, https://liyuk.github.io/veylumi/dupes/spu-judydoll-concealer)
+- Verified Shades:
+  - **#00 透白提亮色 (#00 Fair)** [JUDY-11-01-00FAIR] | Color: #F0DCCD (Lab 88.98, 4.45, 9.85) | Undertone: neutral | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+  - **#01 亮肤冷粉调 (#01 Light)** [JUDY-11-02-01LIGH] | Color: #E8CCC6 (Lab 84.18, 8.83, 6.59) | Undertone: cool | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+  - **#02 香草暖调 (#02 Vanilla)** [JUDY-11-03-02VANI] | Color: #E0C0A2 (Lab 79.7, 6.93, 19.35) | Undertone: warm | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+
+### Milk Makeup — Milk Makeup 水润锁妆妆前乳 (Milk Makeup Hydro Grip Hydrating Primer)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-milk-hydro-grip
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-milk-hydro-grip
+- Domain: beauty | Category: primer | Finish: 水润粘肤 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Full): Milk Makeup 哑光隐形毛孔妆前棒 — Translucent Matte (ΔE 11.3, 76% match, https://liyuk.github.io/veylumi/dupes/spu-milk-hydro-grip)
+- Verified Shades:
+  - **全透明锁妆原版 (Full)** [MILK-12-01-FULL] | Color: #CBE0D5 (Lab 87.39, -9.04, 3) | Undertone: neutral | CN: $38 · 约 ¥275 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $38 (Milk Makeup Official US)
+
+### CANMAKE — CANMAKE 水感透亮妆前乳 (CANMAKE Moist Prism Primer)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-moist-primer
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-moist-primer
+- Domain: beauty | Category: primer | Finish: 清透润色 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe ([01] Light Beige): Milk Makeup 哑光隐形毛孔妆前棒 — Translucent Matte (ΔE 10.0, 79% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-moist-primer)
+- Verified Shades:
+  - **01 浅米润色 ([01] Light Beige)** [CANM-13-01-01LIGH] | Color: #EBD3BC (Lab 85.95, 4.74, 14.43) | Undertone: warm | CN: ¥110 (local-official, CANMAKE 官方旗舰参考) | US: $16.50 (CANMAKE Official US)
+  - **02 甜粉提气 ([02] Sweet Pink)** [CANM-13-02-02SWEE] | Color: #F3D5DC (Lab 87.88, 11.55, 0.39) | Undertone: cool | CN: ¥110 (local-official, CANMAKE 官方旗舰参考) | US: $16.50 (CANMAKE Official US)
+
+### Milk Makeup — Milk Makeup 哑光隐形毛孔妆前棒 (Milk Makeup Pore Eclipse Non-Comedogenic Matte Blur Stick)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-milk-blur-stick
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-milk-blur-stick
+- Domain: beauty | Category: primer | Finish: 柔焦控油 | Skin Tags: oily, combination
+- Top Cross-Brand Dupe (Translucent Matte): CANMAKE 水感透亮妆前乳 — [01] Light Beige (ΔE 10.0, 79% match, https://liyuk.github.io/veylumi/dupes/spu-milk-blur-stick)
+- Verified Shades:
+  - **T区柔焦透明款 (Translucent Matte)** [MILK-14-01-TRANSL] | Color: #E6DCD4 (Lab 88.33, 2.05, 5.14) | Undertone: neutral | CN: $36 · 约 ¥260 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $36 (Milk Makeup Official US)
+
+### CANMAKE — CANMAKE 五色棉花糖蜜粉饼 (CANMAKE Marshmallow Finish Powder ~Abloom~)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-marshmallow-powder
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-marshmallow-powder
+- Domain: beauty | Category: powder | Finish: 柔雾磨皮 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (01 Dearest Bouquet): 花西子 玉容空气感养肤蜜粉饼 — Z20 Cream (ΔE 2.4, 95% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-marshmallow-powder)
+- Verified Shades:
+  - **01 花束暖匀色 (01 Dearest Bouquet)** [CANM-15-01-01DEAR] | Color: #F0DFD0 (Lab 89.79, 3.37, 9.44) | Undertone: warm | CN: ¥115 (local-official, CANMAKE 官方旗舰参考) | US: $17 (CANMAKE Official US)
+  - **02 樱花柔粉 (02 Sakura Tulle)** [CANM-15-02-02SAKU] | Color: #F2D8DE (Lab 88.57, 9.97, 0.34) | Undertone: cool | CN: ¥115 (local-official, CANMAKE 官方旗舰参考) | US: $17 (CANMAKE Official US)
+  - **03 清透素颜蓝调 (03 Plumeria Wreath)** [CANM-15-03-03PLUM] | Color: #EBE4DD (Lab 90.95, 1.16, 4.25) | Undertone: neutral | CN: ¥115 (local-official, CANMAKE 官方旗舰参考) | US: $17 (CANMAKE Official US)
+
+### Flower Knows 花知晓 — 花知晓 雪之芭蕾精华定妆粉饼 (Flower Knows Snow Ballet Serum-Infused Pressed Powder)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-flowerknows-powder
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-flowerknows-powder
+- Domain: beauty | Category: powder | Finish: 丝滑柔焦 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Snowy Blue / 01 Edelweiss): CANMAKE 五色棉花糖蜜粉饼 — 03 Plumeria Wreath (ΔE 3.1, 93% match, https://liyuk.github.io/veylumi/dupes/spu-flowerknows-powder)
+- Verified Shades:
+  - **雪蓝壳 · 01 雪绒透白 (01 Snowy Blue / 01 Edelweiss)** [FLOW-16-01-01SNOW] | Color: #F2E5E2 (Lab 91.87, 3.9, 3.04) | Undertone: cool | CN: ¥240 (local-official, 花知晓中国官方旗舰) | US: $35 (Flower Knows 花知晓 Official US)
+  - **雪粉壳 · 02 樱粉自然 (02 Snowy Pink / 02 Sakura)** [FLOW-16-02-02SNOW] | Color: #EED9D2 (Lab 88.19, 6.08, 6.07) | Undertone: neutral | CN: ¥240 (local-official, 花知晓中国官方旗舰) | US: $35 (Flower Knows 花知晓 Official US)
+
+### Florasis 花西子 — 花西子 玉容空气感养肤蜜粉饼 (Florasis Yurong Airbrushed Tinted Pressed Powder)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-florasis-pressed-powder
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-florasis-pressed-powder
+- Domain: beauty | Category: powder | Finish: 清透哑光 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (Z20 Cream): CANMAKE 五色棉花糖蜜粉饼 — 01 Dearest Bouquet (ΔE 2.4, 95% match, https://liyuk.github.io/veylumi/dupes/spu-florasis-pressed-powder)
+- Verified Shades:
+  - **Z20 玉肌奶油白 (Z20 Cream)** [FLOR-17-01-Z20CRE] | Color: #EAD9C8 (Lab 87.63, 3.08, 10.48) | Undertone: neutral | CN: ¥230 (local-official, 花西子中国官方旗舰) | US: $34 (Florasis 花西子 Official US)
+  - **Z25 藕粉暖米 (Z25 Lotus)** [FLOR-17-02-Z25LOT] | Color: #DFC3AA (Lab 80.53, 6.08, 16.21) | Undertone: warm | CN: ¥165 (local-official, 花西子中国官方旗舰) | US: $24.50 (Florasis 花西子 Official US)
+
+### Rare Beauty — Rare Beauty 丝滑古铜修容棒 (Rare Beauty Warm Wishes Effortless Bronzer Stick)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-rare-bronzer-stick
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-rare-bronzer-stick
+- Domain: beauty | Category: contour | Finish: 奶油自然阴影 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Power Boost): 橘朵 双头高光阴影修容棒 — #01 Cool & Olive Undertones (ΔE 6.0, 88% match, https://liyuk.github.io/veylumi/dupes/spu-rare-bronzer-stick)
+- Verified Shades:
+  - **Power Boost 浅灰褐阴影 (Power Boost)** [RARE-18-01-POWERB] | Color: #9B7E6D (Lab 55.07, 8.55, 13.47) | Undertone: cool | CN: $30 · 约 ¥220 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $30 (Rare Beauty Official US)
+  - **Bright Side 柔和暖棕 (Bright Side)** [RARE-18-02-BRIGHT] | Color: #A47A61 (Lab 54.74, 13, 20.07) | Undertone: neutral | CN: $30 · 约 ¥220 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $30 (Rare Beauty Official US)
+  - **Happy Sol 焦糖暖铜 (Happy Sol)** [RARE-18-03-HAPPYS] | Color: #9C6B4D (Lab 49.64, 15.98, 24.63) | Undertone: warm | CN: $30 · 约 ¥220 (cross-border, 丝芙兰中国 / 品牌跨境官方) | US: $30 (Rare Beauty Official US)
+
+### Judydoll 橘朵 — 橘朵 双头高光阴影修容棒 (Judydoll Dual-Ended Contour Stick)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-judydoll-contour-stick
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-judydoll-contour-stick
+- Domain: beauty | Category: contour | Finish: 雾面骨相 | Skin Tags: oily, combination, dry, normal
+- Top Cross-Brand Dupe (#01 Cool & Olive Undertones): Rare Beauty 丝滑古铜修容棒 — Power Boost (ΔE 6.0, 88% match, https://liyuk.github.io/veylumi/dupes/spu-judydoll-contour-stick)
+- Verified Shades:
+  - **#01 冷橄榄灰调 (#01 Cool & Olive Undertones)** [JUDY-19-01-01COOL] | Color: #9C877C (Lab 57.9, 6.11, 8.84) | Undertone: cool | CN: ¥80 (local-official, 橘朵中国官方旗舰) | US: $11.99 (Judydoll 橘朵 Official US)
+  - **#02 暖调自然灰棕 (#02 Warm Yellow Undertones)** [JUDY-19-02-02WARM] | Color: #A8836C (Lab 57.7, 10.92, 17.88) | Undertone: warm | CN: ¥80 (local-official, 橘朵中国官方旗舰) | US: $11.99 (Judydoll 橘朵 Official US)
+
+### Glossier — Glossier 野生定型染眉膏 (Glossier Boy Brow)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-glossier-boy-brow
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-glossier-boy-brow
+- Domain: beauty | Category: brow | Finish: 自然绒感 | Skin Tags: dry, oily, combination, normal
+- Top Cross-Brand Dupe (Dark Brown): Kosas 极细顺滑眉笔 — Dark Brown (ΔE 4.4, 91% match, https://liyuk.github.io/veylumi/dupes/spu-glossier-boy-brow)
+- Verified Shades:
+  - **Dark Brown 深棕黑 (Dark Brown)** [GLOS-20-01-DARKBR] | Color: #4E3F38 (Lab 28.01, 5.25, 6.74) | Undertone: neutral | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **Brown 柔雾暖棕 (Brown)** [GLOS-20-02-BROWN] | Color: #765A49 (Lab 40.65, 8.94, 14.25) | Undertone: warm | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **Grey 冷灰黑 (Grey)** [GLOS-20-03-GREY] | Color: #686669 (Lab 43.46, 1.4, -1.41) | Undertone: cool | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+
+### Kosas — Kosas 极细顺滑眉笔 (Kosas Brow Pop Nano)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-kosas-brow-pop
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-kosas-brow-pop
+- Domain: beauty | Category: brow | Finish: 根根分明 | Skin Tags: dry, oily, combination, normal
+- Top Cross-Brand Dupe (Soft Brown): Glossier 野生定型染眉膏 — Brown (ΔE 3.4, 93% match, https://liyuk.github.io/veylumi/dupes/spu-kosas-brow-pop)
+- Verified Shades:
+  - **Soft Brown 浅茶棕 (Soft Brown)** [KOSA-21-01-SOFTBR] | Color: #7B6251 (Lab 43.57, 7.44, 13.51) | Undertone: warm | CN: $23 · 约 ¥165 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $23 (Kosas Official US)
+  - **Medium Brown 中性棕 (Medium Brown)** [KOSA-21-02-MEDIUM] | Color: #5F4B3F (Lab 33.61, 6.47, 10.36) | Undertone: neutral | CN: $23 · 约 ¥165 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $23 (Kosas Official US)
+  - **Dark Brown 深黑棕 (Dark Brown)** [KOSA-21-03-DARKBR] | Color: #433834 (Lab 24.54, 4.07, 4.3) | Undertone: cool | CN: $23 · 约 ¥165 (cross-border, 丝芙兰中国海外 / 品牌官网跨境) | US: $23 (Kosas Official US)
+
+### CLIO · Peripera — CLIO · Peripera CLIO 空气感十二色眼影盘 (CLIO · Peripera [CLIO] Pro Eye Palette Air)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-clio-pro-eye
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-clio-pro-eye
+- Domain: beauty | Category: eye | Finish: 低饱和消肿 | Skin Tags: dry, oily, combination, normal
+- Top Cross-Brand Dupe (07 Lavender Staff): CANMAKE 井田泪袋卧蚕四格盘 — 02 Sakura Plumpuku (ΔE 15.7, 67% match, https://liyuk.github.io/veylumi/dupes/spu-clio-pro-eye)
+- Verified Shades:
+  - **07 薰衣草紫灰盘 (07 Lavender Staff)** [CLUB-22-01-07LAVE] | Color: #B69DA7 (Lab 67.16, 10.92, -1.79) | Undertone: cool | CN: $27.99 · 约 ¥205 (cross-border, CLUB CLIO 官方海外旗舰参考) | US: $27.99 (CLIO · Peripera Official US)
+  - **08 拿铁大地消肿盘 (08 Latte Senior)** [CLUB-22-02-08LATT] | Color: #B78E74 (Lab 62.23, 11.9, 19.82) | Undertone: warm | CN: $27.99 · 约 ¥205 (cross-border, CLUB CLIO 官方海外旗舰参考) | US: $27.99 (CLIO · Peripera Official US)
+  - **09 蜜桃杏苹果盘 (09 Peach Mate Apple)** [CLUB-22-03-09PEAC] | Color: #D89A87 (Lab 69.08, 20.77, 19.21) | Undertone: warm | CN: $27.99 · 约 ¥205 (cross-border, CLUB CLIO 官方海外旗舰参考) | US: $27.99 (CLIO · Peripera Official US)
+
+### Dasique — Dasique 九宫格焦糖奶茶眼影盘 (Dasique Eyeshadow Palette - 01 Sugar Brownie)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-dasique-shadow
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-dasique-shadow
+- Domain: beauty | Category: eye | Finish: 细腻微闪+哑光 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Sugar Brownie): 花西子 浮雕百花眼影修容综合盘 — 02 The First Sight (ΔE 7.8, 84% match, https://liyuk.github.io/veylumi/dupes/spu-dasique-shadow)
+- Verified Shades:
+  - **01 Sugar Brownie 焦糖布朗尼 (01 Sugar Brownie)** [DASI-23-01-01SUGA] | Color: #A97E64 (Lab 56.37, 13.17, 20.64) | Undertone: warm | CN: $31.20 · 约 ¥225 (cross-border, Dasique 海外官方旗舰参考) | US: $31.20 (Dasique Official US)
+
+### Florasis 花西子 — 花西子 浮雕百花眼影修容综合盘 (Florasis Floral Engraving Beauty Goddess Makeup Palette)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-florasis-palette
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-florasis-palette
+- Domain: beauty | Category: eye | Finish: 丝缎柔雾 | Skin Tags: dry, oily, combination, normal
+- Top Cross-Brand Dupe (02 The First Sight): CLIO · Peripera CLIO 空气感十二色眼影盘 — 08 Latte Senior (ΔE 7.8, 84% match, https://liyuk.github.io/veylumi/dupes/spu-florasis-palette)
+- Verified Shades:
+  - **02 初见暖杏玫瑰 (02 The First Sight)** [FLOR-24-01-02THEF] | Color: #B98475 (Lab 59.98, 18.4, 16.2) | Undertone: neutral | CN: ¥460 (local-official, 花西子中国官方旗舰) | US: $68 (Florasis 花西子 Official US)
+
+### Judydoll 橘朵 — 橘朵 立体卷翘钢管睫毛膏 (Judydoll 3D Curling Iron Mascara)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-judydoll-iron-mascara
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-judydoll-iron-mascara
+- Domain: beauty | Category: eye | Finish: 根根分明防晕 | Skin Tags: oily, combination, dry, normal
+- Top Cross-Brand Dupe (0°Classic Design #01Black): 花西子 浮雕百花眼影修容综合盘 — 02 The First Sight (ΔE 48.6, 5% match, https://liyuk.github.io/veylumi/dupes/spu-judydoll-iron-mascara)
+- Verified Shades:
+  - **#01 自然黑（经典款） (0°Classic Design #01Black)** [JUDY-25-01-0CLASS] | Color: #2D2929 (Lab 17.01, 1.83, 0.66) | Undertone: cool | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+  - **#02 柔焦棕（经典款） (0°Classic Design #02Brown)** [JUDY-25-02-0CLASS] | Color: #5D4338 (Lab 30.94, 9.57, 11.08) | Undertone: warm | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+
+### Dasique — Dasique 果汁水光透亮唇釉 (Dasique Juicy Dewy Lip Tint - Color Atelier Collection 20~23)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-dasique-atelier-tint
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-dasique-atelier-tint
+- Domain: beauty | Category: lip | Finish: 清透玻璃光 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (20 Bare Nude): rom&nd 果汁持久镜面唇釉 — 01 POMELO SKIN (ΔE 6.9, 85% match, https://liyuk.github.io/veylumi/dupes/spu-dasique-atelier-tint)
+- Verified Shades:
+  - **20 裸杏乌龙 (20 Bare Nude)** [DASI-26-01-20BARE] | Color: #C98574 (Lab 62.05, 24.11, 19.89) | Undertone: warm | CN: $14.90 · 约 ¥110 (cross-border, Dasique 海外官方旗舰参考) | US: $14.90 (Dasique Official US)
+  - **21 灰粉芋泥 (21 Mauve Mood)** [DASI-26-02-21MAUV] | Color: #B66E80 (Lab 54.72, 30.88, 2.34) | Undertone: cool | CN: $14.90 · 约 ¥110 (cross-border, Dasique 海外官方旗舰参考) | US: $14.90 (Dasique Official US)
+  - **22 清甜珊瑚杏 (22 Love Coral)** [DASI-26-03-22LOVE] | Color: #DA6D68 (Lab 58.83, 42.15, 22.75) | Undertone: warm | CN: $14.90 · 约 ¥110 (cross-border, Dasique 海外官方旗舰参考) | US: $14.90 (Dasique Official US)
+
+### Dasique — Dasique 玫瑰奶茶系列水光唇釉 (Dasique Juicy Dewy Lip Tint 25,26)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-dasique-milktea-tint
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-dasique-milktea-tint
+- Domain: beauty | Category: lip | Finish: 水光成膜 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (25 Earl Grey Rose): 橘朵 气垫丝缎唇霜 — #S01 Fig Ganache (ΔE 7.7, 84% match, https://liyuk.github.io/veylumi/dupes/spu-dasique-milktea-tint)
+- Verified Shades:
+  - **25 伯爵茶玫瑰 (25 Earl Grey Rose)** [DASI-27-01-25EARL] | Color: #A85F5E (Lab 48.66, 29.5, 13.62) | Undertone: neutral | CN: $14.90 · 约 ¥110 (cross-border, Dasique 海外官方旗舰参考) | US: $14.90 (Dasique Official US)
+  - **26 乌龙玫瑰红茶 (26 Rose Black Tea)** [DASI-27-02-26ROSE] | Color: #8C4844 (Lab 38.95, 28.32, 15.5) | Undertone: warm | CN: $14.90 · 约 ¥110 (cross-border, Dasique 海外官方旗舰参考) | US: $14.90 (Dasique Official US)
+
+### MERIT — MERIT 缎光润泽唇膏 (MERIT Signature Lipstick)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-merit-signature-lip
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-merit-signature-lip
+- Domain: beauty | Category: lip | Finish: 丝缎半哑 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Baby): 橘朵 气垫丝缎唇霜 — #S01 Fig Ganache (ΔE 8.3, 83% match, https://liyuk.github.io/veylumi/dupes/spu-merit-signature-lip)
+- Verified Shades:
+  - **Baby 裸粉中性豆沙 (Baby)** [MERI-28-01-BABY] | Color: #B67B7B (Lab 57.6, 23, 9.38) | Undertone: neutral | CN: $28 · 约 ¥205 (cross-border, 品牌官网跨境参考) | US: $28 (MERIT Official US)
+  - **Tiger 焦糖柿子红棕 (Tiger)** [MERI-28-02-TIGER] | Color: #A4513F (Lab 44.43, 32.65, 26.34) | Undertone: warm | CN: $28 · 约 ¥205 (cross-border, 品牌官网跨境参考) | US: $28 (MERIT Official US)
+  - **L'Avenue 梅子莓果棕 (L'Avenue)** [MERI-28-03-LAVENU] | Color: #793C47 (Lab 33.46, 27.77, 5.56) | Undertone: cool | CN: $28 · 约 ¥205 (cross-border, 品牌官网跨境参考) | US: $28 (MERIT Official US)
+
+### Glossier — Glossier 水光羊绒唇膏 (Glossier Ultralip)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-glossier-ultralip
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-glossier-ultralip
+- Domain: beauty | Category: lip | Finish: 润泽透亮 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (Pony): MERIT 缎光润泽唇膏 — Baby (ΔE 8.6, 82% match, https://liyuk.github.io/veylumi/dupes/spu-glossier-ultralip)
+- Verified Shades:
+  - **Pony 中性灰粉褐 (Pony)** [GLOS-29-01-PONY] | Color: #9E7276 (Lab 52.52, 17.96, 4.68) | Undertone: cool | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **Cachet 核桃奶茶棕 (Cachet)** [GLOS-29-02-CACHET] | Color: #8C5749 (Lab 42.57, 20.27, 17.31) | Undertone: warm | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+  - **Cranberry 蔓越莓红 (Cranberry)** [GLOS-29-03-CRANBE] | Color: #9B424C (Lab 40.23, 38.08, 12.65) | Undertone: neutral | CN: $22 · 约 ¥160 (cross-border, 品牌国际官网直邮 / 跨境参考) | US: $22 (Glossier Official US)
+
+### Florasis 花西子 — 花西子 星辰水光镜面唇釉 (Florasis Celestial Luster Lip Gloss)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-florasis-lip-gloss
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-florasis-lip-gloss
+- Domain: beauty | Category: lip | Finish: 清透镜面 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Dusty Mocha): 橘朵 气垫丝缎唇霜 — #S03 Cocoa Mocha (ΔE 4.4, 91% match, https://liyuk.github.io/veylumi/dupes/spu-florasis-lip-gloss)
+- Verified Shades:
+  - **01 烟熏摩卡 (01 Dusty Mocha)** [FLOR-30-01-01DUST] | Color: #8F5951 (Lab 43.62, 21.28, 13.97) | Undertone: neutral | CN: ¥135 (local-official, 花西子中国官方旗舰) | US: $20 (Florasis 花西子 Official US)
+  - **02 桃夭玫瑰 (02 Rosé Peach)** [FLOR-30-02-02ROSP] | Color: #CF7D87 (Lab 61.38, 32.99, 8.27) | Undertone: cool | CN: ¥135 (local-official, 花西子中国官方旗舰) | US: $20 (Florasis 花西子 Official US)
+  - **03 日照甜杏 (03 Sunlit Apricot)** [FLOR-30-03-03SUNL] | Color: #CA765F (Lab 58.36, 30.56, 26.84) | Undertone: warm | CN: ¥135 (local-official, 花西子中国官方旗舰) | US: $20 (Florasis 花西子 Official US)
+
+### Judydoll 橘朵 — 橘朵 气垫丝缎唇霜 (Judydoll Cushion Satin Lip Cream)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-judydoll-lip-cream
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-judydoll-lip-cream
+- Domain: beauty | Category: lip | Finish: 柔雾丝缎 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (#S01 Fig Ganache): Dasique 果汁水光透亮唇釉 — 21 Mauve Mood (ΔE 5.4, 89% match, https://liyuk.github.io/veylumi/dupes/spu-judydoll-lip-cream)
+- Verified Shades:
+  - **#S01 无花果奶冻 (#S01 Fig Ganache)** [JUDY-31-01-S01FIG] | Color: #B16A73 (Lab 52.83, 29.45, 7.19) | Undertone: cool | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+  - **#S03 可可摩卡 (#S03 Cocoa Mocha)** [JUDY-31-02-S03COC] | Color: #8A4F47 (Lab 40.33, 23.84, 15.46) | Undertone: warm | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+  - **#S04 烤栗子红棕 (#S04 Roasted Chestnut)** [JUDY-31-03-S04ROA] | Color: #824139 (Lab 35.64, 27.09, 17.66) | Undertone: warm | CN: ¥95 (local-official, 橘朵中国官方旗舰) | US: $13.99 (Judydoll 橘朵 Official US)
+
+### gorjana — gorjana 极细碎钻锁骨链 (gorjana Icon Tennis Necklace)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-gorjana-icon-tennis
+- Domain: accent | Category: jewelry | Finish: 细闪锁骨点睛 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **18K 暖金镀层 (18K Gold Plated)** [GORJ-32-01-18KGOL] | Color: #D5B16A (Lab 73.95, 4.16, 40.98) | Undertone: warm | CN: $120 · 约 ¥870 (cross-border, 品牌官网跨境参考) | US: $120 (gorjana Official US)
+  - **镀铑冷白银 (Rhodium Plated)** [GORJ-32-02-RHODIU] | Color: #C9CED4 (Lab 82.55, -0.57, -3.57) | Undertone: cool | CN: $120 · 约 ¥870 (cross-border, 品牌官网跨境参考) | US: $120 (gorjana Official US)
+
+### gorjana — gorjana 轻盈弧形耳圈 (gorjana Crew Helium Hoops)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-gorjana-crew-hoops
+- Domain: accent | Category: jewelry | Finish: 轻量贴耳廓 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **18K 暖金色 (18K Gold Plated)** [GORJ-33-01-18KGOL] | Color: #CFA65E (Lab 70.42, 6.49, 42.61) | Undertone: warm | CN: $78 · 约 ¥565 (cross-border, 品牌官网跨境参考) | US: $78 (gorjana Official US)
+  - **冷调白银色 (Silver Plated)** [GORJ-33-02-SILVER] | Color: #C7CCD1 (Lab 81.8, -0.77, -3.08) | Undertone: cool | CN: $78 · 约 ¥565 (cross-border, 品牌官网跨境参考) | US: $78 (gorjana Official US)
+
+### Missoma — Missoma 锆石精巧小耳圈 (Missoma Timeless Stone Small Hoop Earrings | 18ct Gold Plated/Cubic Zirconia)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-missoma-hoop
+- Domain: accent | Category: jewelry | Finish: 精致暖金光泽 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **18ct 镀金配锆石 (18ct Gold Plated/Cubic Zirconia)** [MISS-34-01-18CTGO] | Color: #D4AC63 (Lab 72.5, 5.79, 42.72) | Undertone: warm | CN: ¥440 (local-official, Missoma 官方旗舰 / 官网直邮) | US: $65 (Missoma Official US)
+
+### Missoma — Missoma Eny 立体银调耳圈 (Missoma Eny Puffy Small Hoop Earrings | Silver Plated)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-missoma-silver-hoop
+- Domain: accent | Category: jewelry | Finish: 冷调镜面银 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **纯银镀层冷光 (Silver Plated)** [MISS-35-01-SILVER] | Color: #CFD3D8 (Lab 84.39, -0.43, -2.94) | Undertone: cool | CN: ¥850 (local-official, Missoma 官方旗舰 / 官网直邮) | US: $125 (Missoma Official US)
+
+### Missoma — Missoma 熔岩珍珠吊坠项链 (Missoma Molten Pearl Drop Pendant Necklace)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-missoma-pearl-pendant
+- Domain: accent | Category: jewelry | Finish: 珍珠柔光+暖金 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **暖金配天然巴洛克珍珠 (18ct Gold Plated/Pearl)** [MISS-36-01-18CTGO] | Color: #EADBC5 (Lab 88.06, 1.58, 12.67) | Undertone: neutral | CN: ¥1345 (local-official, Missoma 官方旗舰 / 官网直邮) | US: $198 (Missoma Official US)
+
+### Songmont 山下有松 — Songmont 山下有松 菜篮子通勤包 (Songmont Large Song Bag)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-songmont-song-bag
+- Domain: accent | Category: bag | Finish: 粒面头层牛皮 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **象牙杏白 (Ivory)** [SONG-37-01-IVORY] | Color: #EFE6D8 (Lab 91.64, 0.69, 7.9) | Undertone: neutral | CN: ¥3535 (local-official, 山下有松中国官网 / 官方旗舰) | US: $520 (Songmont 山下有松 Official US)
+  - **奶油杏色 (Cream Apricot)** [SONG-37-02-CREAMA] | Color: #DCC5AE (Lab 80.85, 4.48, 14.5) | Undertone: warm | CN: ¥3535 (local-official, 山下有松中国官网 / 官方旗舰) | US: $520 (Songmont 山下有松 Official US)
+  - **大象灰褐 (Taupe)** [SONG-37-03-TAUPE] | Color: #9C8F84 (Lab 60.23, 2.91, 7.6) | Undertone: neutral | CN: ¥3535 (local-official, 山下有松中国官网 / 官方旗舰) | US: $520 (Songmont 山下有松 Official US)
+
+### Songmont 山下有松 — Songmont 山下有松 蜿蜒腋下包 (Songmont Winding Underarm Bag)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-songmont-underarm
+- Domain: accent | Category: bag | Finish: 细腻软牛皮 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **云朵冷灰白 (Cloud)** [SONG-38-01-CLOUD] | Color: #E4E3DF (Lab 90.21, -0.37, 2.07) | Undertone: cool | CN: ¥1495 (local-official, 山下有松中国官网 / 官方旗舰) | US: $220 (Songmont 山下有松 Official US)
+  - **墨蓝靛青 (Ink Blue)** [SONG-38-02-INKBLU] | Color: #2D3C52 (Lab 24.95, 0.56, -15.24) | Undertone: cool | CN: ¥1495 (local-official, 山下有松中国官网 / 官方旗舰) | US: $220 (Songmont 山下有松 Official US)
+  - **曜石深黑 (Onyx)** [SONG-38-03-ONYX] | Color: #282524 (Lab 14.96, 1.16, 1.16) | Undertone: neutral | CN: ¥1495 (local-official, 山下有松中国官网 / 官方旗舰) | US: $220 (Songmont 山下有松 Official US)
+
+### Songmont 山下有松 — Songmont 山下有松 屋檐手提包 (Songmont Small Drippy Roof Bag)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-songmont-drippy-roof
+- Domain: accent | Category: bag | Finish: 复古植鞣光泽 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **深烘可可棕 (Chocolate)** [SONG-39-01-CHOCOL] | Color: #5E3D31 (Lab 29.26, 12.89, 13.3) | Undertone: warm | CN: ¥3330 (local-official, 山下有松中国官网 / 官方旗舰) | US: $490 (Songmont 山下有松 Official US)
+  - **松石复古绿 (Emerald)** [SONG-39-02-EMERAL] | Color: #2F5246 (Lab 31.99, -15.9, 3.08) | Undertone: cool | CN: ¥3330 (local-official, 山下有松中国官网 / 官方旗舰) | US: $490 (Songmont 山下有松 Official US)
+
+### Cuyana — Cuyana Bella 极简软皮手提包 (Cuyana Bella Bag)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-cuyana-bella
+- Domain: accent | Category: bag | Finish: 意产荔枝纹皮 | Skin Tags: dry, oily, combination, normal
+- Verified Shades:
+  - **Ecru 燕麦米白 (Ecru / One Size)** [CUYA-40-01-ECRUON] | Color: #EAE0D2 (Lab 89.61, 1.05, 8.06) | Undertone: warm | CN: $358 · 约 ¥2595 (cross-border, 品牌官网直邮 / 跨境参考) | US: $358 (Cuyana Official US)
+  - **经典哑光黑 (Black / One Size)** [CUYA-40-02-BLACKO] | Color: #262424 (Lab 14.41, 0.93, 0.33) | Undertone: neutral | CN: $358 · 约 ¥2595 (cross-border, 品牌官网直邮 / 跨境参考) | US: $358 (Cuyana Official US)
+
+### fwee — fwee 唇颊两用布丁膏 (fwee Blurry Pudding Pot)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot
+- Domain: beauty | Category: blush | Finish: 柔雾云朵绒光 | Skin Tags: dry, combination, normal, oily
+- Top Cross-Brand Dupe (ND01 Oh! (Cool Pink)): 花知晓 雪之芭蕾空气腮红 — 01 Snowy Strawberry (ΔE 2.8, 94% match, https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot)
+- Verified Shades:
+  - **ND01 Oh! 清透冷粉 (ND01 Oh! (Cool Pink))** [FWEE-41-01-ND01OH] | Color: #E79EB3 (Lab 72.69, 30.07, 0.22) | Undertone: cool | CN: $15.99 · 约 ¥115 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $15.99 (fwee Official US)
+  - **ND02 Like 膨胀白桃粉 (ND02 Like (Light Pink))** [FWEE-41-02-ND02LI] | Color: #EFADC0 (Lab 77.31, 26.86, -0.07) | Undertone: cool | CN: $15.99 · 约 ¥115 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $15.99 (fwee Official US)
+  - **ND03 Without 裸雾杏粉 (ND03 Without (Beige Pink))** [FWEE-41-03-ND03WI] | Color: #DFB2A8 (Lab 76.29, 14.83, 11.32) | Undertone: neutral | CN: $15.99 · 约 ¥115 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $15.99 (fwee Official US)
+  - **ND04 My 柔杏甜茶 (ND04 My (Peachy Nude))** [FWEE-41-04-ND04MY] | Color: #E4A995 (Lab 74.22, 19.04, 18.82) | Undertone: warm | CN: $15.99 · 约 ¥115 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $15.99 (fwee Official US)
+
+### fwee — fwee 玻璃糖果水光果冻膏 (fwee Glowy Jelly Pot)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-fwee-jelly-pot
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-fwee-jelly-pot
+- Domain: beauty | Category: blush | Finish: 清透水光果冻 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (JC01 Honey Peach (Vivid Coral)): fwee 柔融双色微醺腮红 — CR01 Juicy Smile (ΔE 3.9, 92% match, https://liyuk.github.io/veylumi/dupes/spu-fwee-jelly-pot)
+- Verified Shades:
+  - **JC01 Honey Peach 清蜜桃汁 (JC01 Honey Peach (Vivid Coral))** [FWEE-42-01-JC01HO] | Color: #EC9888 (Lab 70.92, 29.69, 21.54) | Undertone: warm | CN: $18 · 约 ¥130 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $18 (fwee Official US)
+  - **JP01 Sugar Coat 糖霜西柚粉 (JP01 Sugar Coat (Coral Pink))** [FWEE-42-02-JP01SU] | Color: #EA9AA8 (Lab 71.85, 31.73, 5.12) | Undertone: neutral | CN: $18 · 约 ¥130 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $18 (fwee Official US)
+  - **JP02 Lolly 冰透樱花糖 (JP02 Lolly (Candy Pink))** [FWEE-42-03-JP02LO] | Color: #E889A8 (Lab 67.93, 39.95, -0.59) | Undertone: cool | CN: $18 · 约 ¥130 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $18 (fwee Official US)
+
+### fwee — fwee 柔融双色微醺腮红 (fwee Mellow Dual Blush)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-fwee-mellow-blush
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-fwee-mellow-blush
+- Domain: beauty | Category: blush | Finish: 柔焦透明粉膏 | Skin Tags: dry, combination, normal, oily
+- Top Cross-Brand Dupe (CR01 Juicy Smile): fwee 玻璃糖果水光果冻膏 — JC01 Honey Peach (Vivid Coral) (ΔE 3.9, 92% match, https://liyuk.github.io/veylumi/dupes/spu-fwee-mellow-blush)
+- Verified Shades:
+  - **CR01 果汁微笑蜜桃 (CR01 Juicy Smile)** [FWEE-43-01-CR01JU] | Color: #EA9B90 (Lab 71.52, 28.22, 17.93) | Undertone: warm | CN: $20 · 约 ¥145 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $20 (fwee Official US)
+  - **MV01 冷灰薰衣草玫瑰 (MV01 No More Cupid)** [FWEE-43-02-MV01NO] | Color: #D79CB4 (Lab 70.54, 25.57, -3.69) | Undertone: cool | CN: $20 · 约 ¥145 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $20 (fwee Official US)
+  - **ND01 懒调奶茶裸 (ND01 Lazy Tempo)** [FWEE-43-03-ND01LA] | Color: #D9AFA4 (Lab 74.88, 13.62, 11.42) | Undertone: neutral | CN: $20 · 约 ¥145 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $20 (fwee Official US)
+
+### fwee — fwee 3D 透明玻璃丰盈唇釉 (fwee 3D Voluming Tint)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-fwee-3d-tint
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-fwee-3d-tint
+- Domain: beauty | Category: lip | Finish: 水光玻璃薄膜 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Sweetie Dew): CANMAKE 井田水光清凉融唇膏 — [S02] Strawberry Shake (ΔE 2.4, 95% match, https://liyuk.github.io/veylumi/dupes/spu-fwee-3d-tint)
+- Verified Shades:
+  - **01 Sweetie Dew 冰透粉桃 (01 Sweetie Dew)** [FWEE-44-01-01SWEE] | Color: #DF889C (Lab 66.29, 35.68, 3.64) | Undertone: cool | CN: $17 · 约 ¥125 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $17 (fwee Official US)
+  - **02 Vanilla Dew 奶香乌龙裸 (02 Vanilla Dew)** [FWEE-44-02-02VANI] | Color: #D79A90 (Lab 69.17, 21.49, 14.33) | Undertone: neutral | CN: $17 · 约 ¥125 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $17 (fwee Official US)
+  - **04 Melba Dew 蜜桃冰茶 (04 Melba Dew)** [FWEE-44-03-04MELB] | Color: #DF8C84 (Lab 66.61, 30.66, 17.59) | Undertone: warm | CN: $17 · 约 ¥125 (cross-border, fwee 官方海外旗舰 / 跨境参考) | US: $17 (fwee Official US)
+
+### rom&nd — rom&nd 果汁持久镜面唇釉 (ROM&ND the Juicy Lasting Tint (1 ea))
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-romand-juicy-tint
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-romand-juicy-tint
+- Domain: beauty | Category: lip | Finish: 果汁水光成膜 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 POMELO SKIN): CANMAKE 井田水光清凉融唇膏 — [S01] Apricot Sorbet (ΔE 6.7, 86% match, https://liyuk.github.io/veylumi/dupes/spu-romand-juicy-tint)
+- Verified Shades:
+  - **01 Pomelo Skin 柚子乌龙裸 (01 POMELO SKIN)** [ROMA-45-01-01POME] | Color: #D99289 (Lab 67.37, 25.72, 15.74) | Undertone: warm | CN: ¥80 (local-official, rom&nd 中国官方旗舰参考) | US: $11.78 (rom&nd Official US)
+  - **08 Pink Pumpkin 蜜糖粉南瓜 (08 PINK PUMPKIN)** [ROMA-45-02-08PINK] | Color: #C97474 (Lab 58.2, 33.31, 14.61) | Undertone: neutral | CN: ¥80 (local-official, rom&nd 中国官方旗舰参考) | US: $11.78 (rom&nd Official US)
+  - **09 Mulled Peach 柔雾蜜桃粉 (09 MULLED PEACH)** [ROMA-45-03-09MULL] | Color: #D48283 (Lab 63.01, 31.7, 12.95) | Undertone: cool | CN: ¥80 (local-official, rom&nd 中国官方旗舰参考) | US: $11.78 (rom&nd Official US)
+
+### rom&nd — rom&nd 玻璃水光融唇棒 (ROM&ND Glasting Melting Balm)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-romand-melting-balm
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-romand-melting-balm
+- Domain: beauty | Category: lip | Finish: 融化琉璃水光 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Coco Nude): fwee 3D 透明玻璃丰盈唇釉 — 02 Vanilla Dew (ΔE 6.1, 87% match, https://liyuk.github.io/veylumi/dupes/spu-romand-melting-balm)
+- Verified Shades:
+  - **01 Coco Nude 杏仁可可奶 (01 Coco Nude)** [ROMA-46-01-01COCO] | Color: #CFA092 (Lab 69.81, 15.41, 14) | Undertone: warm | CN: ¥75 (local-official, rom&nd 中国官方旗舰参考) | US: $11.08 (rom&nd Official US)
+  - **02 Lovely Pink 初恋水嫩粉 (02 Lovely Pink)** [ROMA-46-02-02LOVE] | Color: #E192AB (Lab 69.12, 33.16, -0.64) | Undertone: cool | CN: ¥75 (local-official, rom&nd 中国官方旗舰参考) | US: $11.08 (rom&nd Official US)
+  - **12 Veiled Rose 蒙雾玫瑰粉 (12 Veiled Rose)** [ROMA-46-03-12VEIL] | Color: #C77F94 (Lab 61.19, 30.69, 0.42) | Undertone: cool | CN: ¥75 (local-official, rom&nd 中国官方旗舰参考) | US: $11.08 (rom&nd Official US)
+
+### rom&nd — rom&nd 水光镜面彩色唇蜜 (ROM&ND Glasting Colour Gloss)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-romand-colour-gloss
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-romand-colour-gloss
+- Domain: beauty | Category: lip | Finish: 高折光镜面蜜泽 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (01 Peony Ballet): rom&nd 玻璃水光融唇棒 — 02 Lovely Pink (ΔE 8.8, 82% match, https://liyuk.github.io/veylumi/dupes/spu-romand-colour-gloss)
+- Verified Shades:
+  - **01 Peony Ballet 牡丹芭蕾粉 (01 Peony Ballet)** [ROMA-47-01-01PEON] | Color: #E5A6BB (Lab 74.52, 26.27, -1.53) | Undertone: cool | CN: ¥85 (local-official, rom&nd 中国官方旗舰参考) | US: $12.47 (rom&nd Official US)
+  - **03 Rose Finch 暖玫瑰朱雀 (03 Rose Finch)** [ROMA-47-02-03ROSE] | Color: #CC788D (Lab 60.07, 35.32, 2.89) | Undertone: neutral | CN: ¥85 (local-official, rom&nd 中国官方旗舰参考) | US: $12.47 (rom&nd Official US)
+  - **04 Grapy Way 冷调冰葡萄 (04 Grapy Way)** [ROMA-47-03-04GRAP] | Color: #B87696 (Lab 57.42, 30.48, -6.49) | Undertone: cool | CN: ¥85 (local-official, rom&nd 中国官方旗舰参考) | US: $12.47 (rom&nd Official US)
+
+### rom&nd — rom&nd 果汁滚珠清透腮红 (rom&nd Juicy Roll Cheek)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-romand-roll-cheek
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-romand-roll-cheek
+- Domain: beauty | Category: blush | Finish: 贴肤水光清透 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe (03 WHITE PEACH): fwee 唇颊两用布丁膏 — ND03 Without (Beige Pink) (ΔE 5.4, 89% match, https://liyuk.github.io/veylumi/dupes/spu-romand-roll-cheek)
+- Verified Shades:
+  - **03 White Peach 白桃牛奶 (03 WHITE PEACH)** [ROMA-48-01-03WHIT] | Color: #F0B9AD (Lab 79.75, 18.16, 13.75) | Undertone: warm | CN: ¥100 (local-official, rom&nd 中国官方旗舰参考) | US: $15 (rom&nd Official US)
+  - **04 Apricot Beige 杏奶浅焙 (04 APRICOT BEIGE)** [ROMA-48-02-04APRI] | Color: #E2A996 (Lab 74.03, 18.4, 17.98) | Undertone: neutral | CN: ¥100 (local-official, rom&nd 中国官方旗舰参考) | US: $15 (rom&nd Official US)
+  - **02 Dragon Berry 火龙果莓 (02 DRAGON BERRY)** [ROMA-48-03-02DRAG] | Color: #D97FA0 (Lab 63.73, 38.83, -2.45) | Undertone: cool | CN: ¥100 (local-official, rom&nd 中国官方旗舰参考) | US: $15 (rom&nd Official US)
+
+### CANMAKE — CANMAKE 井田泪袋卧蚕四格盘 (CANMAKE Plumpuku Coordinate)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-plumpuku
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-plumpuku
+- Domain: beauty | Category: eye | Finish: 哑光+珠光+阴影 | Skin Tags: dry, combination, normal, oily
+- Top Cross-Brand Dupe (01 Apricot Plumpuku): CLIO · Peripera CLIO 空气感十二色眼影盘 — 09 Peach Mate Apple (ΔE 11.6, 76% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-plumpuku)
+- Verified Shades:
+  - **01 暖杏温柔卧蚕 (01 Apricot Plumpuku)** [CANM-49-01-01APRI] | Color: #E8B8A4 (Lab 78.53, 14.48, 16.76) | Undertone: warm | CN: ¥90 (local-official, CANMAKE 官方旗舰参考) | US: $13.50 (CANMAKE Official US)
+  - **02 樱花柔粉卧蚕 (02 Sakura Plumpuku)** [CANM-49-02-02SAKU] | Color: #EBBAC6 (Lab 80.1, 19.44, 0.7) | Undertone: cool | CN: ¥90 (local-official, CANMAKE 官方旗舰参考) | US: $13.50 (CANMAKE Official US)
+  - **03 奶茶清透卧蚕 (03 Milk Tea Plumpuku)** [CANM-49-03-03MILK] | Color: #D9BAA8 (Lab 77.7, 8.31, 13.23) | Undertone: neutral | CN: ¥90 (local-official, CANMAKE 官方旗舰参考) | US: $13.50 (CANMAKE Official US)
+
+### CANMAKE — CANMAKE 井田水光清凉融唇膏 (CANMAKE Muchi Puru Tint ~Sheer Balm~ [New Arrival])
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-canmake-muchi-puru
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-canmake-muchi-puru
+- Domain: beauty | Category: lip | Finish: 冰透水光润色 | Skin Tags: dry, combination, normal
+- Top Cross-Brand Dupe ([S01] Apricot Sorbet): rom&nd 果汁持久镜面唇釉 — 01 POMELO SKIN (ΔE 6.7, 86% match, https://liyuk.github.io/veylumi/dupes/spu-canmake-muchi-puru)
+- Verified Shades:
+  - **S01 冰杏雪酪 ([S01] Apricot Sorbet)** [CANM-50-01-S01APR] | Color: #E59684 (Lab 69.57, 27.64, 21.76) | Undertone: warm | CN: ¥95 (local-official, CANMAKE 官方旗舰参考) | US: $14 (CANMAKE Official US)
+  - **S02 冰草莓奶昔 ([S02] Strawberry Shake)** [CANM-50-02-S02STR] | Color: #E388A0 (Lab 66.89, 37.64, 2.31) | Undertone: cool | CN: ¥95 (local-official, CANMAKE 官方旗舰参考) | US: $14 (CANMAKE Official US)
+  - **S03 冰红茶苹果 ([S03] Apple Tea)** [CANM-50-03-S03APP] | Color: #C86B6C (Lab 55.97, 36.85, 16.14) | Undertone: neutral | CN: ¥95 (local-official, CANMAKE 官方旗舰参考) | US: $14 (CANMAKE Official US)
+
+### Dasique — Dasique 丝绒柔纱芭蕾系列腮红 (Dasique Silky Veil Blush Balletcore Collection)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-dasique-ballet-blush
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-dasique-ballet-blush
+- Domain: beauty | Category: blush | Finish: 蚕丝微光柔雾 | Skin Tags: dry, oily, combination, normal
+- Top Cross-Brand Dupe (01 Soft Chiffon): CANMAKE 井田水润腮红膏 — 23 Cupid Pink (ΔE 6.8, 86% match, https://liyuk.github.io/veylumi/dupes/spu-dasique-ballet-blush)
+- Verified Shades:
+  - **01 柔纱白粉 (01 Soft Chiffon)** [DASI-51-01-01SOFT] | Color: #F0C4CF (Lab 83.19, 17.33, 0.42) | Undertone: cool | CN: $17.90 · 约 ¥130 (cross-border, Dasique 海外官方旗舰参考) | US: $17.90 (Dasique Official US)
+  - **02 丝带柔粉杏 (02 Sweetie Ribbon)** [DASI-51-02-02SWEE] | Color: #EAADC0 (Lab 76.79, 25.08, -0.88) | Undertone: neutral | CN: $17.90 · 约 ¥130 (cross-border, Dasique 海外官方旗舰参考) | US: $17.90 (Dasique Official US)
+
+### TIRTIR — TIRTIR 网红红蛋持妆气垫 (TIRTIR [Amazon #1 Best Seller] Mask Fit Red Cushion)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-tirtir-red-cushion
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-tirtir-red-cushion
+- Domain: beauty | Category: base | Finish: 半雾光高贴合 | Skin Tags: oily, combination, normal
+- Top Cross-Brand Dupe (21N Ivory): CANMAKE 贴肤光泽气垫 — 01 Light (ΔE 2.9, 94% match, https://liyuk.github.io/veylumi/dupes/spu-tirtir-red-cushion)
+- Verified Shades:
+  - **21N 自然偏白象牙调 (21N Ivory)** [TIRT-52-01-21NIVO] | Color: #E9CCB8 (Lab 83.95, 7.08, 13.71) | Undertone: neutral | CN: $20 · 约 ¥145 (cross-border, TIRTIR 官方海外旗舰参考) | US: $20 (TIRTIR Official US)
+
+### TIRTIR — TIRTIR 清透水光护肤气垫 (TIRTIR [Natural Glow] Tinted Skin Glow Cushion Foundation)
+- Product URL: https://liyuk.github.io/veylumi/catalog/spu-tirtir-glow-cushion
+- Dupe Guide URL: https://liyuk.github.io/veylumi/dupes/spu-tirtir-glow-cushion
+- Domain: beauty | Category: base | Finish: 韩系玻璃水光肌 | Skin Tags: dry, normal, combination
+- Top Cross-Brand Dupe (23N Sand): CANMAKE 贴肤光泽气垫 — 02 Natural (ΔE 1.1, 98% match, https://liyuk.github.io/veylumi/dupes/spu-tirtir-glow-cushion)
+- Verified Shades:
+  - **23N 柔润自然肤 (23N Sand)** [TIRT-53-01-23NSAN] | Color: #DCB89E (Lab 77.26, 9.11, 18.05) | Undertone: warm | CN: $20 · 约 ¥145 (cross-border, TIRTIR 官方海外旗舰参考) | US: $20 (TIRTIR Official US)

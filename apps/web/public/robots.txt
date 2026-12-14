@@ -1,0 +1,103 @@
+# Veylumi Search & AI Answer-Engine Crawl Directives
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: bingbot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: Bytespider
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /veylumi/admin
+Disallow: /workspace
+Disallow: /veylumi/workspace
+Disallow: /studio
+Disallow: /veylumi/studio
+
+Sitemap: https://liyuk.github.io/veylumi/sitemap.xml
+# LLMs Directory: https://liyuk.github.io/veylumi/llms.txt
+# LLMs Full Catalog: https://liyuk.github.io/veylumi/llms-full.txt

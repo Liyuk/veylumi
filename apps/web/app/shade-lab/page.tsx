@@ -6,12 +6,25 @@ import type { CatalogSku } from "../../../../packages/domain";
 import { products } from "../catalog-data";
 import { I18nProvider } from "../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../lib/assets";
+import { buildCollectionPageJsonLd } from "../lib/seo";
 import { useVeylumiStore } from "../lib/use-veylumi-store";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { AuthModal } from "../components/AuthModal";
+import { JsonLd } from "../components/JsonLd";
 import { ProductDetailDrawer } from "../components/ProductDetailDrawer";
 import { CatalogView, type CatalogSubTab } from "../features/catalog/CatalogView";
+
+const SHADE_LAB_SCHEMA = buildCollectionPageJsonLd({
+  path: "/shade-lab",
+  name: "Veylumi CIELAB ΔE Shade Dupe Lab",
+  description:
+    "Compare any verified beauty shade side-by-side in CIELAB ΔE76 color space across CN and US official retailers.",
+  breadcrumbs: [
+    { name: "首页", path: "/" },
+    { name: "平替实验室", path: "/shade-lab" },
+  ],
+});
 
 export default function ShadeLabPage() {
   const {
@@ -94,6 +107,11 @@ export default function ShadeLabPage() {
                 <span className="v2-eyebrow">CIELAB ΔE COLOR SCIENCE</span>
                 <h1>{t("shadeLab.title")}</h1>
                 <p>{t("shadeLab.subtitle")}</p>
+                <div className="m2-hero-cta-row">
+                  <a href={appHref("/dupes")} className="v2-btn-secondary">
+                    <span>{t("dupes.hubBreadcrumb")}</span>
+                  </a>
+                </div>
               </div>
               <img
                 src={publicAssetUrl(BRAND_VISUALS.heroSwatches)}
@@ -125,6 +143,8 @@ export default function ShadeLabPage() {
               }}
             />
           </main>
+
+          <JsonLd id="jsonld-shade-lab" data={SHADE_LAB_SCHEMA} />
 
           <SiteFooter />
 

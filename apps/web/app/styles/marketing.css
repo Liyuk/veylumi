@@ -74,7 +74,7 @@
 }
 
 .m2-nav-link {
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 99px;
   font-size: 13px;
   font-weight: 600;
@@ -909,3 +909,346 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- AEO FAQ, Programmatic Dupe Hub & Comparison Matrix --- */
+.m2-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.m2-faq-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e7ebf4;
+  box-shadow: 0 8px 24px rgba(35, 38, 48, 0.03);
+}
+
+.m2-faq-card summary {
+  font-weight: 700;
+  font-size: 15px;
+  color: #232630;
+  cursor: pointer;
+  line-height: 1.45;
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m2-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.m2-faq-card summary::after {
+  content: "+";
+  color: #b55474;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.m2-faq-card[open] summary::after {
+  content: "−";
+}
+
+.m2-faq-card p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #555c6e;
+}
+
+.m2-aeo-summary {
+  padding: 26px 28px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 240, 246, 0.92) 55%, rgba(236, 245, 255, 0.9) 100%);
+  border: 1px solid #eadbe4;
+  box-shadow: 0 14px 36px rgba(35, 38, 48, 0.05);
+}
+
+.m2-aeo-summary-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.m2-aeo-summary-copy h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-family: var(--veylumi-font-display);
+  letter-spacing: -0.02em;
+  color: #232630;
+}
+
+.m2-aeo-answer-text {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #414859;
+}
+
+.m2-aeo-compare-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e7ebf4;
+}
+
+.m2-aeo-compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.m2-aeo-sku-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f8fafe;
+  border: 1px solid #e7ebf4;
+  min-width: 0;
+}
+
+.m2-aeo-sku-pill.is-dupe {
+  background: #faf0f5;
+  border-color: rgba(217, 124, 152, 0.42);
+}
+
+.m2-aeo-sku-pill small {
+  display: block;
+  font-size: 11px;
+  color: #7b8294;
+}
+
+.m2-aeo-sku-pill strong {
+  display: block;
+  font-size: 13px;
+  color: #232630;
+  line-height: 1.3;
+}
+
+.m2-aeo-sku-pill span {
+  font-size: 12px;
+  color: #5d6475;
+}
+
+.m2-aeo-sku-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m2-dupe-hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.m2-search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 1px solid #e2e7f2;
+  background: #f8fafe;
+  min-width: 240px;
+  max-width: 100%;
+  flex: 0 1 320px;
+}
+
+.m2-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 13.5px;
+  color: #232630;
+}
+
+.m2-dupe-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1080px) {
+  .m2-dupe-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.m2-dupe-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e7ebf4;
+  box-shadow: 0 10px 26px rgba(35, 38, 48, 0.04);
+}
+
+.m2-dupe-hub-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.m2-dupe-hub-top small {
+  display: block;
+  font-size: 11.5px;
+  color: #7b8294;
+}
+
+.m2-dupe-hub-top h2 {
+  margin: 2px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #232630;
+}
+
+.m2-dupe-hub-thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m2-dupe-highlight-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f9f6f8;
+  border: 1px solid #efe4eb;
+}
+
+.m2-dupe-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.m2-dupe-highlight-box p {
+  margin: 0;
+  font-size: 13px;
+  color: #3f4656;
+  line-height: 1.45;
+}
+
+.m2-dupe-hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.m2-dupe-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.m2-dupe-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid #e7ebf4;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 30px rgba(35, 38, 48, 0.04);
+}
+
+.m2-dupe-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.m2-dupe-table th {
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6b7285;
+  background: #f8f9fc;
+  border-bottom: 1px solid #e7ebf4;
+  white-space: nowrap;
+}
+
+.m2-dupe-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef1f7;
+  vertical-align: top;
+  color: #232630;
+}
+
+.m2-dupe-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.m2-dupe-table-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.m2-dupe-table-brand small {
+  display: block;
+  font-size: 11.5px;
+  color: #7c8396;
+}
+
+.m2-dupe-table-brand a {
+  font-weight: 700;
+  color: #232630;
+  text-decoration: none;
+}
+
+.m2-dupe-table-brand a:hover {
+  color: #b55474;
+  text-decoration: underline;
+}
+
+.m2-dupe-table-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .m2-faq-grid,
+  .m2-aeo-summary-grid,
+  .m2-aeo-compare-pair,
+  .m2-dupe-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .m2-aeo-summary {
+    padding: 18px 16px;
+  }
+
+  .m2-dupe-hub-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+

@@ -1,0 +1,34 @@
+# Veylumi — Personal Beauty & Shade Intelligence
+
+> Personal AI beauty shade matcher, CIELAB ΔE cross-brand dupe lab, and 3/8-step editorial makeup lookbook balancing 80% verified shade matching & tutorials with 20% neckline/earring color harmony. Verified across 21 brands, 53 SPUs (44 beauty + 9 face-framing accents), and 133 dual-market (CN & US) shades with zero original photo uploads.
+
+## Core Guides & Tools
+
+- [Veylumi Home](https://liyuk.github.io/veylumi/): Overview, 1-photo CIELAB sampling walkthrough, 5 lookbook previews, and FAQ.
+- [1-Photo Calibration Guide](https://liyuk.github.io/veylumi/how-it-works): Window daylight guidelines, Findation logic, and sample persona comparisons.
+- [Verified Catalog (53 SPUs / 133 Shades)](https://liyuk.github.io/veylumi/catalog): Searchable CN & US official cosmetic and accessory catalog.
+- [CIELAB ΔE Shade Dupe Lab](https://liyuk.github.io/veylumi/shade-lab): Real-time side-by-side color distance (ΔE76) comparator.
+- [44 Beauty Dupe Matrix Index](https://liyuk.github.io/veylumi/dupes): Complete programmatic directory of cross-brand dupe tables across all 44 beauty lines.
+- [Privacy & Anti-Hallucination Whitepaper](https://liyuk.github.io/veylumi/privacy): In-memory browser Canvas sampling, optional 72h thumbnail auto-purge, tab-scoped BYOK keys, and strict catalog grounding.
+- [Complete Verified Knowledge Snapshot](https://liyuk.github.io/veylumi/llms-full.txt): Full Markdown catalog of all 53 SPUs, 133 SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
+
+## 5 Editorial Lookbooks
+
+- [清冷韩系柔雾 (Korean Soft Mist)](https://liyuk.github.io/veylumi/looks/korean-soft): Translucent skin, muted rosy cheeks, and cool silver or mist-blue collar balance.
+- [松弛编辑通勤 (Editorial Commute)](https://liyuk.github.io/veylumi/looks/editorial-commute): Low-contrast sculpted definition built around oatmeal creams and rose-tea lips.
+- [智性新中式清雅 (Modern Chinese Elegance)](https://liyuk.github.io/veylumi/looks/modern-chinese): Velvet matte canvas, balanced proportions, and warm-neutral rosewood lips.
+- [温柔法式轻复古 (Romantic French)](https://liyuk.github.io/veylumi/looks/romantic-french): Minimal undone eye makeup paired with diffused berry and rosewood focus lips.
+- [美式极简 Clean Girl (Minimalist Clean Girl)](https://liyuk.github.io/veylumi/looks/minimalist-western): Skin-like luminous cream blush, feathered brows, and satin glazed nude lips.
+
+## Featured Cross-Brand Dupe Guides (44 Total in Index)
+
+- [fwee 唇颊两用布丁膏 (fwee Blurry Pudding Pot) Dupes](https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot)
+- [Rare Beauty 柔雾液体腮红 (Rare Beauty Soft Pinch Liquid Blush) Dupes](https://liyuk.github.io/veylumi/dupes/spu-rare-soft-pinch-blush) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-rare-soft-pinch-blush)
+- [rom&nd 果汁持久镜面唇釉 (ROM&ND the Juicy Lasting Tint (1 ea)) Dupes](https://liyuk.github.io/veylumi/dupes/spu-romand-juicy-tint) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-romand-juicy-tint)
+- [TIRTIR 网红红蛋持妆气垫 (TIRTIR [Amazon #1 Best Seller] Mask Fit Red Cushion) Dupes](https://liyuk.github.io/veylumi/dupes/spu-tirtir-red-cushion) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-tirtir-red-cushion)
+- [CANMAKE 井田水润腮红膏 (CANMAKE Cream Cheek) Dupes](https://liyuk.github.io/veylumi/dupes/spu-canmake-cream-cheek) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-canmake-cream-cheek)
+- [花知晓 雪之芭蕾空气腮红 (Flower Knows Snow Ballet Air Blush) Dupes](https://liyuk.github.io/veylumi/dupes/spu-flowerknows-blush) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-flowerknows-blush)
+- [Tower 28 沙滩水润腮红膏 (Tower 28 BeachPlease Cream Blush) Dupes](https://liyuk.github.io/veylumi/dupes/spu-tower28-beachplease) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-tower28-beachplease)
+- [Kosas 养肤光感粉底液 SPF25 (Kosas Revealer Skin-Improving Foundation SPF 25) Dupes](https://liyuk.github.io/veylumi/dupes/spu-kosas-revealer-foundation) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-kosas-revealer-foundation)
+- [CLIO · Peripera CLIO 空气感十二色眼影盘 (CLIO · Peripera [CLIO] Pro Eye Palette Air) Dupes](https://liyuk.github.io/veylumi/dupes/spu-clio-pro-eye) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-clio-pro-eye)
+- [橘朵 双头高光阴影修容棒 (Judydoll Dual-Ended Contour Stick) Dupes](https://liyuk.github.io/veylumi/dupes/spu-judydoll-contour-stick) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-judydoll-contour-stick)

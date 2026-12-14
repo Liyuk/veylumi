@@ -1,9 +1,30 @@
 # Changelog · Veylumi 更新日志（V1 → V2 博客对比版）
 
 > **线上体验**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0)
+> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0)
 
-本文档记录 Veylumi 从 V1 到 V2 及 `v2.1.0` 用户模拟巡检的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+本文档记录 Veylumi 从 V1 到 V2、`v2.1.0` 及 `v2.2.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+
+---
+
+## v2.2.0（2026-12-14 · SEO / GEO / AEO 全站基建与 44 个程序化平替矩阵页）
+
+在 `v2.1.0` 打磨好个人化闭环后，`v2.2.0` 重点打通 **传统搜索引擎（SEO）、AI 答案引擎（AEO）与大模型知识引用（GEO）** 链路，并为全部 44 款在售彩妆系列上线独立的程序化平替对比矩阵页：
+
+### P0 · 全站技术 SEO + 结构化 Schema + LLMs 知识底座
+- **逐路由精准 `Metadata`（Zero-Conflict RSC 架构）**：引入 [`apps/web/app/lib/seo.ts`](apps/web/app/lib/seo.ts)，为全部 L1/L2/L3 路由生成独立 `title`、`description`、`keywords`、`alternates.canonical`、OpenGraph、Twitter Card 与大模型抓取指令；把原 `"use client"` `/catalog` 页拆分为 Server 入口 + [`CatalogPageClient.tsx`](apps/web/app/catalog/CatalogPageClient.tsx) 避免布局覆盖；对 `/admin`、`/workspace`、`/studio` 显式标为 `noindex, nofollow`。
+- **8 类确定性 JSON-LD Schema 图谱**：封装 [`JsonLd.tsx`](apps/web/app/components/JsonLd.tsx)，在首页注入 `Organization` + `WebSite`（含站内 `SearchAction`）+ `SoftwareApplication` + `FAQPage`；在 53 个 SPU 单品页注入 `ProductGroup` + 变体 `Product`（附 CN `CNY` / US `USD` 双区 `Offer`）+ `FAQPage` + `BreadcrumbList`；在 5 个妆风页注入完整 `HowTo`（含 `HowToSupply` 与 `HowToStep`）+ `FAQPage`；在专题页注入 `CollectionPage` + `BreadcrumbList`。
+- **可见 AEO 问答区块（`[data-aeo-faq]`）**：在官网首页、53 个单品详情页与 5 个妆风详情页下方加入与 `FAQPage` Schema 一致的可交互折叠问答区（支持中文 / EN 实时切换）。
+- **构建期静态爬虫与 AI 知识协议（[`scripts/seo/generate.mjs`](scripts/seo/generate.mjs)）**：接入 `npm run seo:generate`（并绑定进 `npm run build:static`），自动产出 `apps/web/public/robots.txt`（显式欢迎 `OAI-SearchBot`、`GPTBot`、`ClaudeBot`、`PerplexityBot`、`Google-Extended` 并屏蔽私有路径）、`sitemap.xml`（**108 条纯净公开 URL**，彻底剔除 `/admin`/`/workspace`/`/studio`）、`llms.txt` 与包含全量 53 SPU / 133 SKU 及 ΔE 平替摘要的完整版 `llms-full.txt`。
+
+### P1 · 程序化跨品牌平替全库（`/dupes` + 44 个 `/dupes/[spuId]`）
+- **44 款彩妆平替总览中心（[`/dupes`](apps/web/app/dupes/page.tsx)）**：按 9 大彩妆品类（腮红、唇釉、粉底、眼影、定妆、遮瑕、修容、眉妆、妆前）实时筛选与关键词搜索，展示各 SPU 最佳跨品牌平替相似度、ΔE76 与本国官旗省钱比例。
+- **44 个独立静态平替矩阵页（`/dupes/[spuId]`）**：
+  - 顶部 **[data-aeo-summary]「直接结论」卡片**，2 句话直出最接近跨品牌替代色号、ΔE 数值、相似度百分比与参考价对比，方便搜索引擎精选摘要与 AI 直接引用；
+  - 同系列在售色号切换按钮 + 「仅看本区官方直购（CN / US）」实时筛选；
+  - 语义化 `<table>` 对比矩阵展示色号质地、$\Delta E_{76}$、相似度、本区官旗价与省钱比例、肤质适度评分及双色对比直达；
+  - 绑定 `ItemList` + `BreadcrumbList` + `FAQPage` Schema，与产品页、`/shade-lab` 形成互相回链的内部权重闭环。
+- **工程与测试验证**：扩充至 **389 条** 双语语义词条、**112 个** 静态预渲染路由（0 跳过）、**71 项** 单元/集成测试（新增 `tests/seo-geo-aeo.test.mjs`），并通过全端 Chromium SEO/AEO/移动端零溢出巡检。
 
 ---
 

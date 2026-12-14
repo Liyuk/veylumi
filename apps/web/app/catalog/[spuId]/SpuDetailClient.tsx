@@ -14,16 +14,19 @@ import {
 import {
   evaluateSkuSuitability,
   findShadeAlternatives,
+  formatMarketPrice,
   getOfferForMarket,
   type VanityItemStatus,
 } from "../../../../../packages/domain";
 import { products, skusBySpuId, spuById, tutorials } from "../../catalog-data";
 import { I18nProvider } from "../../i18n";
 import { appHref } from "../../lib/assets";
+import { buildSpuSeoBundle } from "../../lib/seo";
 import { useVeylumiStore } from "../../lib/use-veylumi-store";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AuthModal } from "../../components/AuthModal";
+import { JsonLd } from "../../components/JsonLd";
 import {
   formatBrandName,
   formatBrandOrigin,
@@ -93,6 +96,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
 
   const isSaved = db.savedProductIds.includes(activeSku.id);
   const currentVanity = db.vanityItems[activeSku.id] ?? null;
+  const seoBundle = buildSpuSeoBundle(spu.spuId);
 
   return (
     <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
@@ -276,10 +280,15 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                   </button>
 
                   {activeSku.domain === "beauty" ? (
-                    <a href={appHref(`/shade-lab?left=${activeSku.id}`)} className="v2-btn-secondary">
-                      <MixIcon />
-                      <span>{t("drawer.compareShadeBtn")}</span>
-                    </a>
+                    <>
+                      <a href={appHref(`/dupes/${spu.spuId}`)} className="v2-btn-secondary">
+                        <span>{t("seo.pdpOpenDupePage")}</span>
+                      </a>
+                      <a href={appHref(`/shade-lab?left=${activeSku.id}`)} className="v2-btn-secondary">
+                        <MixIcon />
+                        <span>{t("drawer.compareShadeBtn")}</span>
+                      </a>
+                    </>
                   ) : null}
 
                   <a href={appHref(`/studio?anchor=${activeSku.id}`)} className="v2-btn-primary">
@@ -297,9 +306,14 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                     <h2>{t("pdp.dupesHeading")}</h2>
                     <p>{t("shadeLab.subtitle")}</p>
                   </div>
-                  <a href={appHref(`/shade-lab?ref=${activeSku.id}`)} className="v2-btn-secondary">
-                    {t("nav.shadeLab")}
-                  </a>
+                  <div className="m2-hero-cta-row">
+                    <a href={appHref(`/dupes/${spu.spuId}`)} className="v2-btn-secondary">
+                      {t("seo.pdpOpenDupePage")}
+                    </a>
+                    <a href={appHref(`/shade-lab?ref=${activeSku.id}`)} className="v2-btn-secondary">
+                      {t("nav.shadeLab")}
+                    </a>
+                  </div>
                 </div>
                 <div className="v2-dupe-grid">
                   {dupes.map((match) => (
@@ -326,7 +340,7 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                       <p className="v2-dupe-note">{match.colorDiffNote}</p>
                       <div className="v2-dupe-foot">
                         <div className="v2-num">
-                          <strong>{match.suitability.offer.priceDisplay}</strong>
+                          <strong>{formatMarketPrice(match.sku, market, locale).primary}</strong>
                           {match.priceSavingsPercent && match.priceSavingsPercent > 0 ? (
                             <em className="v2-save-badge">
                               {t("drawer.savingsPct", { pct: match.priceSavingsPercent })}
@@ -368,7 +382,25 @@ export function SpuDetailClient({ spuId }: { spuId: string }) {
                 </div>
               </section>
             ) : null}
+
+            {seoBundle ? (
+              <section className="m2-section" data-aeo-faq>
+                <div className="m2-section-head">
+                  <h2>{t("seo.pdpFaqTitle")}</h2>
+                </div>
+                <div className="m2-faq-grid">
+                  {seoBundle.faqs.map((faq, idx) => (
+                    <details key={idx} className="m2-faq-card" open={idx === 0}>
+                      <summary>{locale === "en-US" ? faq.questionEn : faq.questionZh}</summary>
+                      <p>{locale === "en-US" ? faq.answerEn : faq.answerZh}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
           </main>
+
+          {seoBundle ? <JsonLd id={`jsonld-spu-${spu.spuId}`} data={seoBundle.schemas} /> : null}
 
           <SiteFooter />
 

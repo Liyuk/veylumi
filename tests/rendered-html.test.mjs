@@ -33,10 +33,12 @@ test("server-renders L2 and L3 static routes cleanly with zero /admin nav leaks"
     ["/how-it-works", /1-PHOTO WORKFLOW GUIDE|guide-one-photo\.jpg/],
     ["/catalog", /VERIFIED DUAL-MARKET SPUS|data-catalog-tab="beauty"/],
     ["/shade-lab", /CIELAB ΔE COLOR SCIENCE|data-split-compare/],
+    ["/dupes", /44 个彩妆系列|44 BEAUTY LINES|m2-dupe-hub-grid/],
     ["/privacy", /TRUST (&amp;|&) ANTI-HALLUCINATION|data-clear-all-btn/],
     ["/workspace", /data-drape-strip|v2-sidebar/],
     ["/studio", /data-studio-generate|v2-sidebar/],
     ["/catalog/spu-rare-soft-pinch-blush", /data-pdp-spu="spu-rare-soft-pinch-blush"|Soft Pinch/],
+    ["/dupes/spu-fwee-pudding-pot", /data-aeo-summary/],
     ["/looks/korean-soft", /韩系温柔清冷|Korean Soft/],
   ];
 

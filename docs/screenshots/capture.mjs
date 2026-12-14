@@ -134,6 +134,11 @@ try {
   await page.goto(`${BASE}looks/korean-soft`, { waitUntil: "networkidle" });
   await snap("v2-06-look-korean.png");
 
+  // 11. Programmatic Dupe Detail Page (AEO Summary + Table)
+  await page.goto(`${BASE}dupes/spu-fwee-pudding-pot`, { waitUntil: "networkidle" });
+  await page.locator("[data-aeo-summary]").waitFor({ state: "visible" });
+  await snap("v2-11-dupes-fwee.png");
+
   // 7. Sign in & capture Atelier Workspace
   await page.goto(BASE, { waitUntil: "networkidle" });
   await page.locator("[data-open-auth]").click();

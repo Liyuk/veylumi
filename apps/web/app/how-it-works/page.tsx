@@ -7,10 +7,23 @@ import { generateCompleteLook } from "../../../../packages/domain";
 import { products } from "../catalog-data";
 import { I18nProvider } from "../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl, SAMPLE_PERSONAS } from "../lib/assets";
+import { buildCollectionPageJsonLd } from "../lib/seo";
 import { useVeylumiStore } from "../lib/use-veylumi-store";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { AuthModal } from "../components/AuthModal";
+import { JsonLd } from "../components/JsonLd";
+
+const GUIDE_SCHEMA = buildCollectionPageJsonLd({
+  path: "/how-it-works",
+  name: "How Veylumi 1-Photo CIELAB Calibration Works",
+  description:
+    "How one sunlit window photo maps facial undertone, contrast, and 80% beauty + 20% face-framing harmony locally in the browser.",
+  breadcrumbs: [
+    { name: "首页", path: "/" },
+    { name: "一图上手", path: "/how-it-works" },
+  ],
+});
 
 export default function HowItWorksPage() {
   const {
@@ -241,6 +254,8 @@ export default function HowItWorksPage() {
               </a>
             </section>
           </main>
+
+          <JsonLd id="jsonld-how-it-works" data={GUIDE_SCHEMA} />
 
           <SiteFooter />
 

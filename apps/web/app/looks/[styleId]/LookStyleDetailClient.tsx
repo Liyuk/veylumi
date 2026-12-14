@@ -15,10 +15,12 @@ import {
 import { products, skuById } from "../../catalog-data";
 import { I18nProvider } from "../../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../../lib/assets";
+import { buildStyleLookSeoBundle } from "../../lib/seo";
 import { useVeylumiStore } from "../../lib/use-veylumi-store";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { AuthModal } from "../../components/AuthModal";
+import { JsonLd } from "../../components/JsonLd";
 import { formatBrandName, ProductImage } from "../../components/ui";
 
 export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
@@ -73,6 +75,7 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
   const otherStyles = (Object.keys(STYLE_ANCHOR_META) as StyleAnchor[]).filter(
     (item) => item !== validAnchor,
   );
+  const seoBundle = buildStyleLookSeoBundle(validAnchor);
 
   return (
     <Theme appearance="light" accentColor="pink" grayColor="slate" radius="large">
@@ -297,7 +300,22 @@ export function LookStyleDetailClient({ styleId }: { styleId: StyleAnchor }) {
                 })}
               </div>
             </section>
+            <section className="m2-section" data-aeo-faq>
+              <div className="m2-section-head">
+                <h2>{t("seo.lookFaqTitle")}</h2>
+              </div>
+              <div className="m2-faq-grid">
+                {seoBundle.faqs.map((faq, idx) => (
+                  <details key={idx} className="m2-faq-card" open={idx === 0}>
+                    <summary>{locale === "en-US" ? faq.questionEn : faq.questionZh}</summary>
+                    <p>{locale === "en-US" ? faq.answerEn : faq.answerZh}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </main>
+
+          <JsonLd id={`jsonld-look-${validAnchor}`} data={seoBundle.schemas} />
 
           <SiteFooter />
 

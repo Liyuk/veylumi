@@ -11,6 +11,7 @@ export type PublicRouteKey =
   | "how-it-works"
   | "catalog"
   | "shade-lab"
+  | "dupes"
   | "looks"
   | "privacy";
 
@@ -43,6 +44,7 @@ export function SiteHeader({
     { key: "how-it-works", href: appHref("/how-it-works"), label: t("nav.howItWorks") },
     { key: "catalog", href: appHref("/catalog"), label: t("nav.catalogPublic") },
     { key: "shade-lab", href: appHref("/shade-lab"), label: t("nav.shadeLab") },
+    { key: "dupes", href: appHref("/dupes"), label: t("nav.dupes") },
     { key: "looks", href: appHref("/looks/korean-soft"), label: t("nav.looks") },
     { key: "privacy", href: appHref("/privacy"), label: t("nav.privacy") },
   ];

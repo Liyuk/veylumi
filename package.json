@@ -1,6 +1,6 @@
 {
   "name": "veylumi",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/web run build",
-    "build:static": "npm run build:static:web && node build/static-rewrite.mjs",
+    "build:static": "npm run seo:generate && npm run build:static:web && node build/static-rewrite.mjs",
     "build:static:web": "rm -rf apps/web/dist && VEYLUMI_STATIC=1 VEYLUMI_BASE_PATH=\"${VEYLUMI_BASE_PATH:-/veylumi}\" npm --prefix apps/web run build",
+    "seo:generate": "node scripts/seo/generate.mjs",
     "start": "npm --prefix apps/web run start",
     "api:local": "npm --prefix services/api run local",
     "recommendation:local": "npm --prefix services/recommendation run start",

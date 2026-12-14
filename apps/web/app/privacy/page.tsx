@@ -6,10 +6,23 @@ import { ArrowRightIcon, LockClosedIcon, TrashIcon } from "@radix-ui/react-icons
 import { products } from "../catalog-data";
 import { I18nProvider } from "../i18n";
 import { appHref } from "../lib/assets";
+import { buildCollectionPageJsonLd } from "../lib/seo";
 import { useVeylumiStore } from "../lib/use-veylumi-store";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { AuthModal } from "../components/AuthModal";
+import { JsonLd } from "../components/JsonLd";
+
+const PRIVACY_SCHEMA = buildCollectionPageJsonLd({
+  path: "/privacy",
+  name: "Veylumi Privacy, Local Compute & Anti-Hallucination Whitepaper",
+  description:
+    "In-memory canvas skin tone extraction, optional 3-day local thumbnail retention, tab-scoped BYOK keys, and strict catalog grounding.",
+  breadcrumbs: [
+    { name: "首页", path: "/" },
+    { name: "隐私白皮书", path: "/privacy" },
+  ],
+});
 
 export default function PrivacyPage() {
   const {
@@ -131,6 +144,8 @@ export default function PrivacyPage() {
               </div>
             </section>
           </main>
+
+          <JsonLd id="jsonld-privacy" data={PRIVACY_SCHEMA} />
 
           <SiteFooter />
 

@@ -51,6 +51,9 @@ export function SiteFooter() {
                 <a href={appHref("/shade-lab")}>{t("nav.shadeLab")}</a>
               </li>
               <li>
+                <a href={appHref("/dupes")}>{t("nav.dupes")}</a>
+              </li>
+              <li>
                 <a href={appHref("/workspace")}>{t("nav.workspace")}</a>
               </li>
             </ul>
@@ -63,8 +66,8 @@ export function SiteFooter() {
                 <a href={appHref("/privacy")}>{t("nav.privacy")}</a>
               </li>
               <li>
-                <a href={appHref("/catalog/spu-fwee-pudding-pot")}>
-                  fwee · Pudding Pot
+                <a href={appHref("/dupes/spu-fwee-pudding-pot")}>
+                  fwee · Pudding Pot Dupe
                 </a>
               </li>
               <li>

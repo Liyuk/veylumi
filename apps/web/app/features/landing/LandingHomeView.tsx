@@ -14,6 +14,10 @@ import { useI18n } from "../../i18n";
 import { appHref, BRAND_VISUALS, publicAssetUrl } from "../../lib/assets";
 import type { LocalDb } from "../../local-db";
 import { ProductCard } from "../../components/ProductCard";
+import { JsonLd } from "../../components/JsonLd";
+import { buildHomeJsonLd, HOME_FAQ_ITEMS } from "../../lib/seo";
+
+const HOME_JSON_LD = buildHomeJsonLd();
 
 const SHOWCASE_CATEGORIES: Array<BeautyCategoryId | "jewelry"> = [
   "blush",
@@ -309,10 +313,15 @@ export function LandingHomeView({
             <h2>{t("landing.catalogTitle")}</h2>
             <p>{t("landing.catalogSub")}</p>
           </div>
-          <a href={appHref("/catalog")} className="v2-btn-primary">
-            <span>{t("landing.catalogViewAll")}</span>
-            <ArrowRightIcon />
-          </a>
+          <div className="m2-hero-cta-row">
+            <a href={appHref("/dupes")} className="v2-btn-secondary">
+              <span>{t("landing.heroDupeCta")}</span>
+            </a>
+            <a href={appHref("/catalog")} className="v2-btn-primary">
+              <span>{t("landing.catalogViewAll")}</span>
+              <ArrowRightIcon />
+            </a>
+          </div>
         </div>
 
         <div className="v2-pill-row">
@@ -376,6 +385,31 @@ export function LandingHomeView({
           </a>
         </div>
       </section>
+
+      {/* Section 7: Visible AEO FAQ matching FAQPage JSON-LD */}
+      <section className="m2-section" data-home-faq data-aeo-faq>
+        <div className="m2-section-head">
+          <div>
+            <span className="v2-eyebrow">{t("seo.homeFaqEyebrow")}</span>
+            <h2>{t("seo.homeFaqTitle")}</h2>
+          </div>
+          <a href={appHref("/dupes")} className="v2-btn-secondary">
+            <span>{t("dupes.hubBreadcrumb")}</span>
+            <ArrowRightIcon />
+          </a>
+        </div>
+
+        <div className="m2-faq-grid">
+          {HOME_FAQ_ITEMS.map((faq, idx) => (
+            <details key={idx} className="m2-faq-card" open={idx < 2}>
+              <summary>{locale === "en-US" ? faq.questionEn : faq.questionZh}</summary>
+              <p>{locale === "en-US" ? faq.answerEn : faq.answerZh}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <JsonLd id="jsonld-home" data={HOME_JSON_LD} />
     </div>
   );
 }

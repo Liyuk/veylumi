@@ -3,11 +3,64 @@ import "./brand.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { BRAND_VISUALS } from "./lib/assets";
+import {
+  absoluteAssetUrl,
+  canonicalUrl,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "./lib/seo";
 
 export const metadata: Metadata = {
-  title: "Veylumi — Personal Beauty & Shade Intelligence",
-  description:
-    "Personal AI makeup lookbook, CIELAB ΔE shade dupe matching, and dual-market (CN/US) cosmetic curation.",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s | Veylumi",
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Veylumi",
+    "AI 妆容推荐",
+    "色号匹配",
+    "化妆品平替",
+    "CIELAB ΔE",
+    "日韩妆容教程",
+    "Beauty Shade Dupe Finder",
+    "Personal Undertone Calibration",
+  ],
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+  },
+  openGraph: {
+    type: "website",
+    url: canonicalUrl("/"),
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    locale: "zh_CN",
+    alternateLocale: ["en_US"],
+    images: [
+      {
+        url: absoluteAssetUrl(BRAND_VISUALS.heroPortrait),
+        alt: DEFAULT_TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [absoluteAssetUrl(BRAND_VISUALS.heroPortrait)],
+  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

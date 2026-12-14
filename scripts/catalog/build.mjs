@@ -2,6 +2,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { hexToLab } from "./color-science.mjs";
 import { BRAND_MANIFEST, CURATED_SPU_SEEDS, SPU_SEEDS } from "./sources.mjs";
+import { V24_CURATED_BEAUTY_SEEDS, V24_SHOPIFY_BEAUTY_SEEDS } from "./seeds-v24-beauty.mjs";
+import { V24_SHOPIFY_ACCENT_SEEDS } from "./seeds-v24-accents.mjs";
 
 const USD_TO_CNY = 7.25;
 
@@ -14,9 +16,17 @@ function inferSubCategory(seed) {
     case "concealer":
       return "liquid-concealer";
     case "base":
-      return /气垫|cushion/i.test(hay) ? "cushion-foundation" : "liquid-foundation";
+      return /素颜|保湿润色|tinted moisturizer|skin tint/i.test(hay)
+        ? "tinted-moisturizer"
+        : /气垫|cushion/i.test(hay)
+          ? "cushion-foundation"
+          : "liquid-foundation";
     case "powder":
-      return "pressed-powder";
+      return /定妆喷雾|setting spray|mist/i.test(hay)
+        ? "setting-spray"
+        : /散粉|蜜粉|loose powder|setting powder/i.test(hay)
+          ? "loose-powder"
+          : "pressed-powder";
     case "contour":
       return /高光|highlighter/i.test(hay) ? "highlighter" : "bronzer-contour";
     case "brow":
@@ -28,7 +38,29 @@ function inferSubCategory(seed) {
         ? "liquid-blush"
         : "powder-blush";
     case "lip":
-      return /唇釉|唇蜜|果汁|镜光|水光唇釉|gloss|tint/i.test(hay) ? "lip-gloss" : "lip-stick";
+      return /润唇膏|护唇|lip balm|lip butter|peptide lip/i.test(hay)
+        ? "lip-balm"
+        : /唇釉|唇蜜|果汁|镜光|水光唇釉|gloss|tint/i.test(hay)
+          ? "lip-gloss"
+          : "lip-stick";
+    case "earring":
+      return /耳钉|stud/i.test(hay) ? "ear-stud" : /耳圈|hoop/i.test(hay) ? "ear-hoop" : "ear-drop";
+    case "necklace":
+      return /choker|颈链|项圈/i.test(hay)
+        ? "choker-collar"
+        : /吊坠|pendant/i.test(hay)
+          ? "pendant-necklace"
+          : "collarbone-chain";
+    case "hairwear":
+      return /发箍|headband/i.test(hay)
+        ? "headband"
+        : /发圈|发绳|scrunchie|elastic/i.test(hay)
+          ? "hair-tie"
+          : "hair-clip";
+    case "eyewear":
+      return /太阳镜|墨镜|sunglass/i.test(hay) ? "sunglasses" : "optical-frame";
+    case "bag":
+      return /托特|菜篮|tote|work bag/i.test(hay) ? "tote-bag" : "shoulder-bag";
     default:
       return seed.categoryId;
   }
@@ -187,7 +219,7 @@ const CURATED_TUTORIALS = [
     tags: "色彩呼应 · 首饰冷暖 · 提气色",
     url: "https://www.youtube.com/results?search_query=seasonal+color+analysis+jewelry+gold+silver+makeup",
     stepIds: ["finish"],
-    categoryIds: ["jewelry", "bag", "lip"],
+    categoryIds: ["earring", "necklace", "bag", "lip"],
     skinTags: ["dry", "oily", "combination", "normal"],
     productIds: [1],
   },
@@ -214,6 +246,32 @@ const CURATED_TUTORIALS = [
     url: "https://www.youtube.com/results?search_query=korean+dewy+lip+tint+application+tutorial",
     stepIds: ["finish"],
     categoryIds: ["lip"],
+    skinTags: ["dry", "oily", "combination", "normal"],
+    productIds: [1],
+  },
+  {
+    id: "tutorial-hairwear-framing",
+    platform: "小红书",
+    creator: "Veylumi 精选",
+    title: "发箍/鲨鱼夹/丝绒发圈：高颅顶头包脸与腮红配色",
+    titleEn: "Hairwear Face Framing: Headbands, Claw Clips & Cheek Harmony",
+    tags: "头饰 · 高颅顶 · 面部修饰",
+    url: "https://www.xiaohongshu.com/search_result?keyword=%E9%AB%98%E9%A2%85%E9%A1%B6+%E5%8F%91%E7%AE%8D+%E6%B0%9B%E5%9B%B4%E6%84%9F%E5%A6%86%E5%AE%B9",
+    stepIds: ["finish"],
+    categoryIds: ["hairwear", "earring", "blush"],
+    skinTags: ["dry", "oily", "combination", "normal"],
+    productIds: [1],
+  },
+  {
+    id: "tutorial-eyewear-brow-balance",
+    platform: "YouTube",
+    creator: "Veylumi 精选",
+    title: "光学镜框/墨镜如何搭配眉型定妆与鼻托防脱妆",
+    titleEn: "Glasses-Proof Brow & Setting Spray Balancing Guide",
+    tags: "眼镜妆容 · 眉眼比例 · 防脱妆",
+    url: "https://www.youtube.com/results?search_query=makeup+with+glasses+brow+setting+spray+tutorial",
+    stepIds: ["brow", "set"],
+    categoryIds: ["eyewear", "brow", "powder"],
     skinTags: ["dry", "oily", "combination", "normal"],
     productIds: [1],
   },
@@ -265,7 +323,7 @@ async function main() {
   const rawProducts = [];
   let nextDynamicId = 2;
 
-  SPU_SEEDS.forEach((seed, spuIdx) => {
+  function appendShopifySeed(seed, spuIdx, forceLatest = false) {
     const brand = BRAND_MANIFEST[seed.brandKey];
     const fetched = rawMap.get(seed.spuId);
     if (!fetched) {
@@ -288,7 +346,9 @@ async function main() {
       const usdPrice = roundPrice(fVariant.priceUsd);
       const isCnLocal = brand.cnAvailability === "local-official";
       const cnyPrice = estimateCnyPrice(usdPrice, isCnLocal);
-      const shadeName = vSeed.shadeEn ?? (vSeed.match === "Default Title" ? fetched.titleEn : vSeed.match);
+      const shadeName =
+        vSeed.shadeEn ??
+        (vSeed.match === "Default Title" || vSeed.match === "__first__" ? fetched.titleEn : vSeed.match);
       const skuCode = makeSkuCode(seed.brandKey, spuIdx, variantIdx, shadeName);
       const directVariantUrl = `${fetched.productUrl}?variant=${fVariant.externalVariantId}`;
       const cnUrl = brand.cnSearchBase
@@ -344,7 +404,7 @@ async function main() {
         categoryId: seed.categoryId,
         subCategory,
         type: seed.typeZh,
-        name: `${fetched.titleEn}${shadeName && vSeed.match !== "Default Title" ? ` · ${shadeName}` : ""}`,
+        name: `${fetched.titleEn}${shadeName && vSeed.match !== "Default Title" && vSeed.match !== "__first__" ? ` · ${shadeName}` : ""}`,
         nameZh: seed.nameZh,
         shade: shadeName,
         shadeZh: vSeed.shadeZh,
@@ -365,7 +425,7 @@ async function main() {
         priceAmount: usdPrice,
         currency: "USD",
         priceTier,
-        latest: spuIdx % 3 === 0,
+        latest: forceLatest || spuIdx % 3 === 0,
         url: directVariantUrl,
         inStock: fVariant.available,
         offers: [cnOffer, usOffer],
@@ -399,11 +459,9 @@ async function main() {
       imageUrl: fetched.imageUrl ?? seed.imageUrl ?? null,
       skuIds: spuSkuIds,
     });
-  });
+  }
 
-  // Track 2: Curated official verified flagship SPUs (strictly appended after SPU_SEEDS to preserve existing SKU IDs)
-  CURATED_SPU_SEEDS.forEach((seed, curatedIdx) => {
-    const spuIdx = SPU_SEEDS.length + curatedIdx;
+  function appendCuratedSeed(seed, spuIdx) {
     const brand = BRAND_MANIFEST[seed.brandKey];
     const subCategory = inferSubCategory(seed);
     const verifiedAt = rawSnapshot.fetchedAt;
@@ -527,7 +585,25 @@ async function main() {
       imageUrl: seed.imageUrl,
       skuIds: spuSkuIds,
     });
-  });
+  }
+
+  // Strictly preserve existing SKU IDs 1..191 before appending v2.4 expansions
+  let spuCursor = 0;
+  for (const seed of SPU_SEEDS) {
+    appendShopifySeed(seed, spuCursor++, false);
+  }
+  for (const seed of CURATED_SPU_SEEDS) {
+    appendCuratedSeed(seed, spuCursor++);
+  }
+  for (const seed of V24_SHOPIFY_BEAUTY_SEEDS) {
+    appendShopifySeed(seed, spuCursor++, true);
+  }
+  for (const seed of V24_CURATED_BEAUTY_SEEDS) {
+    appendCuratedSeed(seed, spuCursor++);
+  }
+  for (const seed of V24_SHOPIFY_ACCENT_SEEDS) {
+    appendShopifySeed(seed, spuCursor++, true);
+  }
 
   // Sort products by numeric id ascending so id=1 (Rare Beauty Hope) is first
   const products = rawProducts.sort((a, b) => a.id - b.id);

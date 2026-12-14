@@ -124,9 +124,10 @@ test("generateCompleteLook produces 8-step plan (3 quick core), 20% Face-Framing
   assert.equal(look.makeupPlan.length, 8);
   assert.equal(look.makeupPlan.filter((s) => s.isQuickCore).length, 3);
   assert.equal(look.faceFraming.topColorId, "oatmeal");
-  assert.equal(look.faceFraming.slots.length, 2);
-  assert.ok(look.faceFraming.slots.some((s) => s.slot === "jewelry"));
-  assert.ok(look.faceFraming.slots.some((s) => s.slot === "bag"));
+  assert.equal(look.faceFraming.slots.length, 4);
+  for (const slotId of ["earring", "necklace", "hairwear", "bag"]) {
+    assert.ok(look.faceFraming.slots.some((s) => s.slot === slotId), `expected faceFraming slot ${slotId}`);
+  }
 
   const foundationStep = look.makeupPlan.find((s) => s.id === "foundation");
   assert.match(foundationStep.action, /保湿喷雾|微湿粉扑/);
@@ -167,8 +168,12 @@ test("PAO helper assigns hygiene-aware periods and evaluates expiry states accur
   assert.equal(domain.getDefaultPaoMonths("eye", "eyeliner"), 6);
   assert.equal(domain.getDefaultPaoMonths("eye", "mascara"), 6);
   assert.equal(domain.getDefaultPaoMonths("base", "cushion"), 12);
+  assert.equal(domain.getDefaultPaoMonths("base", "tinted-moisturizer"), 12);
   assert.equal(domain.getDefaultPaoMonths("lip", "lip-gloss"), 12);
+  assert.equal(domain.getDefaultPaoMonths("lip", "lip-balm"), 12);
   assert.equal(domain.getDefaultPaoMonths("lip", "lipstick", "velvet"), 18);
+  assert.equal(domain.getDefaultPaoMonths("powder", "setting-spray"), 12);
+  assert.equal(domain.getDefaultPaoMonths("powder", "loose-powder"), 24);
   assert.equal(domain.getDefaultPaoMonths("powder", "setting-powder"), 24);
   assert.equal(domain.getDefaultPaoMonths("eye", "eyeshadow-palette"), 24);
 
@@ -206,7 +211,7 @@ test("findClosestSkusByHex returns ascending CIELAB ΔE matches and infers swatc
   assert.ok(["warm", "cool", "neutral"].includes(domain.inferSwatchUndertone(roseSwatch)));
 });
 
-test("findShadeAlternatives keeps eyeliner, single-glitter, and highlighter inside their sub-category groups", () => {
+test("findShadeAlternatives keeps eyeliner, single-glitter, highlighter, and setting-spray inside their sub-category groups", () => {
   const eyelinerRef = skus.find((s) => s.subCategory === "eyeliner");
   assert.ok(eyelinerRef, "expected eyeliner SKU in catalog");
   const eyelinerDupes = domain.findShadeAlternatives(eyelinerRef, skus, warmDna, {
@@ -233,4 +238,22 @@ test("findShadeAlternatives keeps eyeliner, single-glitter, and highlighter insi
   });
   assert.ok(highlighterDupes.length > 0);
   assert.ok(highlighterDupes.every((m) => m.sku.subCategory === "highlighter"));
+
+  const sprayRef = skus.find((s) => s.subCategory === "setting-spray");
+  assert.ok(sprayRef, "expected setting-spray SKU in catalog");
+  const sprayDupes = domain.findShadeAlternatives(sprayRef, skus, warmDna, {
+    crossBrandOnly: true,
+    limit: 5,
+  });
+  assert.ok(sprayDupes.length > 0);
+  assert.ok(sprayDupes.every((m) => m.sku.subCategory === "setting-spray"));
+
+  const looseRef = skus.find((s) => s.subCategory === "loose-powder");
+  assert.ok(looseRef, "expected loose-powder SKU in catalog");
+  const looseDupes = domain.findShadeAlternatives(looseRef, skus, warmDna, {
+    crossBrandOnly: true,
+    limit: 5,
+  });
+  assert.ok(looseDupes.length > 0);
+  assert.ok(looseDupes.every((m) => m.sku.subCategory === "loose-powder"));
 });

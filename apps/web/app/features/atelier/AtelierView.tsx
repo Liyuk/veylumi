@@ -64,17 +64,17 @@ export function AtelierView({
       const sku = skuById.get(id);
       if (sku) picked.push(sku);
     }
-    const jewelrySlot = todayLook.faceFraming.slots.find((s) => s.slot === "jewelry");
-    if (jewelrySlot) {
-      const jSku = skuById.get(
+    const earringSlot = todayLook.faceFraming.slots.find((s) => s.slot === "earring");
+    if (earringSlot) {
+      const eSku = skuById.get(
         resolveEffectiveSkuId(
-          jewelrySlot.slot,
-          jewelrySlot.primarySkuId,
-          jewelrySlot.candidateSkuIds,
+          earringSlot.slot,
+          earringSlot.primarySkuId,
+          earringSlot.candidateSkuIds,
           todayLook.slotOverrides,
         ),
       );
-      if (jSku) picked.push(jSku);
+      if (eSku) picked.push(eSku);
     }
     return picked.slice(0, 4);
   }, [todayLook]);

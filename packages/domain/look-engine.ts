@@ -365,6 +365,11 @@ function getDupeSubGroup(sku: CatalogSku): string | null {
     if (sub === "highlighter") return "highlighter";
     return "bronzer-contour";
   }
+  if (sku.categoryId === "powder") {
+    if (sub === "setting-spray") return "setting-spray";
+    if (sub === "loose-powder") return "loose-powder";
+    return "pressed-powder";
+  }
   return null;
 }
 
@@ -569,7 +574,7 @@ function rankCategoryCandidates(
     if (sku.seasons.includes(options.season)) score += 4;
     if (options.budgetTier !== "all" && sku.priceTier === options.budgetTier) score += 8;
 
-    if (categoryId === "jewelry" && options.metalTone) {
+    if ((categoryId === "earring" || categoryId === "necklace") && options.metalTone) {
       if (sku.metalTone === options.metalTone) score += 18;
       else if (sku.metalTone === "mixed-pearl-gold") score += 9;
       else score -= 8;
@@ -1016,8 +1021,10 @@ export function generateCompleteLook(params: {
     };
   });
 
-  // 20% Face-Framing Harmony (Top Neckline Color + Metal Jewelry + Bag Accent)
-  const jewelryCandidates = rankCategoryCandidates("jewelry", allSkus, effectiveDNA, rankOpts);
+  // 20% MECE Face-Framing Harmony (Earring + Necklace + Hairwear + Bag)
+  const earringCandidates = rankCategoryCandidates("earring", allSkus, effectiveDNA, rankOpts);
+  const necklaceCandidates = rankCategoryCandidates("necklace", allSkus, effectiveDNA, rankOpts);
+  const hairwearCandidates = rankCategoryCandidates("hairwear", allSkus, effectiveDNA, rankOpts);
   const bagCandidates = rankCategoryCandidates("bag", allSkus, effectiveDNA, rankOpts);
 
   const flatteringTopColors = TOP_NECKLINE_COLORS.filter(
@@ -1066,18 +1073,46 @@ export function generateCompleteLook(params: {
     metalLabel,
     slots: [
       {
-        slot: "jewelry" as AccentCategoryId,
-        title: locale === "zh-CN" ? "耳际与锁骨金属呼应" : "Face-Framing Jewelry",
+        slot: "earring" as AccentCategoryId,
+        title: locale === "zh-CN" ? "耳际金属与轮廓点睛" : "Face-Framing Earrings",
         rationale:
           locale === "zh-CN"
-            ? `依据你的${effectiveDNA.undertone === "cool" ? "冷调" : effectiveDNA.undertone === "warm" ? "暖调" : "中性"}底色匹配「${metalLabel}」，在耳下与锁骨处形成自然反光板。`
-            : `Matched to ${metalLabel} to act as a natural light reflector near your jawline and collarbone.`,
+            ? `依据你的${effectiveDNA.undertone === "cool" ? "冷调" : effectiveDNA.undertone === "warm" ? "暖调" : "中性"}底色匹配「${metalLabel}」，在耳际形成自然反光板并柔和下颌线。`
+            : `Matched to ${metalLabel} to act as a natural light reflector near your jawline.`,
         tip:
           locale === "zh-CN"
-            ? "日常通勤选择贴耳小耳圈或细锁骨链，与眼妆光泽同频而不抢镜。"
-            : "Keep scale delicate for daytime so it echoes lid luminosity without competing.",
-        primarySkuId: jewelryCandidates[0] ?? 1,
-        candidateSkuIds: jewelryCandidates,
+            ? "日常通勤优先小耳圈或贴耳单钻耳钉，与眼妆光泽同频而不抢镜。"
+            : "Favor delicate hoops or solitaire studs for daytime so they echo lid luminosity.",
+        primarySkuId: earringCandidates[0] ?? 1,
+        candidateSkuIds: earringCandidates,
+      },
+      {
+        slot: "necklace" as AccentCategoryId,
+        title: locale === "zh-CN" ? "锁骨与领口颈饰呼应" : "Collarbone Necklace",
+        rationale:
+          locale === "zh-CN"
+            ? `在「${topMeta.nameZh}」领口与唇颊之间建立「${metalLabel}」过渡锚点，拉伸颈部留白。`
+            : `Bridges your ${topMeta.nameEn} neckline and lip color with ${metalLabel} collarbone shine.`,
+        tip:
+          locale === "zh-CN"
+            ? "细锁骨链或温润珍珠颈链能自然串联面部与上衣视觉重心。"
+            : "A fine collarbone chain or pearl choker links facial warmth directly to your neckline.",
+        primarySkuId: necklaceCandidates[0] ?? 1,
+        candidateSkuIds: necklaceCandidates,
+      },
+      {
+        slot: "hairwear" as AccentCategoryId,
+        title: locale === "zh-CN" ? "颅顶与发际头饰氛围" : "Hairwear & Crown Accent",
+        rationale:
+          locale === "zh-CN"
+            ? "在颅顶与侧发加入低饱和发箍、抓夹或真丝发圈，优化头包脸比例并稳住整体色温。"
+            : "Balances crown volume and hairline framing around the face with cohesive color temperature.",
+        tip:
+          locale === "zh-CN"
+            ? "法式缎面发箍/真丝大肠圈增加温柔松弛感，醋酸抓夹半扎最显颅顶轻盈。"
+            : "Half-up claw clips lift crown height, while satin headbands or silk scrunchies soften the jawline.",
+        primarySkuId: hairwearCandidates[0] ?? 1,
+        candidateSkuIds: hairwearCandidates,
       },
       {
         slot: "bag" as AccentCategoryId,

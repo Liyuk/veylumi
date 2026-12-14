@@ -9,6 +9,7 @@ import {
   type AccentCategoryId,
   type BeautyCategoryId,
   type BrandOriginFilter,
+  type CatalogCategoryId,
   type CatalogSku,
   type PriceTier,
   type SkinProfile,
@@ -34,30 +35,117 @@ const BEAUTY_CATEGORIES: BeautyCategoryId[] = [
   "lip",
 ];
 
-const ACCENT_CATEGORIES: AccentCategoryId[] = ["jewelry", "bag"];
+const ACCENT_CATEGORIES: AccentCategoryId[] = ["earring", "necklace", "hairwear", "eyewear", "bag"];
 
 type SubCategoryFilter =
   | "all"
+  | "liquid-foundation"
+  | "cushion-foundation"
+  | "tinted-moisturizer"
+  | "loose-powder"
+  | "pressed-powder"
+  | "setting-spray"
+  | "bronzer-contour"
+  | "highlighter"
+  | "brow-pencil"
+  | "brow-gel"
+  | "brow-powder"
   | "eyeshadow-palette"
   | "single-glitter"
   | "eyeliner"
   | "mascara-lash"
-  | "bronzer-contour"
-  | "highlighter";
+  | "liquid-blush"
+  | "powder-blush"
+  | "lip-stick"
+  | "lip-gloss"
+  | "lip-tint"
+  | "lip-balm"
+  | "ear-stud"
+  | "ear-hoop"
+  | "ear-drop"
+  | "collarbone-chain"
+  | "pendant-necklace"
+  | "choker-collar"
+  | "headband"
+  | "hair-clip"
+  | "hair-tie"
+  | "optical-frame"
+  | "sunglasses"
+  | "tote-bag"
+  | "shoulder-bag";
 
-const EYE_SUB_FILTERS: Array<{ id: SubCategoryFilter; labelKey: string }> = [
-  { id: "all", labelKey: "subCategory.all" },
-  { id: "eyeshadow-palette", labelKey: "subCategory.eyeshadowPalette" },
-  { id: "single-glitter", labelKey: "subCategory.singleGlitter" },
-  { id: "eyeliner", labelKey: "subCategory.eyeliner" },
-  { id: "mascara-lash", labelKey: "subCategory.mascaraLash" },
-];
-
-const CONTOUR_SUB_FILTERS: Array<{ id: SubCategoryFilter; labelKey: string }> = [
-  { id: "all", labelKey: "subCategory.all" },
-  { id: "bronzer-contour", labelKey: "subCategory.bronzerContour" },
-  { id: "highlighter", labelKey: "subCategory.highlighter" },
-];
+const SUB_FILTERS_BY_CATEGORY: Partial<Record<CatalogCategoryId, Array<{ id: SubCategoryFilter; labelKey: string }>>> = {
+  base: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "liquid-foundation", labelKey: "subCategory.liquidFoundation" },
+    { id: "cushion-foundation", labelKey: "subCategory.cushionFoundation" },
+    { id: "tinted-moisturizer", labelKey: "subCategory.tintedMoisturizer" },
+  ],
+  powder: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "loose-powder", labelKey: "subCategory.loosePowder" },
+    { id: "pressed-powder", labelKey: "subCategory.pressedPowder" },
+    { id: "setting-spray", labelKey: "subCategory.settingSpray" },
+  ],
+  contour: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "bronzer-contour", labelKey: "subCategory.bronzerContour" },
+    { id: "highlighter", labelKey: "subCategory.highlighter" },
+  ],
+  brow: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "brow-pencil", labelKey: "subCategory.browPencil" },
+    { id: "brow-gel", labelKey: "subCategory.browGel" },
+    { id: "brow-powder", labelKey: "subCategory.browPowder" },
+  ],
+  eye: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "eyeshadow-palette", labelKey: "subCategory.eyeshadowPalette" },
+    { id: "single-glitter", labelKey: "subCategory.singleGlitter" },
+    { id: "eyeliner", labelKey: "subCategory.eyeliner" },
+    { id: "mascara-lash", labelKey: "subCategory.mascaraLash" },
+  ],
+  blush: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "liquid-blush", labelKey: "subCategory.liquidBlush" },
+    { id: "powder-blush", labelKey: "subCategory.powderBlush" },
+  ],
+  lip: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "lip-stick", labelKey: "subCategory.lipStick" },
+    { id: "lip-gloss", labelKey: "subCategory.lipGloss" },
+    { id: "lip-tint", labelKey: "subCategory.lipTint" },
+    { id: "lip-balm", labelKey: "subCategory.lipBalm" },
+  ],
+  earring: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "ear-stud", labelKey: "subCategory.earStud" },
+    { id: "ear-hoop", labelKey: "subCategory.earHoop" },
+    { id: "ear-drop", labelKey: "subCategory.earDrop" },
+  ],
+  necklace: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "collarbone-chain", labelKey: "subCategory.collarboneChain" },
+    { id: "pendant-necklace", labelKey: "subCategory.pendantNecklace" },
+    { id: "choker-collar", labelKey: "subCategory.chokerCollar" },
+  ],
+  hairwear: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "headband", labelKey: "subCategory.headband" },
+    { id: "hair-clip", labelKey: "subCategory.hairClip" },
+    { id: "hair-tie", labelKey: "subCategory.hairTie" },
+  ],
+  eyewear: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "optical-frame", labelKey: "subCategory.opticalFrame" },
+    { id: "sunglasses", labelKey: "subCategory.sunglasses" },
+  ],
+  bag: [
+    { id: "all", labelKey: "subCategory.all" },
+    { id: "tote-bag", labelKey: "subCategory.toteBag" },
+    { id: "shoulder-bag", labelKey: "subCategory.shoulderBag" },
+  ],
+};
 
 export function CatalogView({
   db,
@@ -98,7 +186,7 @@ export function CatalogView({
   const market = db.settings.market;
   const dna = db.styleDNA;
 
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [categoryFilter, setCategoryFilter] = useState<"all" | CatalogCategoryId>("all");
   const [subCategoryFilter, setSubCategoryFilter] = useState<SubCategoryFilter>("all");
   const [search, setSearch] = useState("");
   const [brandOrigin, setBrandOrigin] = useState<BrandOriginFilter>("全部品牌");
@@ -259,9 +347,9 @@ export function CatalogView({
               ))}
             </div>
 
-            {activeSubTab === "beauty" && (categoryFilter === "eye" || categoryFilter === "contour") ? (
+            {categoryFilter !== "all" && SUB_FILTERS_BY_CATEGORY[categoryFilter]?.length ? (
               <div className="v2-subcategory-rail" data-subcategory-rail>
-                {(categoryFilter === "eye" ? EYE_SUB_FILTERS : CONTOUR_SUB_FILTERS).map((sub) => (
+                {SUB_FILTERS_BY_CATEGORY[categoryFilter]!.map((sub) => (
                   <button
                     key={sub.id}
                     type="button"

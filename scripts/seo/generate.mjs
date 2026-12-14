@@ -109,6 +109,11 @@ function getDupeSubGroup(sku) {
     if (sub === "highlighter") return "highlighter";
     return "bronzer-contour";
   }
+  if (sku.categoryId === "powder") {
+    if (sub === "setting-spray") return "setting-spray";
+    if (sub === "loose-powder") return "loose-powder";
+    return "pressed-powder";
+  }
   return null;
 }
 

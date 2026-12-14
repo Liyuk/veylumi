@@ -35,8 +35,12 @@ export function getDefaultPaoMonths(
     sub === "liquid-blush" ||
     sub === "lip-gloss" ||
     sub === "lip-tint" ||
+    sub === "lip-balm" ||
+    sub === "tinted-moisturizer" ||
+    sub === "setting-spray" ||
     sub === "liquid-concealer" ||
-    sub === "primer-serum"
+    sub === "primer-serum" ||
+    /spray|mist|balm|定妆喷雾/.test(`${sub} ${fin}`)
   ) {
     return 12;
   }

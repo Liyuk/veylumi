@@ -28,12 +28,17 @@ test("server-renders the L1 Veylumi editorial landing page without skeleton plac
   assert.doesNotMatch(html, /Your site is taking shape|Building your site|sites-skeleton/);
 });
 
+const catalog = JSON.parse(
+  await readFile(new URL("../packages/catalog/catalog.json", import.meta.url), "utf8"),
+);
+const beautySpuCount = catalog.spus.filter((spu) => spu.domain === "beauty").length;
+
 test("server-renders L2 and L3 static routes cleanly with zero /admin nav leaks", async () => {
   const routeChecks = [
     ["/how-it-works", /1-PHOTO WORKFLOW GUIDE|guide-one-photo\.jpg/],
     ["/catalog", /VERIFIED DUAL-MARKET SPUS|data-catalog-tab="beauty"/],
     ["/shade-lab", /CIELAB ΔE COLOR SCIENCE[\s\S]*data-split-compare[\s\S]*data-swatch-lab-card|data-swatch-lab-card[\s\S]*data-split-compare/],
-    ["/dupes", /66 个彩妆系列|66 BEAUTY LINES|m2-dupe-hub-grid/],
+    ["/dupes", new RegExp(`${beautySpuCount} 个彩妆系列|${beautySpuCount} BEAUTY LINES|m2-dupe-hub-grid`)],
     ["/privacy", /TRUST (&amp;|&) ANTI-HALLUCINATION|data-clear-all-btn/],
     ["/workspace", /data-drape-strip|v2-sidebar/],
     ["/studio", /data-studio-generate|v2-sidebar/],

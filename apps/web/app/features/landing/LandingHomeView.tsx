@@ -5,6 +5,7 @@ import { ArrowRightIcon, CameraIcon, CheckCircledIcon, LockClosedIcon, MagicWand
 import {
   evaluateSkuSuitability,
   STYLE_ANCHOR_META,
+  type AccentCategoryId,
   type BeautyCategoryId,
   type CatalogSku,
   type StyleAnchor,
@@ -19,12 +20,13 @@ import { BEAUTY_SPUS, buildHomeJsonLd, HOME_FAQ_ITEMS } from "../../lib/seo";
 
 const HOME_JSON_LD = buildHomeJsonLd();
 
-const SHOWCASE_CATEGORIES: Array<BeautyCategoryId | "jewelry"> = [
+const SHOWCASE_CATEGORIES: Array<BeautyCategoryId | AccentCategoryId> = [
   "blush",
   "lip",
   "base",
   "eye",
-  "jewelry",
+  "earring",
+  "hairwear",
 ];
 
 const LOOK_COLORS: Record<StyleAnchor, string[]> = {
@@ -53,7 +55,7 @@ export function LandingHomeView({
   const dna = db.styleDNA;
 
   const [activeGuideStep, setActiveGuideStep] = useState<1 | 2 | 3>(1);
-  const [showcaseCat, setShowcaseCat] = useState<BeautyCategoryId | "jewelry">("blush");
+  const [showcaseCat, setShowcaseCat] = useState<BeautyCategoryId | AccentCategoryId>("blush");
 
   const featuredSpus = useMemo(() => {
     const pool = products

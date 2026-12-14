@@ -1,10 +1,14 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { BRAND_MANIFEST, SPU_SEEDS } from "./sources.mjs";
+import { V24_SHOPIFY_BEAUTY_SEEDS } from "./seeds-v24-beauty.mjs";
+import { V24_SHOPIFY_ACCENT_SEEDS } from "./seeds-v24-accents.mjs";
 
 const USER_AGENT = "VeylumiCatalogSync/2.0 (+https://liyuk.github.io/veylumi/)";
+const ALL_SHOPIFY_SEEDS = [...SPU_SEEDS, ...V24_SHOPIFY_BEAUTY_SEEDS, ...V24_SHOPIFY_ACCENT_SEEDS];
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function fetchJson(url, retries = 1) {
+async function fetchJson(url, retries = 2) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
@@ -18,6 +22,9 @@ async function fetchJson(url, retries = 1) {
       return response.json();
     } catch (error) {
       lastError = error;
+      if (attempt < retries) {
+        await sleep(500 * (attempt + 1));
+      }
     }
   }
   throw lastError;
@@ -41,6 +48,12 @@ async function fetchStoreCatalog(brandKey, storeUrl) {
 
 function normalizeVariantMatch(variants, needle) {
   const target = needle.trim().toLowerCase();
+  if (target === "__first__") {
+    return variants[0] ?? null;
+  }
+  if (variants.length === 1 && target === "default title") {
+    return variants[0];
+  }
   return (
     variants.find((variant) => String(variant.title ?? "").trim().toLowerCase() === target) ??
     variants.find((variant) => String(variant.title ?? "").trim().toLowerCase().includes(target)) ??
@@ -66,7 +79,7 @@ async function main() {
   }
 
   const fetchedAt = new Date().toISOString();
-  const seedsToFetch = SPU_SEEDS.filter((seed) => !existingMap.has(seed.spuId));
+  const seedsToFetch = ALL_SHOPIFY_SEEDS.filter((seed) => !existingMap.has(seed.spuId));
   const bulkStores = new Map();
   for (const seed of seedsToFetch) {
     const brand = BRAND_MANIFEST[seed.brandKey];
@@ -78,13 +91,17 @@ async function main() {
   }
 
   const storeMaps = new Map();
-  await Promise.all(
-    [...bulkStores.entries()].map(async ([storeUrl, brandLabel]) => {
-      const map = await fetchStoreCatalog(brandLabel, storeUrl);
-      storeMaps.set(storeUrl, map);
-      console.log(`[catalog:fetch] ${brandLabel} (${storeUrl}): loaded ${map.size} live products`);
-    }),
-  );
+  const bulkEntries = [...bulkStores.entries()];
+  for (let i = 0; i < bulkEntries.length; i += 6) {
+    const chunk = bulkEntries.slice(i, i + 6);
+    await Promise.all(
+      chunk.map(async ([storeUrl, brandLabel]) => {
+        const map = await fetchStoreCatalog(brandLabel, storeUrl);
+        storeMaps.set(storeUrl, map);
+        console.log(`[catalog:fetch] ${brandLabel} (${storeUrl}): loaded ${map.size} live products`);
+      }),
+    );
+  }
 
   const itemsBySpu = new Map(existingMap);
   const warnings = [];
@@ -98,6 +115,7 @@ async function main() {
 
     if (!rawProduct) {
       try {
+        await sleep(50);
         const single = await fetchJson(`${seedStoreUrl}/products/${seed.handle}.json`);
         rawProduct = single?.product ?? null;
       } catch (error) {
@@ -150,7 +168,7 @@ async function main() {
     });
   }
 
-  const items = SPU_SEEDS.map((seed) => itemsBySpu.get(seed.spuId)).filter(Boolean);
+  const items = ALL_SHOPIFY_SEEDS.map((seed) => itemsBySpu.get(seed.spuId)).filter(Boolean);
   const totalVariants = items.reduce((sum, item) => sum + item.variants.length, 0);
   if (warnings.length) {
     console.warn(`[catalog:fetch] warnings (${warnings.length}):\n  - ${warnings.join("\n  - ")}`);

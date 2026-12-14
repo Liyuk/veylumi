@@ -1,16 +1,16 @@
 # Veylumi — Personal Beauty & Shade Intelligence
 
-> Personal AI beauty shade matcher, CIELAB ΔE cross-brand dupe lab, and 3/8-step editorial makeup lookbook balancing 80% verified shade matching & tutorials with 20% neckline/earring color harmony. Verified across 34 brands, 75 SPUs (66 beauty + 9 face-framing accents), and 191 dual-market (CN & US) shades with zero original photo uploads.
+> Personal AI beauty shade matcher, CIELAB ΔE cross-brand dupe lab, and 3/8-step editorial makeup lookbook balancing 80% verified shade matching & tutorials with 20% neckline/earring color harmony. Verified across 68 brands, 213 SPUs (157 beauty + 56 face-framing accents), and 477 dual-market (CN & US) shades with zero original photo uploads.
 
 ## Core Guides & Tools
 
 - [Veylumi Home](https://liyuk.github.io/veylumi/): Overview, 1-photo CIELAB sampling walkthrough, 5 lookbook previews, and FAQ.
 - [1-Photo Calibration Guide](https://liyuk.github.io/veylumi/how-it-works): Window daylight guidelines, Findation logic, and sample persona comparisons.
-- [Verified Catalog (75 SPUs / 191 Shades)](https://liyuk.github.io/veylumi/catalog): Searchable CN & US official cosmetic and accessory catalog.
+- [Verified Catalog (213 SPUs / 477 Shades)](https://liyuk.github.io/veylumi/catalog): Searchable CN & US official cosmetic and accessory catalog.
 - [CIELAB ΔE Shade Dupe Lab](https://liyuk.github.io/veylumi/shade-lab): Real-time side-by-side color distance (ΔE76) comparator.
-- [66 Beauty Dupe Matrix Index](https://liyuk.github.io/veylumi/dupes): Complete programmatic directory of cross-brand dupe tables across all 66 beauty lines.
+- [157 Beauty Dupe Matrix Index](https://liyuk.github.io/veylumi/dupes): Complete programmatic directory of cross-brand dupe tables across all 157 beauty lines.
 - [Privacy & Anti-Hallucination Whitepaper](https://liyuk.github.io/veylumi/privacy): In-memory browser Canvas sampling, optional 72h thumbnail auto-purge, tab-scoped BYOK keys, and strict catalog grounding.
-- [Complete Verified Knowledge Snapshot](https://liyuk.github.io/veylumi/llms-full.txt): Full Markdown catalog of all 75 SPUs, 191 SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
+- [Complete Verified Knowledge Snapshot](https://liyuk.github.io/veylumi/llms-full.txt): Full Markdown catalog of all 213 SPUs, 477 SKUs, CIELAB coordinates, dual-market offers, and top ΔE dupes.
 
 ## 5 Editorial Lookbooks
 
@@ -20,7 +20,7 @@
 - [温柔法式轻复古 (Romantic French)](https://liyuk.github.io/veylumi/looks/romantic-french): Minimal undone eye makeup paired with diffused berry and rosewood focus lips.
 - [美式极简 Clean Girl (Minimalist Clean Girl)](https://liyuk.github.io/veylumi/looks/minimalist-western): Skin-like luminous cream blush, feathered brows, and satin glazed nude lips.
 
-## Featured Cross-Brand Dupe Guides (66 Total in Index)
+## Featured Cross-Brand Dupe Guides (157 Total in Index)
 
 - [fwee 唇颊两用布丁膏 (fwee Blurry Pudding Pot) Dupes](https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot)
 - [Rare Beauty 柔雾液体腮红 (Rare Beauty Soft Pinch Liquid Blush) Dupes](https://liyuk.github.io/veylumi/dupes/spu-rare-soft-pinch-blush) — [Product Page](https://liyuk.github.io/veylumi/catalog/spu-rare-soft-pinch-blush)

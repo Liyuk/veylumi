@@ -55,8 +55,11 @@ const CATEGORY_LABELS: Record<string, { zh: string; en: string }> = {
   eye: { zh: "眼影眼妆", en: "Eyeshadow" },
   blush: { zh: "腮红修颜", en: "Blush" },
   lip: { zh: "唇釉口红", en: "Lip Tint & Lipstick" },
-  jewelry: { zh: "耳饰配饰", en: "Jewelry" },
-  bag: { zh: "随身包袋", en: "Handbag" },
+  earring: { zh: "耳饰", en: "Earrings" },
+  necklace: { zh: "颈饰", en: "Necklaces" },
+  hairwear: { zh: "头饰发饰", en: "Hairwear" },
+  eyewear: { zh: "眼镜墨镜", en: "Eyewear" },
+  bag: { zh: "面周包袋", en: "Bags" },
 };
 
 const SKIN_LABELS: Record<string, { zh: string; en: string }> = {
@@ -256,9 +259,9 @@ export const HOME_FAQ_ITEMS: FaqItem[] = [
   },
   {
     questionZh: "目前覆盖多少真实在售品牌和色号？中美双区渠道可靠吗？",
-    answerZh: `当前已核验目录包含 ${healthReport.totalBrands} 个中/日/韩/欧美美妆与面周配饰品牌，共 ${healthReport.totalSpus} 个系列（含 ${BEAUTY_SPUS.length} 个彩妆 SPU 与 9 个耳饰/包袋点缀 SPU）、${healthReport.totalSkus} 个真实色号，严格区分 CN 本土官旗现货（${healthReport.coverage.cnLocalOfficial} 个）/跨境直邮与 US 本土官网渠道（${healthReport.coverage.usLocalOfficial} 个），AI 从不编造虚构色号。`,
+    answerZh: `当前已核验目录包含 ${healthReport.totalBrands} 个中/日/韩/欧美美妆与面周配饰品牌，共 ${healthReport.totalSpus} 个系列（含 ${BEAUTY_SPUS.length} 个彩妆 SPU 与 ${healthReport.totalSpus - BEAUTY_SPUS.length} 个耳饰/颈饰/头饰/眼镜/包袋配饰 SPU）、${healthReport.totalSkus} 个真实色号，严格区分 CN 本土官旗现货（${healthReport.coverage.cnLocalOfficial} 个）/跨境直邮与 US 本土官网渠道（${healthReport.coverage.usLocalOfficial} 个），AI 从不编造虚构色号。`,
     questionEn: "Which brands and markets are verified in Veylumi's catalog?",
-    answerEn: `The verified catalog spans ${healthReport.totalBrands} US/EU, JP/KR, and C-Beauty brands across ${healthReport.totalSpus} SPUs (${BEAUTY_SPUS.length} beauty + 9 accent) and ${healthReport.totalSkus} individual shades, separating local official CN flagships from cross-border picks alongside US Sephora/brand stores with zero hallucinated SKUs.`,
+    answerEn: `The verified catalog spans ${healthReport.totalBrands} US/EU, JP/KR, and C-Beauty brands across ${healthReport.totalSpus} SPUs (${BEAUTY_SPUS.length} beauty + ${healthReport.totalSpus - BEAUTY_SPUS.length} face-framing accent) and ${healthReport.totalSkus} individual shades, separating local official CN flagships from cross-border picks alongside US Sephora/brand stores with zero hallucinated SKUs.`,
   },
   {
     questionZh: "不注册登录、不接外部 API Key 也能完整浏览和查找平替吗？",

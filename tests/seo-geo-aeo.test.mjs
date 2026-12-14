@@ -49,13 +49,15 @@ test("SEO/GEO/AEO generated files in apps/web/public are valid and complete", as
   assert.match(robotsTxt, /User-agent:\s*PerplexityBot/i);
   assert.match(robotsTxt, /Sitemap:\s*https:\/\/liyuk\.github\.io\/veylumi\/sitemap\.xml/);
 
-  // sitemap.xml checks (152 public URLs, zero private/internal URLs)
+  // sitemap.xml checks (dynamic public URL count: 6 static + 5 looks + all SPUs + beauty dupes, zero private URLs)
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 152, `Expected 152 public URLs in sitemap.xml, got ${locs.length}`);
+  const expectedSitemapCount = 6 + 5 + catalog.spus.length + beautySpus.length;
+  assert.equal(locs.length, expectedSitemapCount, `Expected ${expectedSitemapCount} public URLs in sitemap.xml, got ${locs.length}`);
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/dupes/spu-fwee-pudding-pot"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/catalog/spu-fwee-pudding-pot"));
+  assert.ok(locs.includes("https://liyuk.github.io/veylumi/catalog/spu-gorjana-solitaire-studs"));
   assert.ok(locs.includes("https://liyuk.github.io/veylumi/looks/korean-soft"));
   for (const loc of locs) {
     assert.ok(!/\/(admin|workspace|studio)(\/|$)/.test(loc), `Private URL leaked in sitemap: ${loc}`);
@@ -103,7 +105,7 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
     );
   }
 
-  // 3. L3 Product Page /catalog/spu-fwee-pudding-pot
+  // 3. L3 Product Page /catalog/spu-fwee-pudding-pot & v2.4 MECE accent PDP
   const spuHtml = await renderRouteHtml("/catalog/spu-fwee-pudding-pot");
   assert.match(spuHtml, /<title>fwee.*Pudding Pot.*\| Veylumi<\/title>/);
   assert.match(
@@ -116,6 +118,12 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   assert.ok(spuSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on SPU page");
   assert.ok(spuSchemas.some((s) => s["@type"] === "BreadcrumbList"), "Missing BreadcrumbList on SPU page");
 
+  const accentHtml = await renderRouteHtml("/catalog/spu-gorjana-solitaire-studs");
+  assert.match(accentHtml, /Lennox/i);
+  assert.match(accentHtml, /data-aeo-faq/);
+  const accentSchemas = parseJsonLdScripts(accentHtml);
+  assert.ok(accentSchemas.some((s) => s["@type"] === "ProductGroup"), "Missing ProductGroup schema on accent PDP");
+
   // 4. L3 Lookbook /looks/korean-soft
   const lookHtml = await renderRouteHtml("/looks/korean-soft");
   assert.match(lookHtml, /<title>.*清冷韩系柔雾.*\| Veylumi<\/title>/);
@@ -124,7 +132,7 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
   assert.ok(lookSchemas.some((s) => s["@type"] === "HowTo"), "Missing HowTo schema");
   assert.ok(lookSchemas.some((s) => s["@type"] === "FAQPage"), "Missing FAQPage schema on look page");
 
-  // 5. Programmatic Dupe Detail Pages (existing & newly added v2.3.0 SPUs)
+  // 5. Programmatic Dupe Detail Pages (existing & newly added v2.3.0 / v2.4.0 SPUs)
   const dupeHtml = await renderRouteHtml("/dupes/spu-fwee-pudding-pot");
   assert.match(dupeHtml, /<title>fwee.*平替.*\| Veylumi<\/title>/);
   assert.match(
@@ -142,6 +150,9 @@ test("SSR metadata, canonical URLs, JSON-LD graphs, and visible FAQs across publ
     "/dupes/spu-dior-lip-maximizer",
     "/dupes/spu-ud-moondust",
     "/dupes/spu-3ce-face-blush",
+    "/dupes/spu-dior-rosy-glow",
+    "/dupes/spu-ysl-loveshine-lip",
+    "/dupes/spu-ud-all-nighter-spray",
   ]) {
     const html = await renderRouteHtml(newDupeRoute);
     assert.match(html, /data-aeo-summary/, `Missing data-aeo-summary on ${newDupeRoute}`);

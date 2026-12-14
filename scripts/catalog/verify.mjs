@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const BEAUTY_CATEGORIES = ["primer", "concealer", "base", "powder", "contour", "brow", "eye", "blush", "lip"];
-const ACCENT_CATEGORIES = ["jewelry", "bag"];
+const ACCENT_CATEGORIES = ["earring", "necklace", "hairwear", "eyewear", "bag"];
 
 async function verifyLinks(products) {
   const sample = [];
@@ -68,6 +68,8 @@ async function main() {
     skuCodeSet.add(sku.skuCode);
 
     assert.ok(spuSet.has(sku.spuId), `unknown spuId "${sku.spuId}" on SKU ${sku.skuCode}`);
+    assert.ok(typeof sku.subCategory === "string" && sku.subCategory.length > 0, `missing subCategory on ${sku.skuCode}`);
+    assert.ok(typeof sku.imageUrl === "string" && /^https?:\/\//.test(sku.imageUrl), `missing official imageUrl on ${sku.skuCode}`);
     assert.match(sku.color, /^#[0-9a-fA-F]{6}$/, `invalid hex color on ${sku.skuCode}: ${sku.color}`);
     assert.ok(
       sku.colorLab &&

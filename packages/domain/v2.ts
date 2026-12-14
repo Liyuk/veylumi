@@ -15,7 +15,7 @@ export type BeautyCategoryId =
   | "blush"
   | "lip";
 
-export type AccentCategoryId = "jewelry" | "bag";
+export type AccentCategoryId = "earring" | "necklace" | "hairwear" | "eyewear" | "bag";
 export type CatalogCategoryId = BeautyCategoryId | AccentCategoryId;
 
 export type BeautySubCategory =
@@ -23,7 +23,10 @@ export type BeautySubCategory =
   | "liquid-concealer"
   | "liquid-foundation"
   | "cushion-foundation"
+  | "tinted-moisturizer"
+  | "loose-powder"
   | "pressed-powder"
+  | "setting-spray"
   | "bronzer-contour"
   | "highlighter"
   | "brow-pencil"
@@ -38,8 +41,26 @@ export type BeautySubCategory =
   | "powder-blush"
   | "lip-gloss"
   | "lip-tint"
+  | "lip-balm"
   | "lip-stick"
   | string;
+
+export type AccentSubCategory =
+  | "ear-stud"
+  | "ear-hoop"
+  | "ear-drop"
+  | "collarbone-chain"
+  | "pendant-necklace"
+  | "choker-collar"
+  | "headband"
+  | "hair-clip"
+  | "hair-tie"
+  | "optical-frame"
+  | "sunglasses"
+  | "shoulder-bag"
+  | "tote-bag";
+
+export type CatalogSubCategory = BeautySubCategory | AccentSubCategory | string;
 
 export type Undertone = "warm" | "neutral" | "cool" | "unknown";
 export type SkinProfile = "dry" | "oily" | "combination" | "normal" | "unknown";
@@ -140,7 +161,7 @@ export type CatalogSpu = {
   brandOrigin: "欧美" | "日韩" | "国货";
   domain: ProductDomain;
   categoryId: CatalogCategoryId;
-  subCategory?: BeautySubCategory | null;
+  subCategory?: CatalogSubCategory | null;
   typeZh: string;
   name: string;
   nameZh: string;
@@ -166,7 +187,7 @@ export type CatalogSku = {
   region: string;
   domain: ProductDomain;
   categoryId: CatalogCategoryId;
-  subCategory?: BeautySubCategory | null;
+  subCategory?: CatalogSubCategory | null;
   type: string;
   name: string;
   nameZh: string;

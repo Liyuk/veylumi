@@ -1,9 +1,28 @@
 # Changelog · Veylumi 更新日志（V1 → V2 博客对比版）
 
 > **线上体验**：[https://liyuk.github.io/veylumi/](https://liyuk.github.io/veylumi/)  
-> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) → [`v2.3.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.3.0)
+> **版本跨度**：[`v1.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v1.0.0) → [`v2.0.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.0.0) → [`v2.1.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.1.0) → [`v2.2.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.2.0) → [`v2.3.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.3.0) → [`v2.4.0`](https://github.com/Liyuk/veylumi/releases/tag/v2.4.0)
 
-本文档记录 Veylumi 从 V1 到 V2、`v2.1.0`、`v2.2.0` 及 `v2.3.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+本文档记录 Veylumi 从 V1 到 V2、`v2.1.0`、`v2.2.0`、`v2.3.0` 及 `v2.4.0` 的演进与改动摘要，可直接用于个人博客的 Veylumi 更新日志。
+
+---
+
+## v2.4.0（2026-12-14 · MECE 面周五区配饰体系 & 超全 68 品牌 477 色号双轨商品库）
+
+`v2.4.0` 在不改变已有历史 SKU ID `1..191` 深链的前提下，完成了 **超全双轨彩妆+面周配饰大扩容**，并将原先混杂的配饰分类彻底重构为 **MECE 五大面周空间区域**：
+
+### 1. MECE 面周配饰五区架构（`earring / necklace / hairwear / eyewear / bag`）
+- **5 空间区 / 13 正交子类（[`packages/domain/v2.ts`](packages/domain/v2.ts)）**：正式以互不重叠、完全穷尽（MECE）的面周空间区取代混合的 `jewelry` 类目——**耳廓区 `earring`**（`ear-stud` 耳钉 / `ear-hoop` 耳圈 / `ear-drop` 耳坠）、**颈部锁骨区 `necklace`**（`collarbone-chain` / `pendant-necklace` / `choker-collar`）、**颅顶额际发饰 `hairwear`**（`headband` 发箍 / `hair-clip` 发夹鲨鱼夹 / `hair-tie` 发圈发绳）、**眉眼镜框区 `eyewear`**（`optical-frame` / `sunglasses`）与 **随身包袋 `bag`**（`tote-bag` / `shoulder-bag`）；历史 9 款饰品与包袋 SPU 无缝重标且保留原 Variant ID 顺序。
+- **Look Engine 四槽位面周联动 + PAO / 定妆隔离（[`look-engine.ts`](packages/domain/look-engine.ts) & [`pao.ts`](packages/domain/pao.ts)）**：`generateCompleteLook` 升级输出 **`earring / necklace / hairwear / bag` 四槽位** 联动推荐；同时细分 `powder` 平替组（`setting-spray` 定妆喷雾仅匹配定妆喷雾、`loose-powder` 仅匹配散粉）并赋予 `tinted-moisturizer`、`setting-spray`、`lip-balm` 精确 `12M` 开封卫生期。
+- **全品类二级细分胶囊（[`CatalogView.tsx`](apps/web/app/features/catalog/CatalogView.tsx)）**：打通粉底、定妆、修容、眉部、眼妆、腮红、唇妆与五大面周配饰全部 `subCategory` 胶囊即时筛选。
+
+### 2. 超全双轨真实商品库（34 → 68 品牌 / 75 → 213 SPU / 191 → 477 SKU）
+- **Track 1（Shopify Storefront 增量扩编）**：拆分为 [`seeds-v24-beauty.mjs`](scripts/catalog/seeds-v24-beauty.mjs) 与 [`seeds-v24-accents.mjs`](scripts/catalog/seeds-v24-accents.mjs)，新增涵盖 `SAIE`、`REFY`、`Makeup by Mario`、`ILIA`、`Milk Makeup`、`Haus Labs`、`Westman Atelier`、`Patrick Ta`、`Merit`、`Kosas`、`Summer Fridays`、`Fenty Beauty`、`rhode`、`Tarte`、`Girlcult`、`Flortte`、`Missoma`、`gorjana`、`Lele Sadoughi`、`Jennifer Behr`、`BaubleBar`、`En Route`、`Emi Jay`、`Chunks`、`Slip`、`Kitsch`、`MACHETE`、`JINS`、`Le Specs`、`Vehla` 等直播验证官方门店商品。
+- **Track 2（Curated Official 专柜图标补充）**：新增 `Estée Lauder Double Wear`、`Giorgio Armani Luminous Silk`、`NARS 大白饼`、`Urban Decay All Nighter 定妆喷雾`、`Charlotte Tilbury` 柔焦粉饼与枕边话唇膏、`Dior 唤醒腮红`、`YSL 银管水光唇膏` 共 **8 个专柜顶流系列**；补齐此前空缺的 `tinted-moisturizer`、`loose-powder`、`setting-spray`、`lip-balm` 与全量 MECE 配饰子类。
+- **全库核验实测**：总计 **68 个品牌 / 213 个 SPU（157 彩妆 + 56 面周配饰）/ 477 个真实 SKU（410 彩妆 + 67 配饰；欧美 295 / 日韩 102 / 国货 80）/ 16 篇教程**；官网实拍图 **477 / 477（100%）**，US 官方直购 **477 / 477**、CN 官方直营 **224 个**（全量含跨境参考）。
+
+### 3. 工程、SEO / GEO / AEO 与测试验证
+- 全仓同步升级至 **466 条** 中英双语词条（含 14 类目与全套 `subCategory`）、**381 条** 纯净公开 `sitemap.xml` URL（157 个 `/dupes/[spuId]` 程序化对比矩阵页 + 213 个 `/catalog/[spuId]` 单品页）、**385 个** 静态预渲染路由（0 跳过，`769` 文件重写 `/veylumi` 前缀）、**21 组 74 项** 单元/SSR/API 测试全部通过，`lint`、`typecheck` 与隐私零泄漏审计零异常。
 
 ---
 
